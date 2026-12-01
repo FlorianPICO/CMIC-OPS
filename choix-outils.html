@@ -8889,6 +8889,14 @@ updateRchSummary();
         const un = String(button.dataset.irchUn || '').replace(/\D/g, '');
         const host = document.getElementById(button.dataset.irchHost);
         if (!un || !host) return;
+        // A result chosen by name is authoritative for the ONU: the orange
+        // plate is deliberately cleared during a name search. Synchronise it
+        // with the clicked result before the hybrid loader validates the ONU.
+        const selectedUn = document.getElementById('unNumber');
+        if (selectedUn && selectedUn.value.replace(/\D/g, '') !== un) {
+          selectedUn.value = un;
+          selectedUn.dispatchEvent(new Event('input', {bubbles:true}));
+        }
         renderInlinePicker(un, host);
       });
     });
