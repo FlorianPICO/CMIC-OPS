@@ -2186,6 +2186,7 @@
 }
 
 /* V52 : préchargement hybride, catalogue étendu */
+.hybrid-pilot[hidden]{display:none!important}
 .hybrid-pilot{margin:10px 0;padding:11px 14px;border:1px solid #e2ac56;border-radius:14px;background:#fffbf1;color:#263444}
 .hybrid-pilot h3{font-size:.98rem;margin:0 0 7px;color:#734017}
 
@@ -2265,7 +2266,7 @@
       </div>
 
       <div class="result-area" id="resultArea" aria-live="polite"></div>
-<section id="hybridPilotPanel" class="hybrid-pilot" aria-label="Préchargement hybride pilote">
+<section id="hybridPilotPanel" class="hybrid-pilot" aria-label="Préchargement hybride pilote" hidden>
 <h3>Constantes — préchargement automatique</h3>
 
 <div class="hybrid-controls"><select id="hybridProductSelect"><option value="">Sélectionner le produit</option></select><button type="button" id="hybridApply" disabled>Précharger</button></div>
@@ -2672,7 +2673,7 @@
         <h4><span class="step-badge">1</span>Récupération des données</h4>
         <div class="calc-grid">
           <div class="calc-field"><label for="toxProduct">Produit</label><input id="toxProduct" type="text" placeholder="Ex. Ammoniac"></div>
-          <div class="calc-field"><label for="toxLiquidDensity">Densité du liquide</label><input id="toxLiquidDensity" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex. 0,68"></div>
+          <div class="calc-field"><label for="toxLiquidDensity">Densité du liquide <small>(nécessaire aux calculs de masse et de fuite liquide)</small></label><input id="toxLiquidDensity" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex. 0,68"></div>
           <div class="calc-field"><label for="toxGasDensityRef">Densité du gaz - référence (facultatif)</label><input id="toxGasDensityRef" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG"></div>
           <div class="calc-field"><label for="toxMolarMass">Masse molaire M (g/mol)</label><input id="toxMolarMass" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex. 17,03"></div>
           <div class="calc-field"><label for="toxPvs">Pression de vapeur saturante PVS (bar abs.)</label><input id="toxPvs" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG"></div>
@@ -2874,7 +2875,7 @@
         <h4><span class="step-badge">1</span>Récupération des données</h4>
         <div class="calc-grid">
           <div class="calc-field"><label for="fireProduct">Produit</label><input id="fireProduct" type="text" placeholder="Ex. Propane"></div>
-          <div class="calc-field"><label for="fireLiquidDensity">Densité du liquide</label><input id="fireLiquidDensity" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG"></div>
+          <div class="calc-field"><label for="fireLiquidDensity">Densité du liquide <small>(non requise si citerne vide non dégazée)</small></label><input id="fireLiquidDensity" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG"></div>
           <div class="calc-field"><label for="fireGasDensityRef">Densité du gaz - référence (facultatif)</label><input id="fireGasDensityRef" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG"></div>
           <div class="calc-field"><label for="fireMolarMass">Masse molaire M (g/mol)</label><input id="fireMolarMass" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex. 44,1"></div>
           <div class="calc-field"><label for="firePvs">Pression de vapeur saturante PVS (bar abs.)</label><input id="firePvs" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG"></div>
@@ -3081,7 +3082,7 @@
         <div class="calc-grid">
           <div class="calc-field"><label for="spillProduct">Produit</label><input id="spillProduct" type="text" placeholder="Ex. Essence, acétone..."></div>
           <div class="calc-field"><label for="spillNature">Nature du produit</label><select id="spillNature"><option value="unique">Produit unique</option><option value="mixture">Mélange</option></select></div>
-          <div class="calc-field" id="spillUniqueDensityWrap"><label for="spillLiquidDensity">Densité du liquide</label><input id="spillLiquidDensity" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG / FDS"></div>
+          <div class="calc-field" id="spillUniqueDensityWrap"><label for="spillLiquidDensity">Densité du liquide <small>(nécessaire aux calculs de masse et de débit liquide)</small></label><input id="spillLiquidDensity" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG / FDS"></div>
           <div class="calc-field"><label for="spillGasDensityRef">Densité du gaz / vapeur - référence</label><input id="spillGasDensityRef" type="number" inputmode="decimal" step="any" min="0" placeholder="Facultatif"></div>
           <div class="calc-field"><label for="spillMolarMass">Masse molaire M (g/mol)</label><input id="spillMolarMass" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex. 58,1"></div>
           <div class="calc-field"><label for="spillPvs">PVS (bar abs.)</label><input id="spillPvs" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex. 0,53"></div>
@@ -3282,7 +3283,7 @@
           </div>
 
           <div class="calc-field" id="vpUniqueDensityWrap">
-            <label for="vpLiquidDensity">Densité du liquide</label>
+            <label for="vpLiquidDensity">Densité du liquide <small>(nécessaire aux calculs de fuite liquide)</small></label>
             <input id="vpLiquidDensity" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex. 1,18">
           </div>
 
@@ -7594,7 +7595,7 @@ function computeToxStep1() {
   const volume = numberValue("toxVolume");
   const fill = numberValue("toxFillRate");
   const errors = [];
-  if (!(density > 0)) errors.push("Renseignez la densité du liquide.");
+  if (density !== null && !(density > 0)) errors.push("La densité du liquide renseignée doit être strictement positive.");
   if (!(mm > 0)) errors.push("Renseignez la masse molaire.");
   if (!(pvs > 1.013)) errors.push("La PVS doit être supérieure à 1,013 bar pour ce calcul de fuite.");
   if (temp === null || temp <= -273) errors.push("Renseignez une température supérieure à -273 °C.");
@@ -7606,7 +7607,7 @@ function computeToxStep1() {
   const thresholds = toxThresholds();
   toxSetResult("toxResult1", `<strong>Données RCH 003 retenues</strong><div class="result-kpis">
     <div class="result-kpi"><span>Produit</span><strong>${escapeHtml(product)}</strong></div>
-    <div class="result-kpi"><span>Densité liquide</span><strong>${formatNumber(density,4)}</strong></div>
+    <div class="result-kpi"><span>Densité liquide</span><strong>${density > 0 ? formatNumber(density,4) : "Non renseignée (calculs liquides indisponibles)"}</strong></div>
     <div class="result-kpi"><span>Masse molaire</span><strong>${formatNumber(mm,4)} g/mol</strong></div>
     <div class="result-kpi"><span>PVS</span><strong>${formatNumber(pvs,3)} bar</strong></div>
     <div class="result-kpi"><span>Volume</span><strong>${formatNumber(volume,3)} m³</strong></div>
@@ -7637,20 +7638,25 @@ function computeToxStep4() {
   const mm = numberValue("toxMolarMass");
   const pvs = numberValue("toxPvs");
   const temp = numberValue("toxTemp");
-  if (!Number.isFinite(toxState.capacityMass) || !(fill > 0 && fill <= 100) || !(volume > 0) || !(mm > 0) || !(pvs > 0) || !(temp > -273)) { toxHide("toxResult4"); return false; }
+  if (!(fill > 0 && fill <= 100) || !(volume > 0) || !(mm > 0) || !(pvs > 0) || !(temp > -273)) { toxHide("toxResult4"); return false; }
 
   const frac = fill / 100;
   const gasVolume = volume * (1 - frac);
   const tempK = temp + 273;
   const pPa = pvs * 100000;
   const mKgMol = mm / 1000;
-  toxState.liquidMass = toxState.capacityMass * frac;
+  // La phase gazeuse se calcule sans densite du liquide.
   toxState.gasDensity = (pPa * mKgMol) / (8.314 * tempK);
   toxState.gasMass = toxState.gasDensity * gasVolume;
-  toxState.storedMass = toxState.liquidMass + toxState.gasMass;
+  const hasLiquidDensity = Number.isFinite(toxState.capacityMass);
+  toxState.liquidMass = hasLiquidDensity ? toxState.capacityMass * frac : null;
+  // Ne pas substituer zero a une masse liquide inconnue.
+  toxState.storedMass = hasLiquidDensity ? toxState.liquidMass + toxState.gasMass : null;
 
-  toxSetResult("toxResult4", `<strong>Phase liquide</strong><br>Mliquide = ${formatNumber(toxState.capacityMass,1)} × ${formatNumber(frac,3)} = <strong>${formatNumber(toxState.liquidMass,1)} kg</strong><br><br>
-  <strong>Phase gazeuse sous pression</strong><br>Vciel = ${formatNumber(gasVolume,3)} m³<br>ρgaz = (PVS × M) / (R × T) = <strong>${formatNumber(toxState.gasDensity,4)} kg/m³</strong><br>Mgaz = ρgaz × Vciel = <strong>${formatNumber(toxState.gasMass,2)} kg</strong><span class="big-result">Masse stockée estimée = ${formatNumber(toxState.storedMass,1)} kg</span>`);
+  const liquidHtml = hasLiquidDensity
+    ? `<strong>Phase liquide</strong><br>Mliquide = ${formatNumber(toxState.capacityMass,1)} × ${formatNumber(frac,3)} = <strong>${formatNumber(toxState.liquidMass,1)} kg</strong><br><br>`
+    : `<div class="calc-note">Densité liquide absente : masse liquide et masse totale indisponibles.</div>`;
+  toxSetResult("toxResult4", `${liquidHtml}<strong>Phase gazeuse sous pression</strong><br>Vciel = ${formatNumber(gasVolume,3)} m³<br>ρgaz = (PVS × M) / (R × T) = <strong>${formatNumber(toxState.gasDensity,4)} kg/m³</strong><br>Mgaz = ρgaz × Vciel = <strong>${formatNumber(toxState.gasMass,2)} kg</strong>${hasLiquidDensity ? `<span class="big-result">Masse stockée estimée = ${formatNumber(toxState.storedMass,1)} kg</span>` : ""}`);
   return true;
 }
 
@@ -8043,7 +8049,8 @@ updateRchSummary();
     let fill=n("fireFillRate");
     const empty=document.getElementById("fireEmptyNotDegassed")?.checked;
     const issues = [];
-    if (!(density > 0)) issues.push("Densité liquide strictement positive requise.");
+    if (density !== null && !(density > 0)) issues.push("La densité liquide renseignée doit être strictement positive.");
+    if (!empty && !(density > 0)) issues.push("Densité liquide requise pour le calcul de la phase liquide et du BLEVE.");
     if (!(M > 0)) issues.push("Masse molaire strictement positive requise.");
     if (!(vol > 0)) issues.push("Volume du contenant strictement positif requis.");
     if (!(temp > -273)) issues.push("Température supérieure à -273 °C requise.");
@@ -8065,7 +8072,7 @@ updateRchSummary();
 
     setResult("fireResult1", `<strong>Données RCH 004 retenues</strong><div class="result-kpis"><span>Remplissage : ${fill!=null?f(fill,1)+" %":"—"}</span><span>${empty?"Citerne vide non dégazée":"Citerne en charge"}</span></div>${!empty && fill>85 ? `<div class="calc-warning">Remplissage supérieur à 85 % : calcul conservé à titre théorique ; vérifier les prescriptions de remplissage et les conditions réelles de pression/température.</div>` : ""}`);
 
-    state.rhoLiq = density!=null ? density*1000 : null;
+    state.rhoLiq = density>0 ? density*1000 : null;
     if(state.rhoLiq!=null) setResult("fireResult2", `<strong>ρ liquide = ${f(state.rhoLiq,2)} kg/m³</strong>`); else hideResult("fireResult2");
 
     state.massTotal = state.rhoLiq!=null && vol!=null ? state.rhoLiq*vol : null;
@@ -8082,7 +8089,7 @@ updateRchSummary();
     const tempK = temp!=null ? temp+273 : null;
     state.rhoGas = pressureBar!=null && M!=null && tempK>0 ? ((pressureBar*1e5)*(M*1e-3))/(8.314*tempK) : null;
     state.massGas = state.rhoGas!=null && gasVolume!=null ? state.rhoGas*gasVolume : null;
-    state.massProduct = (state.massLiq!=null || state.massGas!=null) ? (state.massLiq||0)+(state.massGas||0) : null;
+    state.massProduct = empty ? state.massGas : (state.massLiq!=null && state.massGas!=null ? state.massLiq+state.massGas : null);
     if(state.massLiq!=null || state.massGas!=null) setResult("fireResult4", `<strong>Répartition des phases</strong><div class="result-kpis"><span>M liquide : ${state.massLiq!=null?f(state.massLiq,1)+" kg":"—"}</span><span>Volume ciel : ${gasVolume!=null?f(gasVolume,2)+" m³":"—"}</span><span>ρ gaz : ${state.rhoGas!=null?f(state.rhoGas,3)+" kg/m³":"—"}</span><span>M gaz : ${state.massGas!=null?f(state.massGas,2)+" kg":"—"}</span></div>`); else hideResult("fireResult4");
 
     computeFireLeak(empty);
@@ -8823,9 +8830,30 @@ updateRchSummary();
     host.hidden = false;
   }
   function renderInlinePicker(un, host) {
+    // Prefer INRS/SPG qualified constants and scenario-temperature safeguards.
+    const hybrid=window.cmicHybridPreload;
+    const choices=hybrid?.choices(un)||[];
+    const showHybridResult=(i)=>{
+      const outcome=hybrid.load(i);
+      showInlineResult(host, `<div class="irch-summary">${outcome.ok ? '<strong>'+esc(outcome.name)+' — ONU '+esc(outcome.onu)+'</strong><br>' : ''}${esc(outcome.text||'Aucune constante à précharger.')}</div>`);
+    };
+    if(choices.length===1){ showHybridResult(choices[0].i); return; }
+    if(choices.length>1){
+      host.innerHTML=`<div class="irch-inline-panel"><span class="irch-sub">Choisissez le produit exact :</span>${choices.map(r=>`<label class="irch-choice"><input type="radio" name="hybridInline-${esc(un)}" value="${r.i}"><span><strong>${esc(r.name)}</strong><small>CAS ${esc(r.cas||'non précisé')}${r.safe?'':' · composition à préciser'}</small></span></label>`).join('')}<div class="irch-inline-actions"><button type="button" class="irch-inline-confirm" disabled>Précharger</button><button type="button" class="irch-inline-cancel">Annuler</button></div></div>`;
+      host.hidden=false;
+      const confirm=host.querySelector('.irch-inline-confirm');
+      let chosen=null;
+      host.querySelectorAll('input[type="radio"]').forEach(el=>el.addEventListener('change',()=>{
+        chosen=choices.find(r=>String(r.i)===el.value)||null;
+        confirm.disabled=!chosen||!chosen.safe;
+      }));
+      confirm.addEventListener('click',()=>{if(chosen)showHybridResult(chosen.i);});
+      host.querySelector('.irch-inline-cancel').addEventListener('click',()=>{host.textContent='';host.hidden=true;});
+      return;
+    }
     const hits = byUn.get(String(un)) || [];
     if (!hits.length) {
-      showInlineResult(host, `<div class="irch-summary">Aucune constante Inter RCH validée n’est intégrée pour l’ONU <strong>${esc(un)}</strong>.</div>`);
+      showInlineResult(host, `<div class="irch-summary">Aucune constante vérifiée disponible pour l’ONU <strong>${esc(un)}</strong>.</div>`);
       return;
     }
     if (hits.length === 1) {
@@ -8866,7 +8894,7 @@ updateRchSummary();
     });
   }
   window.wireIrchLoadButtons = wireIrchLoadButtons;
-  window.hasInterRchPreload = un => byUn.has(String(un));
+  window.hasInterRchPreload = un => byUn.has(String(un)) || !!window.cmicHybridPreload?.available(un);
   applyBtn.addEventListener('click',()=>{if(selected>=0 && RECORDS[selected]) fill(RECORDS[selected]);});
   // Show the selection immediately on ONU entry, and after the existing GMU search action.
   unInput.addEventListener('input',()=>showForUn(unInput.value.replace(/\D/g,'')));
@@ -9050,8 +9078,23 @@ updateRchSummary();
   const num=value=>Number(String(value).trim().replace(',','.'));
   // Only update source values the user has not manually edited.
   const last=new Map();
+  let activeHybridProduct=null;
+  function clearPreviousHybrid(){
+    for(const [id,entry] of last){
+      const el=document.getElementById(id);
+      if(el && el.value===entry.added && el.dataset.hybridSource){
+        el.value=entry.before;
+        delete el.dataset.hybridSource;
+        el.dispatchEvent(new Event('input',{bubbles:true}));
+        el.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+    }
+    last.clear();
+    activeHybridProduct=null;
+  }
   function refresh(){
     const un=String(unInput.value).replace(/\D/g,'');
+    if(activeHybridProduct && !activeHybridProduct.startsWith(un+'|')) clearPreviousHybrid();
     const old=select.value;
     const rows=PILOT.map((r,i)=>({...r,i})).filter(r=>r.onu===un);
     select.innerHTML='<option value="">'+(rows.length?'Choisir le produit':'Aucune constante disponible pour cet ONU')+'</option>'+
@@ -9083,6 +9126,9 @@ updateRchSummary();
     const r=lookup.get(Number(select.value));if(!r||!select.value)return;
     if(String(unInput.value).replace(/\D/g,'')!==r.onu){result.textContent='Code ONU modifié : sélectionnez de nouveau le produit.';refresh();return;}
     if(!r.safe){result.innerHTML='<span class="hyb-warn">Préchargement bloqué : mélange ou composition variable. Indiquez la substance exacte avant de charger des constantes.</span>';return;}
+    const key=r.onu+'|'+r.file;
+    if(activeHybridProduct && activeHybridProduct!==key) clearPreviousHybrid();
+    activeHybridProduct=key;
     const changed=[],skipped=[];
     for(const [kind,entry] of Object.entries(r.data)){
       const val=Number(entry.value);
@@ -9109,6 +9155,21 @@ updateRchSummary();
   unInput.addEventListener('input',refresh);
   select.addEventListener('change',()=>{button.disabled=!select.value;result.textContent='';});
   button.addEventListener('click',apply);
+  // Single UI entry: yellow button from the product identification search results.
+  window.cmicHybridPreload = {
+    available(un) { return PILOT.some(r => r.onu === String(un)); },
+    choices(un) { return PILOT.map((r,i) => ({...r,i})).filter(r => r.onu === String(un)); },
+    load(i) {
+      const r=lookup.get(Number(i));
+      if(!r) return {ok:false,text:'Produit indisponible.'};
+      if(String(unInput.value).replace(/\D/g,'') !== r.onu)
+        return {ok:false,text:'Le code ONU ne correspond plus au produit sélectionné.'};
+      select.value=String(i);
+      if(!r.safe) return {ok:false,text:'Préchargement impossible : composition ou variante non identifiée.'};
+      apply();
+      return {ok:true,text:result.textContent, name:r.name, onu:r.onu};
+    }
+  };
   refresh();
 })();
 </script>
