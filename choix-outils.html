@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>CMIC-OPS V67 - Stabilisation UVCE</title>
+  <title>CMIC-OPS - Choix des outils</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CMIC-OPS - Choix des outils opérationnels dédiés aux risques chimiques, technologiques et industriels.">
 
@@ -2198,68 +2198,6 @@
 #hybridResult{margin-top:8px;font-size:.85rem;line-height:1.35;min-height:0}#hybridResult:empty{display:none}
 #hybridResult .hyb-ok{color:#166534}#hybridResult .hyb-warn{color:#99451b}
 
-
-/* V61 - laboratoire scientifique, résultats intermédiaires exclusivement */
-.cmic-science-module{margin:18px 0;padding:18px;border:1px solid #d5dee9;border-radius:12px;background:#f8fafc;color:#1f2937}
-.cmic-science-module h2{color:#9a3412;margin:0 0 8px}.cmic-science-module h3{margin:0 0 12px;color:#7c2d12}
-.cmic-science-module .labIntro{line-height:1.55;margin-bottom:16px}
-.cmic-science-module .labGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.cmic-science-module .labPanel{background:white;border:1px solid #fed7aa;border-radius:12px;padding:18px}
-.cmic-science-module label{font-size:.87rem;font-weight:600;display:block;margin:8px 0 4px}
-.cmic-science-module input{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:7px}
-.cmic-science-module button{background:#c2410c;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;margin-top:12px}
-.cmic-science-module button:focus-visible{outline:3px solid #0f766e;outline-offset:3px}
-.cmic-science-module .labOutput{margin-top:12px;padding:12px;background:#f8fafc;white-space:pre-line;border-radius:7px;min-height:55px;line-height:1.55}
-.cmic-science-module .labCaveat{font-size:.82rem;color:#92400e;margin:10px 0;line-height:1.5}
-.cmic-science-module .labRef{font-size:.77rem;line-height:1.5;overflow-wrap:anywhere}
-.cmic-science-module .labBadge{font-size:.78rem;color:#7c2d12;font-weight:700;letter-spacing:.02em}
-
-
-/* V63 : distances de protection documentees, pas d'inference depuis les modeles non qualifies */
-.cmic-perimeter{background:#f4f7fb;color:#182b43;border:1px solid #aebdd0;border-left:5px solid #275c85;border-radius:12px;padding:17px;margin:17px 0 23px;max-width:100%;box-sizing:border-box}
-.cmic-perimeter h4{font-size:1.04rem;margin:0 0 8px;color:#143855}
-.cmic-perimeter-intro,.cmic-perimeter-note{font-size:.9rem;line-height:1.55;margin:9px 0;color:#273d50}
-.cmic-perimeter-note{font-size:.82rem;border-top:1px solid #cbd5e1;padding-top:10px}
-.cmic-perimeter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
-.cmic-perimeter-grid label{font-size:.83rem;font-weight:650;display:flex;flex-direction:column;gap:6px}
-.cmic-perimeter-grid input,.cmic-perimeter-grid select{min-width:0;width:100%;padding:9px 8px;border:1px solid #879bb0;background:white;color:#1c2938;border-radius:7px;box-sizing:border-box;font:inherit}
-.cmic-perimeter-result{border-radius:8px;padding:12px 14px;background:#fff;border:1px solid #cbd5e1;line-height:1.55;white-space:normal}
-.cmic-perimeter-result strong{color:#143855}
-.cmic-perimeter-result .cmic-big{font-weight:750;font-size:1.25rem}
-.cmic-perimeter-result .cmic-warning{color:#913c16;font-weight:700}
-@media (prefers-color-scheme:dark){.cmic-perimeter{background:#172a38;color:#e2eef8;border-color:#536f81}.cmic-perimeter h4,.cmic-perimeter-intro,.cmic-perimeter-note{color:#e2eef8}.cmic-perimeter-result{background:#1b3345;color:#e9f4fc;border-color:#5b7387}.cmic-perimeter-result strong{color:#d7eeff}.cmic-perimeter-grid input,.cmic-perimeter-grid select{background:#142c3c;color:white;border-color:#607b8b}.cmic-perimeter-result .cmic-warning{color:#ffc59f}}
-
-</style>
-<style>
-header{min-height:0!important;padding:24px 16px!important}header .logo{max-height:90px;width:auto;max-width:65vw}.hero-description{display:none}.hero-title{margin:8px auto;font-size:1.15rem}.back-home{margin-top:8px}.intro-card{margin:14px 0!important;padding:15px!important}.tools-grid{grid-template-columns:1fr!important;gap:12px}.tool-header{padding:14px 16px}.tool-header h3{font-size:1.05rem}.tool-body{padding:10px 16px}.tool-description{display:none}.tool-action{margin:0;padding:0;border:0}.calc-panel{padding:12px!important}.school-step{padding:12px;margin:12px 0}.calc-field input,.calc-field select,.calc-btn,.help-btn{min-height:48px;font-size:16px}.final-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.summary-card{padding:13px}.summary-card strong{font-size:1.2rem}.summary-card small{font-size:.85rem}.summary-card[data-empty=true]{display:none}.final-summary-status{font-size:.85rem}.v64-details{margin:12px 0;border:1px solid #fed7aa;border-radius:10px;padding:12px}.v64-details>summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:#9a3412}.v64-alert{padding:12px;border-left:4px solid #ea580c;background:#fff7ed;margin:12px 0}.v64-doc{display:block;color:#9a3412;font-weight:750;padding:12px 0}.v64-missing{margin:8px 0;color:#7c2d12;font-weight:650}.cmic-science-module{margin-top:8px!important}.summary-uvce-thresholds{grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important}.summary-uvce-thresholds .summary-card{min-width:0!important}@media(max-width:420px){.final-summary-grid{grid-template-columns:1fr!important}.calc-grid{grid-template-columns:1fr!important}}
-</style><style>
-/* V66 : presentation uniquement, sans changement des modeles */
-.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;align-items:stretch}
-.tools-grid>.tool-card{aspect-ratio:1/1;min-width:0;display:flex;justify-content:space-between;border:1px solid #fdba74;border-radius:16px;background:#fff;box-shadow:0 3px 12px #9a341214;overflow:hidden}
-.tools-grid>.tool-card .tool-header{flex:1;flex-direction:column;justify-content:center;text-align:center;gap:10px;padding:12px 9px;border-left:0;background:linear-gradient(145deg,#9a3412,#c2410c);width:100%}
-.tools-grid>.tool-card .tool-header h3{font-size:clamp(.85rem,2.4vw,1.22rem);line-height:1.28;overflow-wrap:anywhere}
-.tools-grid>.tool-card .tool-icon{width:48px;height:48px;font-size:1.65rem}
-.tools-grid>.tool-card .tool-body{flex:0;padding:10px;width:100%}
-.tools-grid>.tool-card .tool-action{font-size:clamp(.72rem,2vw,.95rem);line-height:1.25}
-.tools-grid>.identifier-panel,.tools-grid>.calc-panel,.tools-grid>.tool-inline-panel,.tools-grid>.inrs-module-host{grid-column:1/-1}
-.tools-grid>.tool-card[aria-expanded=true]{outline:3px solid #ea580c;outline-offset:2px}
-.gmu-reference{background:#fff7ed!important;border:2px solid #ea580c!important;padding:12px!important;color:#431407!important;color-scheme:light}
-.gmu-reference>summary{color:#7c2d12!important;font-size:1.06rem;font-weight:850!important}
-.gmu-reference .cmic-perimeter{background:#fff!important;color:#292524!important;border:1px solid #fdba74!important;border-left:4px solid #ea580c!important;margin:8px 0 0;padding:12px}
-.gmu-reference .cmic-perimeter h4,.gmu-reference .cmic-perimeter-intro,.gmu-reference .cmic-perimeter-note{color:#431407!important}
-.gmu-reference .cmic-perimeter-grid input,.gmu-reference .cmic-perimeter-grid select{min-height:48px;font-size:16px;border-color:#c2410c;color:#292524;background:#fff}
-.gmu-reference .cmic-perimeter-result{background:#fff1df!important;color:#431407!important;border:1px solid #ea580c!important;padding:14px}
-.gmu-reference .cmic-perimeter-result strong,.gmu-reference .cmic-perimeter-result a{color:#7c2d12!important}
-.gmu-reference .cmic-big{display:block;font-size:clamp(1.6rem,5vw,2.2rem)!important;font-weight:900!important;color:#9a3412!important;line-height:1.2;margin:8px 0}
-.final-summary{border:2px solid #ea580c!important;background:#fff7ed!important;padding:16px!important}
-.final-summary h4{font-size:1.35rem!important;color:#7c2d12!important}
-.final-summary-grid .summary-card,.result-kpi{background:#fff!important;border:1px solid #fdba74!important;border-radius:12px;padding:14px!important;color:#292524!important}
-.final-summary-grid .summary-card strong,.result-kpi strong,.result-step .big-result,.step-result .big-result{font-size:clamp(1.35rem,4vw,1.9rem)!important;font-weight:900!important;color:#9a3412!important;line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.summary-card>span,.result-kpi span{font-size:.84rem!important;color:#7c2d12!important;letter-spacing:0!important}
-.summary-card small{color:#57534e!important;font-size:.88rem!important}
-.summary-card.emphasis,.summary-card.uvce-card{border:2px solid #ea580c!important;background:#fffaf5!important}
-.calc-result.show,.step-result.show,.result-step{border-left:5px solid #ea580c!important;background:#fff7ed!important;color:#431407!important}
-@media(max-width:480px){.tools-grid{gap:9px!important}.tools-grid>.tool-card{aspect-ratio:auto;min-height:170px}.tools-grid>.tool-card .tool-header h3{font-size:.85rem}.tools-grid>.tool-card .tool-icon{width:38px;height:38px;font-size:1.35rem}.tools-grid>.tool-card .tool-header{padding:10px 6px;gap:6px}.final-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.summary-card{padding:10px!important}}
 </style>
 </head>
 
@@ -2362,18 +2300,6 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         Le résultat apparaît immédiatement sous l'étape concernée, avant de passer à l'étape suivante.
         Les valeurs qui doivent être lues sur un abaque restent saisies manuellement.
       </div>
-
-      <section class="cmic-perimeter" data-perimeter-module="fuite_gaz" aria-label="Périmètres et références de protection">
-  <h4>🛡️ Périmètres de protection — référence initiale</h4>
-  <p class="cmic-perimeter-intro">Comparer les données de l'incident aux recommandations publiées. <strong>Les distances d'effet des calculs expérimentaux ne réduisent jamais cette référence.</strong></p>
-  <div class="cmic-perimeter-grid">
-   <label>Numéro ONU confirmé <input class="cmic-perimeter-onu" type="text" inputmode="numeric" maxlength="4" placeholder="Ex. 1049" aria-label="Numéro ONU pour la référence de protection"></label>
-   <label>Situation <select class="cmic-perimeter-situation"><option value="leak">Fuite / déversement</option><option value="major">Fuite majeure (qualification intervention)</option><option value="fire">Incendie impliquant le contenant</option></select></label>
-   <label>Type de site / contenant <select class="cmic-perimeter-context"><option value="unknown">Non renseigné</option><option value="transport">Transport : citerne, wagon-citerne ou citerne routière</option><option value="fixed">Installation fixe / réservoir industriel</option><option value="other">Autre situation</option></select></label>
-  </div>
-  <div class="cmic-perimeter-result" role="status" aria-live="polite">Saisir et confirmer le code ONU pour consulter une référence disponible.</div>
-  <p class="cmic-perimeter-note">GMU 2024 : référentiel de <strong>phase initiale d'accident de transport</strong>. L'installation fixe nécessite une étude spécifique. Vérifier également l'éventuel tableau vert (produits toxiques) et les consignes locales. Ni la dispersion simplifiée ni l'UVCE/BLEVE pédagogique ne produisent ici de périmètre validé.</p>
- </section>
 
       <div class="school-step">
         <h4><span class="step-badge">1</span>Récupération des données</h4>
@@ -2502,11 +2428,6 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
             </select>
           </div>
 
-          <div class="calc-field">
-            <label for="leakGamma">Coefficient isentropique γ = Cp/Cv (sans unité)</label>
-            <input id="leakGamma" type="number" inputmode="decimal" step="0.01" min="1.01" max="2" placeholder="Valeur documentée pour le gaz">
-            <small>Obligatoire pour le débit de gaz compressible. Ne pas déduire γ du numéro ONU sans source fiable.</small>
-          </div>
           <div class="calc-field" id="leakCdCustomWrap" style="display:none;">
             <label for="leakCdCustom">Cd du Venturi (&gt; 1)</label>
             <input id="leakCdCustom" type="number" inputmode="decimal" step="0.01" min="1" placeholder="Valeur selon α">
@@ -2516,8 +2437,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <div class="formula-card">
           <code>S = π × R²</code><br>
           <code>ΔP = (Préservoir - 1,013) × 10⁵</code> Pa<br>
-          <code>Qgaz = Cd × S × P₀ × √[γ/(Rs × T₀) × F(Paval/P₀, γ)]</code><br>
-          <small>Gaz parfait : débit compressible isentropique initial, avec étranglement sonique. γ documenté indispensable. Durée estimée par intégration de la dépressurisation isotherme à l’étape 5.</small>
+          <code>Qgaz = Cd × S × √(ρgaz × ΔP / 2)</code>
         </div>
         <div class="calc-result step-result" id="resultStep4" aria-live="polite"></div>
       </div>
@@ -2526,8 +2446,8 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <h4><span class="step-badge">5</span>Temps de vidange du contenant</h4>
 
         <div class="formula-card">
-          <code>dm/dt = −Q(P)</code> ; <code>m(P) = P × V / (Rs × T)</code><br>
-          <small>Temps calculé numériquement jusqu’à l’équilibre atmosphérique, modèle de gaz parfait <strong>isotherme à volume fixe</strong>. Ne pas confondre avec une durée certifiée : en réalité la température évolue, ainsi que Cd, Z et les conditions du rejet. Pour les hautes pressions, le résultat est indicatif et non qualifié.</small>
+          <code>T = mproduit / Q</code> en secondes.<br>
+          <small>Pour ce module phase gazeuse, l'outil utilise le Qgaz obtenu à l'étape 4.</small>
         </div>
         <div class="calc-result step-result" id="resultStep5" aria-live="polite"></div>
       </div>
@@ -2550,7 +2470,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <div class="formula-card">
           <code>Vvent (m/s) = Vvent (km/h) × 1000 / 3600</code><br>
           <code>ttransfert = distance / vitesse_vent</code><br>
-          <code>tdurée_rejet = intégration de Q(P) dans le temps (hypothèse isotherme)</code><br>
+          <code>tdurée_rejet = mproduit / Qtotal_fuite</code><br>
           Si <code>tdurée_rejet &gt; 4 × ttransfert</code> → <strong>panache</strong>.<br>
           Si <code>tdurée_rejet &lt; 4 × ttransfert</code> → <strong>bouffée</strong>.
         </div>
@@ -2593,7 +2513,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
             <input id="uvceMassReleased" type="number" inputmode="decimal" step="any" min="0" placeholder="À renseigner selon le scénario">
           </div>
 
-          <div class="calc-field"><label for="uvceGas">Gaz retenu pour l'UVCE</label><select id="uvceGas"><option value="">Sélectionner le gaz</option><option value="methane">Méthane</option><option value="propane">Propane</option><option value="butane">Butane</option><option value="propylene">Propylène</option><option value="acetylene">Acétylène</option><option value="hydrogen">Hydrogène</option></select><small>PCI issu des tableaux du mémento RCH. Masse du scénario à confirmer.</small></div>
+          <div class="calc-field"><label for="uvceGas">Gaz retenu pour l'UVCE</label><select id="uvceGas"><option value="">Sélectionner le gaz (obligatoire)</option><option value="methane">Méthane — 0,68 kg/m³ ; 9,5 %</option><option value="propane">Propane — 1,91 kg/m³ ; 4 %</option><option value="butane">Butane — 2,5 kg/m³ ; 3,1 %</option><option value="propylene">Propylène / propène — 1,81 kg/m³ ; 4,4 %</option><option value="acetylene">Acétylène — 1,11 kg/m³ ; 7,7 %</option><option value="hydrogen">Hydrogène — 0,065 kg/m³ ; 29,5 %</option></select><small>Les données de masse volumique et de concentration stœchiométrique proviennent du tableau fourni.</small></div>
           <div class="calc-field" style="display:none;">
             <label for="uvcePciPreset">PCI du produit (MJ/kg)</label>
             <select id="uvcePciPreset">
@@ -2621,13 +2541,16 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
           </div>
         </div>
 
-        <div class="formula-card">Méthode indicative TNT du mémento RCH 001 (p. 4). Seuils 50 / 140 / 200 mbar.</div>
+        <div class="formula-card">
+          <code>Vexplosible = m (kg) / [ρgaz (kg/m³) × Cstœch (coefficient numérique)]</code><br>
+          Distances 20 / 50 / 140 / 200 mbar : lecture approchée de l'abaque (0 à 20 000 m³), sans extrapolation.
+        </div>
         <div class="calc-result step-result" id="resultStep7B" aria-live="polite"></div>
       </div>
 
       <div class="calc-note">
         <strong>Transparence :</strong> les calculs restent séparés par étape.
-        Le CTA et la masse réellement libérée pour l'UVCE ne sont jamais inventés. Les distances UVCE sont des estimations indicatives du mémento, non des périmètres validés.
+        Le CTA et la masse réellement libérée pour l'UVCE ne sont jamais inventés. Les distances UVCE sont lues approximativement sur l'abaque fourni (0 à 20 000 m³).
       </div>
 
       <div class="final-summary" id="rchFinalSummary" aria-live="polite">
@@ -2677,13 +2600,13 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
           </div>
 
           <div class="summary-card uvce-card">
-            <span>Équivalent TNT indicatif</span>
+            <span>Volume explosible</span>
             <strong id="sumTnt">—</strong>
-            <small>Hypothèse du mémento</small>
+            <small>Volume exploitable sur l'abaque</small>
           </div>
 
           <div class="summary-uvce-thresholds" aria-label="Distances des effets UVCE selon les seuils de surpression">
-          <div class="summary-card uvce-card"><span>20 mbar</span><strong id="sumR20">—</strong><small>Non déterminé par le mémento</small></div>
+          <div class="summary-card uvce-card"><span>20 mbar</span><strong id="sumR20">—</strong><small>Lecture indicative de l'abaque</small></div>
           <div class="summary-card uvce-card">
             <span>50 mbar</span>
             <strong id="sumR50">—</strong>
@@ -2713,19 +2636,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <button class="calc-btn secondary" type="button" id="resetLeak">Réinitialiser</button>
         <button class="calc-btn secondary" type="button" id="closeLeakCalc">Fermer l'outil</button>
       </div>
-    <div class="cmic-science-module" aria-label="Calcul intermédiaire en cours de validation"><div class="labBadge">CALCUL INTERMÉDIAIRE / NON VALIDÉ POUR DÉCISION OPÉRATIONNELLE</div><h3>Dispersion — concentration gaussienne en un point</h3><div class="labGrid"><div class="labPanel"><h3>Dispersion gaussienne</h3>
-<p class="labCaveat">Concentration théorique <b>en un point</b>, pas une distance de sécurité. Uniquement source continue stationnaire, atmosphère homogène, gaz neutre/passif, vent établi, sigmas fournis par un modèle approprié. Non valable pour jet H₂ à 300 bar, gaz dense ou flashing.</p>
-<label for="v61Q">Débit massique continu Q (kg/s)</label><input id="v61Q" min="0" step="any" type="number" value="1"/>
-<label for="v61Wind">Vent à hauteur de panache u (m/s)</label><input id="v61Wind" min="0" step="any" type="number" value="5"/>
-<label for="v61Sy">Écart-type horizontal σy au récepteur (m)</label><input id="v61Sy" min="0" step="any" type="number" value="20"/>
-<label for="v61Sz">Écart-type vertical σz au récepteur (m)</label><input id="v61Sz" min="0" step="any" type="number" value="10"/>
-<label for="v61H">Hauteur source effective H (m)</label><input id="v61H" min="0" step="any" type="number" value="0"/>
-<label for="v61Y">Écart latéral récepteur y (m)</label><input id="v61Y" step="any" type="number" value="0"/>
-<label for="v61Z">Hauteur récepteur z (m)</label><input id="v61Z" min="0" step="any" type="number" value="0"/>
-<button id="v61GaussBtn" type="button">Calculer la concentration au point</button><div aria-live="polite" class="labOutput" id="v61GaussOut">En attente</div>
-<p class="labRef"><a href="https://www.ineris.fr/fr/omega-12-methodes-evaluation-prevention-risques-accidentels-dispersion-atmospherique-mecanismes" rel="noopener" target="_blank">INERIS Ω12</a> ; <a href="https://aida.ineris.fr/reglementation/circulaire-100510-recapitulant-regles-methodologiques-applicables-etudes-dangers-a" rel="noopener" target="_blank">AIDA, domaine de validité gaussien</a>.</p>
-</div></div></div>
-</section>
+    </section>
 
     <button type="button" class="tool-card" id="openToxicLiquefiedCalc" aria-expanded="false" aria-controls="toxicLiquefiedCalcPanel">
       <div class="tool-header">
@@ -2757,18 +2668,6 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <strong>Méthode RCH 003 :</strong> calcul automatique étape par étape, en conservant les valeurs issues du SPG/BIG et les lectures d'abaques sous la responsabilité de l'utilisateur.
         <br><strong>Important :</strong> le remplissage peut être saisi jusqu’à 100 % (le mémento retient 85 % maximum). Pour la dispersion, le débit utilisé est <strong>Qgaz</strong> et non Qmono ou Qdiphasique.
       </div>
-
-      <section class="cmic-perimeter" data-perimeter-module="fuite_liquefie" aria-label="Périmètres et références de protection">
-  <h4>🛡️ Périmètres de protection — référence initiale</h4>
-  <p class="cmic-perimeter-intro">Comparer les données de l'incident aux recommandations publiées. <strong>Les distances d'effet des calculs expérimentaux ne réduisent jamais cette référence.</strong></p>
-  <div class="cmic-perimeter-grid">
-   <label>Numéro ONU confirmé <input class="cmic-perimeter-onu" type="text" inputmode="numeric" maxlength="4" placeholder="Ex. 1049" aria-label="Numéro ONU pour la référence de protection"></label>
-   <label>Situation <select class="cmic-perimeter-situation"><option value="leak">Fuite / déversement</option><option value="major">Fuite majeure (qualification intervention)</option><option value="fire">Incendie impliquant le contenant</option></select></label>
-   <label>Type de site / contenant <select class="cmic-perimeter-context"><option value="unknown">Non renseigné</option><option value="transport">Transport : citerne, wagon-citerne ou citerne routière</option><option value="fixed">Installation fixe / réservoir industriel</option><option value="other">Autre situation</option></select></label>
-  </div>
-  <div class="cmic-perimeter-result" role="status" aria-live="polite">Saisir et confirmer le code ONU pour consulter une référence disponible.</div>
-  <p class="cmic-perimeter-note">GMU 2024 : référentiel de <strong>phase initiale d'accident de transport</strong>. L'installation fixe nécessite une étude spécifique. Vérifier également l'éventuel tableau vert (produits toxiques) et les consignes locales. Ni la dispersion simplifiée ni l'UVCE/BLEVE pédagogique ne produisent ici de périmètre validé.</p>
- </section>
 
       <div class="school-step">
         <h4><span class="step-badge">1</span>Récupération des données</h4>
@@ -2850,7 +2749,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
           <div class="calc-field"><label for="toxPipeLength">L - longueur entre le bac et la fuite (m)</label><input id="toxPipeLength" type="number" inputmode="decimal" step="any" min="0"></div>
           <div class="calc-field"><label for="toxPipeDiameter">D - diamètre de la canalisation</label><input id="toxPipeDiameter" type="number" inputmode="decimal" step="any" min="0"></div>
           <div class="calc-field"><label for="toxPipeDiameterUnit">Unité de D</label><select id="toxPipeDiameterUnit"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="inch">pouce</option></select></div>
-          <div class="calc-field" id="toxTankLiquidFlowWrap"><label for="toxTankLiquidFlow">Débit total établi séparément (kg/s)</label><input id="toxTankLiquidFlow" type="number" inputmode="decimal" step="any" min="0"></div><div class="calc-field"><label for="toxVerifiedGasFlow">Débit gazeux établi séparément (kg/s)</label><input id="toxVerifiedGasFlow" type="number" inputmode="decimal" step="any" min="0"><small>Ne pas confondre avec le débit total. Indiquer une valeur justifiée.</small></div><div class="calc-field"><label for="toxFlowSource">Origine des débits (obligatoire)</label><input id="toxFlowSource" type="text" placeholder="Mesure ou méthode validée"><small>Les débits saisis ne sont pas validés par CMIC-OPS.</small><small>Débit établi séparément par une méthode validée ou une mesure. Ne pas utiliser Qgaz seul.</small></div>
+          <div class="calc-field" id="toxTankLiquidFlowWrap" style="display:none;"><label for="toxTankLiquidFlow">Débit total de rejet retenu (kg/s)</label><input id="toxTankLiquidFlow" type="number" inputmode="decimal" step="any" min="0"><small>Pour L &lt; 3D, RCH 003 ne fournit pas Qdiphasique total. Renseigner ici un débit total déterminé séparément ; Qgaz seul ne convient pas.</small></div>
         </div>
         <div class="formula-card">
           <code>S = π × R²</code><br>
@@ -2903,7 +2802,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <h4><span class="step-badge">10</span>Effets de l'UVCE</h4>
         <div class="calc-grid">
           <div class="calc-field"><label for="toxUvceMass">Masse de gaz libérée mc (kg)</label><input id="toxUvceMass" type="number" inputmode="decimal" step="any" min="0"></div>
-          <div class="calc-field"><label for="toxUvceGas">Gaz retenu pour l'UVCE</label><select id="toxUvceGas"><option value="">Sélectionner le gaz</option><option value="methane">Méthane</option><option value="propane">Propane</option><option value="butane">Butane</option><option value="propylene">Propylène</option><option value="acetylene">Acétylène</option><option value="hydrogen">Hydrogène</option></select></div>
+          <div class="calc-field"><label for="toxUvceGas">Gaz retenu pour l'UVCE</label><select id="toxUvceGas"><option value="">Sélectionner le gaz (obligatoire)</option><option value="methane">Méthane — 0,68 kg/m³ ; 9,5 %</option><option value="propane">Propane — 1,91 kg/m³ ; 4 %</option><option value="butane">Butane — 2,5 kg/m³ ; 3,1 %</option><option value="propylene">Propylène / propène — 1,81 kg/m³ ; 4,4 %</option><option value="acetylene">Acétylène — 1,11 kg/m³ ; 7,7 %</option><option value="hydrogen">Hydrogène — 0,065 kg/m³ ; 29,5 %</option></select></div>
           <div class="calc-field" style="display:none;">
             <label for="toxUvcePciPreset">PCI (MJ/kg)</label>
             <select id="toxUvcePciPreset">
@@ -2925,7 +2824,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
           </div>
           <div class="calc-field" style="display:none;"><label for="toxUvceYield">Rendement explosion (%)</label><input id="toxUvceYield" type="number" inputmode="decimal" step="any" min="0" max="100" value="5"><small>RCH 003 : 5 % pour un UVCE.</small></div>
         </div>
-        <div class="formula-card">Méthode indicative TNT du mémento RCH 003 (p. 5). Seuils 50 / 140 / 200 mbar.</div>
+        <div class="formula-card"><code>Vexplosible = m / (ρgaz × Cstœch)</code> (Cstœch utilisé directement : hydrogène = 29,5, sans division par 100). Distances 20 / 50 / 140 / 200 mbar : lecture approximative de l'abaque, sans extrapolation.</div>
         <div class="calc-result step-result" id="toxResult10" aria-live="polite"></div>
       </div>
 
@@ -2943,7 +2842,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
           <div class="summary-card"><span>Rejet</span><strong id="toxSumRelease">—</strong><small>Panache / bouffée</small></div>
           <div class="summary-card"><span>Concentration ext.</span><strong id="toxSumCext">—</strong><small>ppm</small></div>
           <div class="summary-card"><span>Concentration int.</span><strong id="toxSumCint">—</strong><small>ppm</small></div>
-          <div class="summary-card uvce-card"><span>UVCE 50 / 140 / 200 mbar</span><strong id="toxSumUvce">—</strong><small>Rayons indicatifs — non validés</small></div>
+          <div class="summary-card uvce-card"><span>UVCE 20 / 50 / 140 / 200 mbar</span><strong id="toxSumUvce">—</strong><small>Rayons de surpression</small></div>
         </div>
       </div>
 
@@ -2951,16 +2850,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <button class="calc-btn secondary" type="button" id="resetToxicLiquefiedCalc">Réinitialiser</button>
         <button class="calc-btn secondary" type="button" id="closeToxicLiquefiedCalc">Fermer l'outil</button>
       </div>
-    <div class="cmic-science-module" aria-label="Calcul intermédiaire en cours de validation"><div class="labBadge">CALCUL INTERMÉDIAIRE / NON VALIDÉ POUR DÉCISION OPÉRATIONNELLE</div><h3>Bilan de vaporisation instantanée — fuite de gaz liquéfié</h3><div class="labGrid"><div class="labPanel"><h3>Fraction flash adiabatique</h3>
-<p class="labCaveat">Bilan énergétique simplifié, <b>pas</b> un modèle de débit HEM. Applicable à une phase liquide surchauffée qui se détend vers une pression où sa température d'ébullition est connue. Pas applicable à H₂ comprimé à 20 °C.</p>
-<label for="v61Tinitial">Température du liquide avant rejet (°C)</label><input id="v61Tinitial" step="any" type="number" value="40"/>
-<label for="v61Tboil">Température d'ébullition à la pression aval (°C)</label><input id="v61Tboil" step="any" type="number" value="-42"/>
-<label for="v61Cp">Capacité thermique massique liquide Cp (kJ/kg/K)</label><input id="v61Cp" min="0" step="any" type="number" value="2.5"/>
-<label for="v61Hvap">Enthalpie massique de vaporisation à l'aval (kJ/kg)</label><input id="v61Hvap" min="0" step="any" type="number" value="350"/>
-<button id="v61FlashBtn" type="button">Calculer la fraction flash</button><div aria-live="polite" class="labOutput" id="v61FlashOut">En attente</div>
-<p class="labRef">Référence pour les limites du calcul de rejet : HSE RR1189, <a href="https://www.hse.gov.uk/research/rrhtm/rr1189.htm" rel="noopener" target="_blank">Modelling flashing liquid releases</a>.</p>
-</div></div></div>
-</section>
+    </section>
 
     <button type="button" class="tool-card" id="openFireLiquefiedCalc" aria-expanded="false" aria-controls="fireLiquefiedCalcPanel">
       <div class="tool-header">
@@ -2974,37 +2864,21 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
     </button>
 
     <section class="calc-panel" id="fireLiquefiedCalcPanel" aria-labelledby="fireLiquefiedCalcTitle">
-      <h3 id="fireLiquefiedCalcTitle">RCH 004 - Réservoir de gaz exposé à un incendie</h3>
+      <h3 id="fireLiquefiedCalcTitle">RCH 004 - Gaz inflammable liquéfié sous pression soumis à un incendie</h3>
 
       <div class="school-intro">
-        <strong>Choisir la phase du produit :</strong> le gaz comprimé et le gaz liquéfié utilisent des calculs différents. Les corrélations BLEVE sont réservées au gaz liquéfié.
+        <strong>Méthode RCH 004 :</strong> calcul automatique étape par étape des masses, des effets thermiques d'un BLEVE et des effets de surpression.
         <br><strong>Important :</strong> taux de remplissage saisissable jusqu’à 100 % (le mémento retient normalement 85 % maximum). Pour une citerne vide mais non dégazée, utiliser le volume total du contenant et la pression atmosphérique pour la phase gazeuse.
       </div>
-
-      <section class="cmic-perimeter" data-perimeter-module="incendie" aria-label="Périmètres et références de protection">
-  <h4>🛡️ Périmètres de protection — référence initiale</h4>
-  <p class="cmic-perimeter-intro">Comparer les données de l'incident aux recommandations publiées. <strong>Les distances d'effet des calculs expérimentaux ne réduisent jamais cette référence.</strong></p>
-  <div class="cmic-perimeter-grid">
-   <label>Numéro ONU confirmé <input class="cmic-perimeter-onu" type="text" inputmode="numeric" maxlength="4" placeholder="Ex. 1049" aria-label="Numéro ONU pour la référence de protection"></label>
-   <label>Situation <select class="cmic-perimeter-situation"><option value="leak">Fuite / déversement</option><option value="major">Fuite majeure (qualification intervention)</option><option value="fire">Incendie impliquant le contenant</option></select></label>
-   <label>Type de site / contenant <select class="cmic-perimeter-context"><option value="unknown">Non renseigné</option><option value="transport">Transport : citerne, wagon-citerne ou citerne routière</option><option value="fixed">Installation fixe / réservoir industriel</option><option value="other">Autre situation</option></select></label>
-  </div>
-  <div class="cmic-perimeter-result" role="status" aria-live="polite">Saisir et confirmer le code ONU pour consulter une référence disponible.</div>
-  <p class="cmic-perimeter-note">GMU 2024 : référentiel de <strong>phase initiale d'accident de transport</strong>. L'installation fixe nécessite une étude spécifique. Vérifier également l'éventuel tableau vert (produits toxiques) et les consignes locales. Ni la dispersion simplifiée ni l'UVCE/BLEVE pédagogique ne produisent ici de périmètre validé.</p>
- </section>
 
       <div class="school-step">
         <h4><span class="step-badge">1</span>Récupération des données</h4>
         <div class="calc-grid">
           <div class="calc-field"><label for="fireProduct">Produit</label><input id="fireProduct" type="text" placeholder="Ex. Propane"></div>
-          <div class="calc-field"><label for="firePhaseMode">État du produit dans le réservoir</label><select id="firePhaseMode"><option value="auto">Détection automatique (si identifiable)</option><option value="compressed">Gaz comprimé (sans liquide)</option><option value="liquefied">Gaz liquéfié (phase liquide présente)</option></select><small id="firePhaseHint">Le cas hydrogène à 20 °C sera identifié comme gaz comprimé.</small></div>
-          <div class="calc-field fire-compressed-only" hidden><label for="fireCompressedPressure">Pression de stockage (bar)</label><input id="fireCompressedPressure" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex. 300"><small>Ne pas renseigner cette pression dans la case PVS.</small></div>
-          <div class="calc-field fire-compressed-only" hidden><label for="firePressureReference">Type de pression</label><select id="firePressureReference"><option value="gauge">Manométrique (bar relatifs)</option><option value="absolute">Absolue (bar abs.)</option></select></div>
-          <div class="calc-field fire-compressed-only" hidden><label for="fireCompressibility">Facteur de compressibilité Z (facultatif)</label><input id="fireCompressibility" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex. 1,19"><small>Si absent, estimation gaz parfait Z = 1, non corrigée à haute pression.</small></div>
-          <div class="calc-field fire-liquefied-only"><label for="fireLiquidDensity">Densité du liquide <small>(non requise si citerne vide non dégazée)</small></label><input id="fireLiquidDensity" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG"></div>
+          <div class="calc-field"><label for="fireLiquidDensity">Densité du liquide <small>(non requise si citerne vide non dégazée)</small></label><input id="fireLiquidDensity" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG"></div>
           <div class="calc-field"><label for="fireGasDensityRef">Densité du gaz - référence (facultatif)</label><input id="fireGasDensityRef" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG"></div>
           <div class="calc-field"><label for="fireMolarMass">Masse molaire M (g/mol)</label><input id="fireMolarMass" type="number" inputmode="decimal" step="any" min="0" placeholder="Ex. 44,1"></div>
-          <div class="calc-field fire-liquefied-only"><label for="firePvs">Pression de vapeur saturante PVS (bar abs.)</label><input id="firePvs" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG"></div>
+          <div class="calc-field"><label for="firePvs">Pression de vapeur saturante PVS (bar abs.)</label><input id="firePvs" type="number" inputmode="decimal" step="any" min="0" placeholder="SPG / BIG"></div>
           <div class="calc-field"><label for="fireTemp">Température du produit (°C)</label><input id="fireTemp" type="number" inputmode="decimal" step="any" placeholder="Ex. 20"></div>
           <div class="calc-field rch-quantity-field" data-rch-volume="fireVolume">
             <label for="fireVolumeMode">Donnée disponible pour le contenant</label>
@@ -3022,8 +2896,8 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
             </div>
             <small id="fireVolumeMassInfo" class="rch-quantity-info" aria-live="polite">Choisir une donnée d’entrée. Les calculs restent fondés sur le volume équivalent.</small>
           </div>
-          <div class="calc-field fire-liquefied-only"><label for="fireFillRate">Taux de remplissage (%)</label><input id="fireFillRate" type="number" inputmode="decimal" step="any" min="0" max="100" value="85"><small>Saisie jusqu’à 100 % autorisée ; au-delà de 85 %, vérifier l’hypothèse physique et les prescriptions de remplissage applicables.</small></div>
-          <div class="calc-field fire-special-case fire-liquefied-only">
+          <div class="calc-field"><label for="fireFillRate">Taux de remplissage (%)</label><input id="fireFillRate" type="number" inputmode="decimal" step="any" min="0" max="100" value="85"><small>Saisie jusqu’à 100 % autorisée ; au-delà de 85 %, vérifier l’hypothèse physique et les prescriptions de remplissage applicables.</small></div>
+          <div class="calc-field fire-special-case">
             <div class="fire-special-head">
               <div>
                 <span class="fire-special-kicker">Cas particulier</span>
@@ -3065,7 +2939,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <div class="calc-result step-result" id="fireResult4" aria-live="polite"></div>
       </div>
 
-      <div class="school-step fire-liquefied-step" id="fireLeakModule">
+      <div class="school-step" id="fireLeakModule">
         <h4><span class="step-badge">4 bis</span>Module complémentaire — Débit de fuite</h4>
         <div class="school-intro">
           <strong>Complément au RCH 004 :</strong> estimation d’un débit de fuite liquide / diphasique sur la base de la méthode de fuite du RCH 003.
@@ -3095,7 +2969,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <div class="calc-result step-result" id="fireLeakResult" aria-live="polite"></div>
       </div>
 
-      <div class="school-step fire-liquefied-step">
+      <div class="school-step">
         <h4><span class="step-badge">5</span>Calcul des effets thermiques (BLEVE)</h4>
         <div class="formula-card">
           <code>Diamètre boule de feu = 6,48 × Mliquide^0,325</code><br>
@@ -3106,7 +2980,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <div class="calc-result step-result" id="fireResult5" aria-live="polite"></div>
       </div>
 
-      <div class="school-step fire-liquefied-step">
+      <div class="school-step">
         <h4><span class="step-badge">6</span>Calcul des effets de surpression</h4>
         <div class="calc-grid">
           <div class="calc-field">
@@ -3138,7 +3012,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <div class="calc-result step-result" id="fireResult6" aria-live="polite"></div>
       </div>
 
-      <div class="calc-note"><strong>RCH 004 :</strong> pour un gaz comprimé, utiliser la pression de stockage, non la PVS ; aucune corrélation BLEVE liquide ne s'applique. Les données produit (densités, masse molaire, PVS et PCI) restent des données d'entrée issues du SPG/BIG ou d'une source de référence.</div>
+      <div class="calc-note"><strong>RCH 004 :</strong> les données produit (densités, masse molaire, PVS et PCI) restent des données d'entrée issues du SPG/BIG ou d'une source de référence.</div>
 
       <div class="final-summary" id="fireFinalSummary" aria-live="polite">
         <div class="final-summary-head"><div><span class="final-summary-kicker">Synthèse RCH 004</span><h4>Résumé opérationnel</h4></div><span class="final-summary-status" id="fireSummaryStatus">En attente de données</span></div>
@@ -3181,13 +3055,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <button class="calc-btn secondary" type="button" id="resetFireLiquefiedCalc">Réinitialiser</button>
         <button class="calc-btn secondary" type="button" id="closeFireLiquefiedCalc">Fermer l'outil</button>
       </div>
-    <div class="cmic-science-module" aria-label="Calcul intermédiaire en cours de validation"><div class="labBadge">CALCUL INTERMÉDIAIRE / NON VALIDÉ POUR DÉCISION OPÉRATIONNELLE</div><h3>Boule de feu — géométrie BLEVE documentaire</h3><div class="labGrid"><div class="labPanel"><h3>Boule de feu BLEVE</h3>
-<p class="labCaveat">Reproduction <b>traçable</b> des corrélations du mémento SDIS de l'Eure RCH 004 (2024). Les corrélations ne démontrent ni la survenue d'un BLEVE ni l'aptitude à prédire les flux thermiques. Strictement une comparaison documentaire.</p>
-<label for="v61BleveM">Masse liquide retenue dans le scénario BLEVE (kg)</label><input id="v61BleveM" min="0" step="any" type="number" value="1000"/>
-<button id="v61BleveBtn" type="button">Calculer diamètre et durée</button><div aria-live="polite" class="labOutput" id="v61BleveOut">En attente</div>
-<p class="labRef">Mémento RCH 004, formules 5.1 et 5.2 ; limites et comparaison : <a href="https://www.ineris.fr/fr/omega-5-bleve-phenomenologie-modelisation-effets" rel="noopener" target="_blank">INERIS Ω5</a>. Pas d'extrapolation aux gaz comprimés.</p>
-</div></div></div>
-</section>
+    </section>
 
 
     <button type="button" class="tool-card" id="openSpillConfinedCalc" aria-expanded="false" aria-controls="spillConfinedCalcPanel">
@@ -3208,18 +3076,6 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <strong>Méthode RCH 005 :</strong> calcul automatique étape par étape pour un épandage de liquide inflammable dans un local confiné.
         <br><strong>Hypothèse du mémento :</strong> le local est considéré clos et la vaporisation peut se poursuivre jusqu'à la pression de vapeur saturante (PVS), sous réserve qu'il y ait suffisamment de matière.
       </div>
-
-      <section class="cmic-perimeter" data-perimeter-module="confinement" aria-label="Périmètres et références de protection">
-  <h4>🛡️ Périmètres de protection — référence initiale</h4>
-  <p class="cmic-perimeter-intro">Comparer les données de l'incident aux recommandations publiées. <strong>Les distances d'effet des calculs expérimentaux ne réduisent jamais cette référence.</strong></p>
-  <div class="cmic-perimeter-grid">
-   <label>Numéro ONU confirmé <input class="cmic-perimeter-onu" type="text" inputmode="numeric" maxlength="4" placeholder="Ex. 1049" aria-label="Numéro ONU pour la référence de protection"></label>
-   <label>Situation <select class="cmic-perimeter-situation"><option value="leak">Fuite / déversement</option><option value="major">Fuite majeure (qualification intervention)</option><option value="fire">Incendie impliquant le contenant</option></select></label>
-   <label>Type de site / contenant <select class="cmic-perimeter-context"><option value="unknown">Non renseigné</option><option value="transport">Transport : citerne, wagon-citerne ou citerne routière</option><option value="fixed">Installation fixe / réservoir industriel</option><option value="other">Autre situation</option></select></label>
-  </div>
-  <div class="cmic-perimeter-result" role="status" aria-live="polite">Saisir et confirmer le code ONU pour consulter une référence disponible.</div>
-  <p class="cmic-perimeter-note">GMU 2024 : référentiel de <strong>phase initiale d'accident de transport</strong>. L'installation fixe nécessite une étude spécifique. Vérifier également l'éventuel tableau vert (produits toxiques) et les consignes locales. Ni la dispersion simplifiée ni l'UVCE/BLEVE pédagogique ne produisent ici de périmètre validé.</p>
- </section>
 
       <div class="school-step">
         <h4><span class="step-badge">1</span>Récupération des données</h4>
@@ -3371,17 +3227,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <button class="calc-btn secondary" type="button" id="resetSpillConfinedCalc">Réinitialiser</button>
         <button class="calc-btn secondary" type="button" id="closeSpillConfinedCalc">Fermer l'outil</button>
       </div>
-    <div class="cmic-science-module" aria-label="Calcul intermédiaire en cours de validation"><div class="labBadge">CALCUL INTERMÉDIAIRE / NON VALIDÉ POUR DÉCISION OPÉRATIONNELLE</div><h3>UVCE — bilan de mélange et énergie</h3><div class="labGrid"><div class="labPanel"><h3>Bilan UVCE</h3>
-<p class="labCaveat">Bilan de matière <b>conditionnel</b> : si toute la masse forme un mélange uniforme à la concentration supposée. Ne calcule ni la taille réelle du nuage ni la sévérité ni les distances de surpression.</p>
-<label for="v61Mc">Masse de combustible supposée dans le nuage mc (kg)</label><input id="v61Mc" min="0" step="any" type="number" value="10"/>
-<label for="v61Rho">Masse volumique du gaz aux conditions du mélange (kg/m³)</label><input id="v61Rho" min="0" step="any" type="number" value="1.91"/>
-<label for="v61Sto">Concentration volumique supposée du combustible (%)</label><input id="v61Sto" max="100" min="0" step="any" type="number" value="4"/>
-<label for="v61Pci">PCI (MJ/kg)</label><input id="v61Pci" min="0" step="any" type="number" value="45.8"/>
-<label for="v61Eta">Fraction énergétique hypothétique η (%)</label><input id="v61Eta" max="100" min="0" step="any" type="number" value="5"/>
-<button id="v61UvceBtn" type="button">Calculer les bilans</button><div aria-live="polite" class="labOutput" id="v61UvceOut">En attente</div>
-<p class="labRef">La fraction % est convertie en /100. Énergie TNT indicative : 4,184 MJ/kg TNT, sans loi distance-surpression. <a href="https://www.ineris.fr/fr/omega-32-uvce-explosions-non-confinees-gaz-vapeurs" rel="noopener" target="_blank">INERIS Ω UVCE</a>.</p>
-</div></div></div>
-</section>
+    </section>
 
 
     <button type="button" class="tool-card" id="openVpLeakCalc" aria-expanded="false" aria-controls="vpLeakCalcPanel">
@@ -3416,21 +3262,9 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
       <h3 id="vpLeakCalcTitle">RCH 006 - Fuite de produit sur VP</h3>
 
       <div class="school-intro">
-        <strong>Méthode RCH 006 :</strong> calcul automatique étape par étape pour une fuite de produit chimique liquide sur voie publique avec suivi de la masse déversée et de la dilution. Le pH nécessite un modèle propre à la substance.
+        <strong>Méthode RCH 006 :</strong> calcul automatique étape par étape pour une fuite de produit chimique liquide sur voie publique avec estimation du pH après dilution.
         <br><strong>Principe :</strong> les valeurs utilisées doivent être issues du SPG, BIG, FDS ou d'une source technique adaptée au produit impliqué.
       </div>
-
-      <section class="cmic-perimeter" data-perimeter-module="voie_publique" aria-label="Périmètres et références de protection">
-  <h4>🛡️ Périmètres de protection — référence initiale</h4>
-  <p class="cmic-perimeter-intro">Comparer les données de l'incident aux recommandations publiées. <strong>Les distances d'effet des calculs expérimentaux ne réduisent jamais cette référence.</strong></p>
-  <div class="cmic-perimeter-grid">
-   <label>Numéro ONU confirmé <input class="cmic-perimeter-onu" type="text" inputmode="numeric" maxlength="4" placeholder="Ex. 1049" aria-label="Numéro ONU pour la référence de protection"></label>
-   <label>Situation <select class="cmic-perimeter-situation"><option value="leak">Fuite / déversement</option><option value="major">Fuite majeure (qualification intervention)</option><option value="fire">Incendie impliquant le contenant</option></select></label>
-   <label>Type de site / contenant <select class="cmic-perimeter-context"><option value="unknown">Non renseigné</option><option value="transport">Transport : citerne, wagon-citerne ou citerne routière</option><option value="fixed">Installation fixe / réservoir industriel</option><option value="other">Autre situation</option></select></label>
-  </div>
-  <div class="cmic-perimeter-result" role="status" aria-live="polite">Saisir et confirmer le code ONU pour consulter une référence disponible.</div>
-  <p class="cmic-perimeter-note">GMU 2024 : référentiel de <strong>phase initiale d'accident de transport</strong>. L'installation fixe nécessite une étude spécifique. Vérifier également l'éventuel tableau vert (produits toxiques) et les consignes locales. Ni la dispersion simplifiée ni l'UVCE/BLEVE pédagogique ne produisent ici de périmètre validé.</p>
- </section>
 
       <div class="school-step">
         <h4><span class="step-badge">1</span>Récupération des données</h4>
@@ -3606,7 +3440,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
       </div>
 
       <div class="school-step">
-        <h4><span class="step-badge">7</span>Dilution — pH non calculable automatiquement</h4>
+        <h4><span class="step-badge">7</span>Calcul du pH</h4>
 
         <div class="calc-grid">
           <div class="calc-field">
@@ -3670,7 +3504,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
           <div class="summary-card"><span>Masse liquide</span><strong id="vpSumMassLiq">—</strong><small>Disponible</small></div>
           <div class="summary-card emphasis"><span>Débit fuite</span><strong id="vpSumFlow">—</strong><small>Q liquide</small></div>
           <div class="summary-card"><span>Vidange</span><strong id="vpSumEmpty">—</strong><small>Temps théorique</small></div>
-          <div class="summary-card emphasis"><span>pH non calculé</span><strong id="vpSumPh">—</strong><small>Modèle spécifique requis</small></div>
+          <div class="summary-card emphasis"><span>pH calculé</span><strong id="vpSumPh">—</strong><small>Après dilution</small></div>
         </div>
       </div>
 
@@ -3683,8 +3517,6 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
 
     
   </div>
-
-
 
   <div class="warning"><strong>⚠️ Avertissement opérationnel :</strong> les outils proposés sur CMIC-OPS constituent une aide à la décision. Ils ne se substituent ni à la doctrine opérationnelle applicable, ni à l'analyse du commandement des opérations de secours, ni aux données fournies par l'exploitant, les experts ou les organismes compétents.</div>
 </section>
@@ -6883,10 +6715,7 @@ const UVCE_ABAQUE_POINTS = [
   [20000,880,458,179,137]
 ];
 function uvceAbaqueCalculate(massKg,gasId){
-  // V59: blocage conservatoire des rayons UVCE; pourcentage stoechiometrique / fraction
-  // et domaine de l'abaque historique à vérifier contre la source primaire.
   const gas=UVCE_GASES[gasId];
-  if(gas && Number.isFinite(massKg) && massKg>0) return {gas,volume:null,outOfRange:true,unverified:true};
   if(!gas || !Number.isFinite(massKg) || massKg<=0) return null;
   const volume=massKg/(gas.rho*gas.stoich);
   if(!Number.isFinite(volume) || volume<=0) return null;
@@ -6902,28 +6731,11 @@ function uvceAbaqueCalculate(massKg,gasId){
   return null;
 }
 function uvceAbaqueHtml(result,format){
-  if(result && result.unverified) return '<div class="calc-warning"><strong>Distances UVCE suspendues :</strong> la convention pourcentage/fraction de la concentration stœchiométrique et l’abaque original doivent être validés. Aucune distance n’est fournie.</div>';
   if(!result) return '<strong>Choisir un des six gaz et renseigner une masse positive.</strong>';
   const coeff=result.gas.stoich;
   const intro=`<strong>${result.gas.name}</strong> : masse volumique ${format(result.gas.rho,3)} kg/m³ ; coefficient stœchiométrique retenu ${format(coeff,1)} (sans division par 100)<br>Vexplosible = m / (ρ × Cstœch) = <strong>${format(result.volume,1)} m³</strong>.`; 
   if(result.outOfRange) return intro+'<div class="calc-warning"><strong>Hors abaque :</strong> volume supérieur à 20 000 m³. Aucune distance extrapolée.</div>';
   return intro+`<div class="result-kpis"><span>20 mbar : ≈ ${format(result.r20,0)} m</span><span>50 mbar : ≈ ${format(result.r50,0)} m</span><span>140 mbar : ≈ ${format(result.r140,0)} m</span><span>200 mbar : ≈ ${format(result.r200,0)} m</span></div><div class="calc-note">Distances <strong>approximatives</strong> issues d'une lecture numérique de l'abaque fourni et interpolées entre points. Vérifier sur le graphique d'origine avant toute décision opérationnelle. Les valeurs ne sont pas des distances réglementaires.</div>`;
-}
-
-// V65 : méthode indicative du mémento RCH 001 p.4 / RCH 003 p.5.
-// Ne constitue pas un périmètre opérationnel validé. Pas de coefficient 20 mbar fourni.
-const UVCE_PCI_RCH = Object.freeze({methane:50.1,propane:45.8,butane:45.6,propylene:45.8,acetylene:48.2,hydrogen:120.1});
-function uvceRchReference(mass,gasId){
-  const pci=UVCE_PCI_RCH[gasId];
-  if(!Number.isFinite(mass)||mass<=0||!Number.isFinite(pci))return null;
-  const mTnt=0.05*pci*mass/4.69;
-  const root=Math.cbrt(mTnt);
-  if(!Number.isFinite(root)||root<=0)return null;
-  return {mTnt,r20:null,r50:25*root,r140:9*root,r200:7.5*root,outOfRange:false};
-}
-function uvceRchHtml(r){
-  if(!r)return '<strong>Renseigner une masse de gaz libérée positive et choisir le produit.</strong>';
-  return `<div class="calc-note"><strong>Estimation indicative — mémento RCH, méthode TNT.</strong> Hypothèse : masse saisie participant au scénario, rendement conventionnel de 5 %. Ne constitue pas une distance de sécurité validée.</div><div class="result-kpis"><span>50 mbar : ≈ ${formatNumber(r.r50)} m</span><span>140 mbar : ≈ ${formatNumber(r.r140)} m</span><span>200 mbar : ≈ ${formatNumber(r.r200)} m</span></div><div class="calc-note">20 mbar : non déterminé. La géométrie, le confinement, la réactivité et les obstacles ne sont pas pris en compte. Ne pas réduire un périmètre sur cette seule estimation.</div>`;
 }
 
 const rchState = {
@@ -7049,7 +6861,8 @@ function formatNumber(value, digits = 4) {
   if (!Number.isFinite(value)) return "-";
 
   return value.toLocaleString("fr-FR", {
-    maximumSignificantDigits: 3
+    maximumFractionDigits: digits,
+    minimumFractionDigits: 0
   });
 }
 
@@ -7121,7 +6934,7 @@ function updateRchSummary() {
       : "—"
   );
 
-  setText("sumTnt", Number.isFinite(rchState.mTnt) ? `${formatNumber(rchState.mTnt,1)} kg` : "—");
+  setText("sumTnt", Number.isFinite(rchState.uvceVolume) ? `${formatNumber(rchState.uvceVolume,1)} m³` : "—");
   setText("sumR20", Number.isFinite(rchState.r20) ? `≈ ${formatNumber(rchState.r20,0)} m` : "—");
 
   setText("sumR50",
@@ -7149,7 +6962,7 @@ function updateRchSummary() {
     Number.isFinite(rchState.emptySeconds),
     !!rchState.releaseType,
     Number.isFinite(rchState.concentrationPct),
-    Number.isFinite(rchState.mTnt)
+    Number.isFinite(rchState.uvceVolume)
   ].filter(Boolean).length;
 
   const status = document.getElementById("rchSummaryStatus");
@@ -7298,7 +7111,7 @@ function calcStep2() {
   const R = 8.314;
   const pressurePa = pressureBar * 100000;
   const molarMassKg = molarMassG / 1000;
-  const tempK = tempC + 273.15;
+  const tempK = tempC + 273;
   const rho = (pressurePa * molarMassKg) / (R * tempK);
 
   rchState.rho = rho;
@@ -7313,7 +7126,7 @@ function calcStep2() {
     <strong>Calcul détaillé</strong><br>
     P = ${formatNumber(pressureBar,3)} × 100 000 = <strong>${formatNumber(pressurePa,0)} Pa</strong><br>
     M = ${formatNumber(molarMassG,4)} / 1000 = <strong>${formatNumber(molarMassKg,6)} kg/mol</strong><br>
-    T = ${formatNumber(tempC,2)} + 273,15 = <strong>${formatNumber(tempK,2)} K</strong><br><br>
+    T = ${formatNumber(tempC,2)} + 273 = <strong>${formatNumber(tempK,2)} K</strong><br><br>
     ρ = (${formatNumber(pressurePa,0)} × ${formatNumber(molarMassKg,6)}) /
     (8,314 × ${formatNumber(tempK,2)})
     <span class="big-result">ρ = ${formatNumber(rho,4)} kg/m³</span>
@@ -7368,110 +7181,62 @@ function calcStep4() {
   const radiusM = diameterM / 2;
   const areaM2 = Math.PI * radiusM * radiusM;
 
-  // Modele de debit massique initial pour gaz parfait isentropique.
-  // Source: NASA Glenn, Compressible Mass Flow Rate / Choked Flow.
-  // Pas d'usage pour melanges sans proprietes thermodynamiques, gaz reels fortement non ideaux,
-  // ecoulements diphasiques, canalisations longues, pertes de charge non representees.
-  const gamma = numberValue("leakGamma");
   const pressureBar = rchState.step1.pressureBar;
-  if (!(gamma > 1 && gamma <= 2) || !(cd > 0 && cd <= 1)) {
-    rchState.flowKgS=null;rchState.emptySeconds=null;
-    clearResultsFrom(5);
-    showStepResult("resultStep4", "<strong>Debit non calcule :</strong> renseigner un coefficient isentropique γ documente, compris entre 1 et 2, et un coefficient de decharge Cd compris entre 0 et 1. Le modele de tuyere simple n'est pas applicable a un Venturi Cd &gt; 1.",true);
-    updateRchSummary();return;
-  }
-  const p0=pressureBar*1e5, pb=1.01325e5;
-  if(!(p0>pb)){
-    rchState.flowKgS=null;rchState.emptySeconds=null;clearResultsFrom(5);
-    showStepResult("resultStep4", "Pression amont inferieure ou egale a la pression atmospherique.",true);
-    updateRchSummary();return;
-  }
-  const T0=rchState.step1.tempC+273.15;
-  const Rs=8.314462618/(rchState.step1.molarMassG/1000); // J/(kg K)
-  const ratio=pb/p0;
-  const critical=Math.pow(2/(gamma+1),gamma/(gamma-1));
-  const choked=ratio<=critical;
-  const phi=choked
-    ? gamma*Math.pow(2/(gamma+1),(gamma+1)/(gamma-1))
-    : (2*gamma/(gamma-1))*(Math.pow(ratio,2/gamma)-Math.pow(ratio,(gamma+1)/gamma));
-  const flowKgS=cd*areaM2*p0*Math.sqrt(Math.max(0,phi)/(Rs*T0));
-  rchState.areaM2=areaM2;
-  rchState.deltaPPa=p0-pb;
-  rchState.flowKgS=flowKgS;
-  rchState.emptySeconds=null;
-  clearResultsFrom(5);
-  updateRchSummary();
-  showStepResult("resultStep4", `
-    <strong>Debit massique initial - modele gaz parfait</strong><br>
-    S = π × (${formatNumber(diameterM,6)} / 2)² = ${formatArea(areaM2)}<br>
-    P₀ = ${formatNumber(pressureBar,4)} bar absolus ; Paval = 1,01325 bar absolus<br>
-    T₀ = ${formatNumber(T0,2)} K ; γ = ${formatNumber(gamma,3)}<br>
-    Rs = ${formatNumber(Rs,2)} J/(kg·K)<br>
-    Paval/P₀ = ${formatNumber(ratio,5)} ; seuil critique = ${formatNumber(critical,5)}<br>
-    Regime : <strong>${choked?'sonique (etrangle)':'subsonique'}</strong>
-    <span class="big-result">Q initial = ${formatNumber(flowKgS,6)} kg/s</span>
-    <div class="calc-warning">Estimation d'orifice de gaz parfait : non qualifiee pour gaz reel a tres haute pression, TPRD, ecoulement diphasique, conduite longue ou temperature variable. Le temps de vidange ne peut pas etre obtenu en divisant la masse par ce debit initial.</div>
-  `);
+  const deltaPBar = pressureBar - 1.013;
+  const deltaPPa = deltaPBar * 100000;
 
+  const rootTerm = Math.sqrt((rchState.rho * deltaPPa) / 2);
+  const flowKgS = cd * areaM2 * rootTerm;
+
+  rchState.areaM2 = areaM2;
+  rchState.deltaPPa = deltaPPa;
+  rchState.flowKgS = flowKgS;
+  updateRchSummary();
+  rchState.emptySeconds = null;
+
+  clearResultsFrom(5);
+
+  showStepResult("resultStep4", `
+    <strong>Calcul détaillé</strong><br>
+    d = <strong>${formatNumber(diameterM,6)} m</strong><br>
+    R = d / 2 = <strong>${formatNumber(radiusM,6)} m</strong><br>
+    S = π × R² = <strong>${formatArea(areaM2)}</strong><br><br>
+
+    ΔP = (${formatNumber(pressureBar,3)} - 1,013) × 10⁵
+    = <strong>${formatNumber(deltaPPa,0)} Pa</strong><br>
+
+    Cd = <strong>${formatNumber(cd,3)}</strong><br>
+
+    √(ρ × ΔP / 2)
+    = √(${formatNumber(rchState.rho,4)} × ${formatNumber(deltaPPa,0)} / 2)
+    = <strong>${formatNumber(rootTerm,4)}</strong><br><br>
+
+    Q = Cd × S × √(ρ × ΔP / 2)
+
+    <span class="big-result">
+      Q = ${formatNumber(flowKgS,6)} kg/s<br>
+      = ${formatNumber(flowKgS*60,3)} kg/min<br>
+      = ${formatNumber(flowKgS*3600,1)} kg/h
+    </span>
+  `);
 }
 
 function calcStep5() {
-  rchState.emptySeconds = null;
-  if (!(rchState.step1 && Number.isFinite(rchState.flowKgS) && rchState.flowKgS > 0 &&
-        Number.isFinite(rchState.retainedVolume) && rchState.retainedVolume > 0 &&
-        Number.isFinite(rchState.areaM2) && rchState.areaM2 > 0)) {
-    showStepResult("resultStep5", "<strong>Calcul indisponible :</strong> validez les étapes 1 à 4 (volume de gaz et débit initial).",true);
-    updateRchSummary(); return;
-  }
-  const gamma = numberValue("leakGamma");
-  const cd = leakCdPreset.value === "venturi" ? numberValue("leakCdCustom") : Number(leakCdPreset.value);
-  const p0 = rchState.step1.pressureBar * 1e5;
-  const pb = 1.01325e5;
-  const temperature = rchState.step1.tempC + 273.15;
-  const Rs = 8.314462618 / (rchState.step1.molarMassG / 1000);
-  const volume = rchState.retainedVolume;
-  if (!(p0 > pb && gamma > 1 && gamma <= 2 && cd > 0 && cd <= 1 &&
-        Number.isFinite(temperature) && temperature > 0 && Rs > 0)) {
-    showStepResult("resultStep5", "<strong>Modèle de vidange indisponible :</strong> vérifier pression absolue, γ et Cd ; Venturi Cd &gt; 1 exclu.",true);
-    updateRchSummary(); return;
-  }
-  // Vidange isotherme idéale: m = PV/(Rs T). Intégration de dt = V/(Rs T Q(P)) dP.
-  // Transformation quadratique P(tau)=Pb+(P0-Pb)(1-tau)^2 pour maîtriser le terme en 1/sqrt(P-Pb).
-  const critical = Math.pow(2 / (gamma + 1), gamma / (gamma - 1));
-  const N = 12000;
-  let seconds = 0;
-  for (let i=0; i<N; i++) {
-    const tau=(i+0.5)/N;
-    const p=pb+(p0-pb)*Math.pow(1-tau,2);
-    const ratio=pb/p;
-    const phi=ratio <= critical
-      ? gamma*Math.pow(2/(gamma+1),(gamma+1)/(gamma-1))
-      : (2*gamma/(gamma-1))*(Math.pow(ratio,2/gamma)-Math.pow(ratio,(gamma+1)/gamma));
-    const q=cd*rchState.areaM2*p*Math.sqrt(Math.max(0,phi)/(Rs*temperature));
-    if (!(Number.isFinite(q) && q>0)) {
-      showStepResult("resultStep5", "<strong>Échec de l'intégration :</strong> régime d'écoulement non défini.",true);
-      updateRchSummary(); return;
-    }
-    const dp=2*(p0-pb)*(1-tau)/N;
-    seconds += volume*dp/(Rs*temperature*q);
-  }
-  if (!(Number.isFinite(seconds) && seconds>0)) {
-    showStepResult("resultStep5", "<strong>Temps non calculable avec ces données.</strong>",true);
-    updateRchSummary(); return;
-  }
-  rchState.emptySeconds=seconds;
+  if (!requirePrevious(rchState.massKg, "resultStep5", "Calculez d'abord l'étape 3 - masse totale.")) return;
+  if (!requirePrevious(rchState.flowKgS, "resultStep5", "Calculez d'abord l'étape 4 - débit de fuite.")) return;
+
+  const emptySeconds = rchState.massKg / rchState.flowKgS;
+  rchState.emptySeconds = emptySeconds;
   updateRchSummary();
-  const pHigh = rchState.step1.pressureBar > 20;
+
+  clearResultsFrom(6);
+
   showStepResult("resultStep5", `
-    <strong>Vidange par intégration numérique — gaz parfait isotherme</strong><br>
-    V gaz = ${formatNumber(volume,3)} m³ ; T fixée = ${formatNumber(temperature,2)} K<br>
-    Pression initiale = ${formatNumber(rchState.step1.pressureBar,3)} bar absolus ; pression finale = 1,01325 bar absolus<br>
-    Q recalculé pendant la chute de pression, avec transition sonique / subsonique.<br>
-    <span class="big-result">Temps de vidange théorique = ${formatDuration(seconds)}</span>
-    <div class="calc-warning"><strong>Estimation conditionnelle, pas une durée d'intervention.</strong>
-    Modèle de réservoir rigide, gaz parfait, température uniforme constante, orifice libre, Cd fixe ; sans pertes de charge, transfert thermique, réel facteur Z ni régulation.
-    ${pHigh ? '<strong>Haute pression : fiabilité non établie, en particulier pour H₂ à 300 bar.</strong>' : ''}
-    Au voisinage de l’équilibre, le débit tend vers zéro. Le temps est calculé dans ce modèle seulement.</div>
+    <strong>Calcul détaillé</strong><br>
+    T = m / Q<br>
+    T = ${formatNumber(rchState.massKg,3)} / ${formatNumber(rchState.flowKgS,6)}
+    = <strong>${formatNumber(emptySeconds,0)} s</strong>
+    <span class="big-result">Temps théorique = ${formatDuration(emptySeconds)}</span>
   `);
 }
 
@@ -7492,9 +7257,9 @@ function calcStep6() {
 
   let nature;
   if (rchState.emptySeconds > threshold) {
-    nature = "PANACHE THÉORIQUE - selon hypothèse de vidange isotherme";
+    nature = "PANACHE - rejet prolongé";
   } else if (rchState.emptySeconds < threshold) {
-    nature = "BOUFFÉE THÉORIQUE - selon hypothèse de vidange isotherme";
+    nature = "BOUFFÉE - rejet instantané";
   } else {
     nature = "CAS LIMITE - égalité non précisée par la fiche";
   }
@@ -7575,14 +7340,14 @@ function calcStep7A() {
 function calcStep7B() {
   const mass=numberValue("uvceMassReleased");
   const gas=document.getElementById("uvceGas")?.value;
-  const result=uvceRchReference(mass,gas);
-  rchState.mTnt=result?.mTnt??null; rchState.uvceVolume=null;
+  const result=uvceAbaqueCalculate(mass,gas);
+  rchState.mTnt=null; rchState.uvceVolume=result?.volume??null;
   rchState.r20=result && !result.outOfRange ? result.r20 : null;
   rchState.r50=result && !result.outOfRange ? result.r50 : null;
   rchState.r140=result && !result.outOfRange ? result.r140 : null;
   rchState.r200=result && !result.outOfRange ? result.r200 : null;
   updateRchSummary();
-  showStepResult("resultStep7B",uvceRchHtml(result),!result);
+  showStepResult("resultStep7B",uvceAbaqueHtml(result,formatNumber),!result||!!result.outOfRange);
 }
 
 function hideStepResult(id) {
@@ -7622,7 +7387,6 @@ function autoComputeRch() {
     rchState.deltaPPa = null;
     rchState.emptySeconds = null;
     ["resultStep1","resultStep2","resultStep3","resultStep4","resultStep5","resultStep6","resultStep7A","resultStep7B"].forEach(hideStepResult);
-    if(numberValue("uvceMassReleased")>0 && document.getElementById("uvceGas").value) calcStep7B();
     updateRchSummary();
     return;
   }
@@ -7695,7 +7459,7 @@ function scheduleAutoComputeRch() {
 [
   "leakProduct","leakGasDensityRef","leakMolarMass","leakPvs","leakLie","leakLse",
   "leakPressure","leakTemp","leakVolume","leakFillRate",
-  "leakDiameter","leakDiameterUnit","leakCdPreset","leakCdCustom","leakGamma",
+  "leakDiameter","leakDiameterUnit","leakCdPreset","leakCdCustom",
   "leakTargetDistance","leakWindKmh","leakDiffusion","leakCta",
   "uvceMassReleased","uvcePci","uvceYield","uvceGas"
 ].forEach(id => {
@@ -7711,7 +7475,7 @@ document.getElementById("resetLeak").addEventListener("click", () => {
   [
     "leakProduct","leakGasDensityRef","leakMolarMass","leakPvs",
     "leakLie","leakLse","leakPressure","leakTemp","leakVolume",
-    "leakDiameter","leakCdCustom","leakGamma","leakTargetDistance","leakWindKmh",
+    "leakDiameter","leakCdCustom","leakTargetDistance","leakWindKmh",
     "leakCta","uvceMassReleased","uvcePci"
   ].forEach(id => {
     const el = document.getElementById(id);
@@ -7805,14 +7569,14 @@ function updateToxSummary() {
   const pipeL = numberValue("toxPipeLength"), pipeD = numberValue("toxPipeDiameter");
   const pipeDunit = document.getElementById("toxPipeDiameterUnit")?.value;
   const tankCase = Number.isFinite(pipeL) && pipeD > 0 && pipeL < 3 * diameterToMeters(pipeD, pipeDunit);
-  const qDisplay = Number.isFinite(toxState.qTotal) ? toxState.qTotal : null;
-  set("toxSumQTotal", Number.isFinite(qDisplay) ? `${formatNumber(qDisplay,5)} kg/s (saisi)` : "—");
+  const qDisplay = Number.isFinite(toxState.qTotal) ? toxState.qTotal : (tankCase && Number.isFinite(toxState.qMono) && qManual > 0 ? qManual : null);
+  set("toxSumQTotal", Number.isFinite(qDisplay) ? `${formatNumber(qDisplay,5)} kg/s${tankCase ? " (saisi)" : ""}` : "—");
   set("toxSumQGas", Number.isFinite(toxState.qGas) ? `${formatNumber(toxState.qGas,5)} kg/s` : "—");
   set("toxSumEmpty", Number.isFinite(toxState.emptySeconds) ? formatDuration(toxState.emptySeconds) : "—");
   set("toxSumRelease", toxState.releaseType || "—");
   set("toxSumCext", Number.isFinite(toxState.cExtPpm) ? `${formatNumber(toxState.cExtPpm,1)} ppm` : "—");
   set("toxSumCint", Number.isFinite(toxState.cIntPpm) ? `${formatNumber(toxState.cIntPpm,1)} ppm` : "—");
-  set("toxSumUvce", Number.isFinite(toxState.r50) ? `≈ ${formatNumber(toxState.r50,0)} / ${formatNumber(toxState.r140,0)} / ${formatNumber(toxState.r200,0)} m` : "—");
+  set("toxSumUvce", Number.isFinite(toxState.r20) ? `≈ ${formatNumber(toxState.r20,0)} / ${formatNumber(toxState.r50,0)} / ${formatNumber(toxState.r140,0)} / ${formatNumber(toxState.r200,0)} m` : "—");
 
   const status = document.getElementById("toxSummaryStatus");
   if (!status) return;
@@ -7906,7 +7670,7 @@ function computeToxStep5() {
   const Dunit = document.getElementById("toxPipeDiameterUnit").value;
 
   if (!Number.isFinite(toxState.rhoLiquid) || !(d > 0) || !(cd > 0) || !(L >= 0) || !(Dinput > 0)) {
-    document.getElementById("toxTankLiquidFlowWrap").style.display = "block";
+    document.getElementById("toxTankLiquidFlowWrap").style.display = "none";
     toxHide("toxResult5"); return false;
   }
   if (cdPreset === "venturi" && !(cd > 1)) { toxSetResult("toxResult5", "Pour un Venturi, renseignez un Cd supérieur à 1.", true); return false; }
@@ -7919,15 +7683,34 @@ function computeToxStep5() {
   if (!(dp > 0)) { toxSetResult("toxResult5", "La PVS doit être supérieure à la pression atmosphérique 1,013 bar.", true); return false; }
 
   toxState.qMono = cd * area * Math.sqrt(2 * toxState.rhoLiquid * dp);
-  toxState.qTotal = toxState.qGas = toxState.qAerosol = toxState.qLiquid = null;
-  toxState.emptySeconds = null;
-  document.getElementById("toxTankLiquidFlowWrap").style.display="block";
-  toxSetResult("toxResult5", `<strong>Orifice monophasique liquide - valeur illustrative</strong><br>`+
-    `S = ${formatArea(area)} ; ΔP = ${formatNumber(dp,0)} Pa ; ρ = ${formatNumber(toxState.rhoLiquid,1)} kg/m³<br>`+
-    `Qmono = Cd × S × √(2 × ρ × ΔP) = <strong>${formatNumber(toxState.qMono,6)} kg/s</strong>`+
-    `<div class="calc-warning"><strong>Debit diphasique non calcule :</strong> les facteurs 1/2,5 et 30/20/50 % n'ont pas ete relies a un modele verifie pour ce produit et ce rejet. Les debits par phase, la duree et les concentrations dependantes restent bloques.</div>`);
-  return true;
+  let scenario, ratio;
+  if (L > 3 * Dm) {
+    scenario = "Fuite sur canalisation - L > 3D";
+    ratio = "canalisation";
+    toxState.qTotal = toxState.qMono / 2.5;
+    toxState.qGas = 0.30 * toxState.qTotal;
+    toxState.qAerosol = 0.20 * toxState.qTotal;
+    toxState.qLiquid = 0.50 * toxState.qTotal;
+  } else if (L < 3 * Dm) {
+    scenario = "Fuite sur citerne - L < 3D";
+    ratio = "citerne";
+    // L < 3D : Qmono n'est PAS un débit diphasique total validé.
+    toxState.qTotal = null;
+    toxState.qGas = 0.30 * toxState.qMono;
+    toxState.qAerosol = null;
+    toxState.qLiquid = null; // La fiche ne fournit pas cette fraction pour L < 3D.
+  } else {
+    scenario = "Cas limite L = 3D - non tranché par la fiche";
+    ratio = "limite";
+    toxState.qTotal = null;
+    toxState.qGas = null;
+    toxState.qAerosol = null;
+    toxState.qLiquid = null;
+  }
 
+  document.getElementById("toxTankLiquidFlowWrap").style.display = ratio === "citerne" ? "block" : "none";
+  toxSetResult("toxResult5", `<strong>${scenario}</strong><br>L = ${formatNumber(L,3)} m ; 3D = ${formatNumber(3*Dm,3)} m<br>S = <strong>${formatArea(area)}</strong><br>ΔP = <strong>${formatNumber(dp,0)} Pa</strong><br>Qmono = <strong>${formatNumber(toxState.qMono,6)} kg/s</strong>${ratio === "canalisation" ? `<br>Qdiphasique total = <strong>${formatNumber(toxState.qTotal,6)} kg/s</strong><br>Qgaz = <strong>${formatNumber(toxState.qGas,6)} kg/s</strong> · Qaérosol = <strong>${formatNumber(toxState.qAerosol,6)} kg/s</strong> · Qliquide = <strong>${formatNumber(toxState.qLiquid,6)} kg/s</strong>` : ratio === "citerne" ? `<br>Qgaz = 0,3 × Qmono = <strong>${formatNumber(toxState.qGas,6)} kg/s</strong><br>${Number.isFinite(toxState.qLiquid) ? `Débit total renseigné = <strong>${formatNumber(toxState.qLiquid,6)} kg/s</strong>` : `<span class="status-pill">Débit total à renseigner pour estimer la durée du rejet</span>`}` : `<span class="status-pill">Choisir un L différent de 3D pour appliquer le mémento.</span>`}`);
+  return true;
 }
 
 function computeToxStep6() {
@@ -7938,7 +7721,7 @@ function computeToxStep6() {
   const onPipe = Number.isFinite(L) && Number.isFinite(Dm) && L > 3 * Dm;
   const onTank = Number.isFinite(L) && Number.isFinite(Dm) && L < 3 * Dm;
   const manuallySupplied = numberValue("toxTankLiquidFlow");
-  const totalFlow = toxState.qTotal;
+  const totalFlow = onPipe ? toxState.qTotal : onTank ? manuallySupplied : null;
   if (!Number.isFinite(toxState.liquidMass) || !(totalFlow > 0)) {
     toxState.emptySeconds = null;
     if (onTank) {
@@ -7949,7 +7732,7 @@ function computeToxStep6() {
     return false;
   }
   toxState.emptySeconds = toxState.liquidMass / totalFlow;
-  toxSetResult("toxResult6", `T = Mliquide / ${"Qtotal renseigné"} = ${formatNumber(toxState.liquidMass,1)} / ${formatNumber(totalFlow,6)} = <strong>${formatNumber(toxState.emptySeconds,0)} s</strong><span class="big-result">Temps théorique de rejet = ${formatDuration(toxState.emptySeconds)}</span>`);
+  toxSetResult("toxResult6", `T = Mliquide / ${onPipe ? "Qdiphasique total" : "Qtotal renseigné"} = ${formatNumber(toxState.liquidMass,1)} / ${formatNumber(totalFlow,6)} = <strong>${formatNumber(toxState.emptySeconds,0)} s</strong><span class="big-result">Temps théorique de rejet = ${formatDuration(toxState.emptySeconds)}</span>`);
   return true;
 }
 
@@ -7966,7 +7749,7 @@ function computeToxStep7() {
   const transfer = dist / wind;
   const duration = toxState.emptySeconds;
   const limit = 4 * transfer;
-  toxState.releaseType = duration > limit ? "PANACHE THÉORIQUE - selon hypothèse de vidange isotherme" : duration < limit ? "BOUFFÉE THÉORIQUE - selon hypothèse de vidange isotherme" : "CAS LIMITE";
+  toxState.releaseType = duration > limit ? "PANACHE - rejet prolongé" : duration < limit ? "BOUFFÉE - rejet instantané" : "CAS LIMITE";
   toxSetResult("toxResult7", `Vvent = <strong>${formatNumber(wind,3)} m/s</strong><br>ttransfert = <strong>${formatDuration(transfer)}</strong><br>tdurée rejet = temps théorique de l’étape 6 = <strong>${formatDuration(duration)}</strong><br>4 × ttransfert = <strong>${formatDuration(limit)}</strong><span class="big-result">${toxState.releaseType}</span>`);
   return true;
 }
@@ -8005,14 +7788,14 @@ function computeToxStep9() {
 function computeToxStep10() {
   const mass=numberValue("toxUvceMass");
   const gas=document.getElementById("toxUvceGas")?.value;
-  const result=uvceRchReference(mass,gas);
-  toxState.uvceVolume=null;
+  const result=uvceAbaqueCalculate(mass,gas);
+  toxState.uvceVolume=result?.volume??null;
   toxState.r20=result && !result.outOfRange ? result.r20 : null;
   toxState.r50=result && !result.outOfRange ? result.r50 : null;
   toxState.r140=result && !result.outOfRange ? result.r140 : null;
   toxState.r200=result && !result.outOfRange ? result.r200 : null;
   if(!result){toxHide("toxResult10");return false;}
-  toxSetResult("toxResult10",uvceRchHtml(result));
+  toxSetResult("toxResult10",uvceAbaqueHtml(result,formatNumber));
   return !result.outOfRange;
 }
 
@@ -8030,7 +7813,6 @@ function autoComputeToxicLiquefied() {
   if (!ok1) {
     Object.keys(toxState).forEach(k => toxState[k]=null);
     [2,3,4,5,6,7,8,9,10].forEach(n => toxHide(`toxResult${n}`));
-    computeToxStep10();
     updateToxSummary();
     return;
   }
@@ -8038,10 +7820,6 @@ function autoComputeToxicLiquefied() {
   computeToxStep3();
   computeToxStep4();
   computeToxStep5();
-  const source = document.getElementById("toxFlowSource").value.trim();
-  const total = numberValue("toxTankLiquidFlow"), gas = numberValue("toxVerifiedGasFlow");
-  if (source && total > 0) toxState.qTotal = total;
-  if (source && total > 0 && gas > 0 && gas <= total) toxState.qGas = gas;
   computeToxStep6();
   computeToxStep7();
   computeToxStep8();
@@ -8059,7 +7837,7 @@ function scheduleAutoComputeToxicLiquefied() {
 [
   "toxProduct","toxLiquidDensity","toxGasDensityRef","toxMolarMass","toxPvs","toxTemp","toxLie","toxLse","toxVolume","toxFillRate",
   "toxThresholdLabel1","toxThreshold1","toxThresholdLabel2","toxThreshold2","toxThresholdLabel3","toxThreshold3",
-  "toxLeakDiameter","toxLeakDiameterUnit","toxCdPreset","toxCdCustom","toxPipeLength","toxPipeDiameter","toxPipeDiameterUnit","toxTankLiquidFlow","toxVerifiedGasFlow","toxFlowSource",
+  "toxLeakDiameter","toxLeakDiameterUnit","toxCdPreset","toxCdCustom","toxPipeLength","toxPipeDiameter","toxPipeDiameterUnit","toxTankLiquidFlow",
   "toxTargetDistance","toxWindKmh","toxDiffusion","toxCta","toxLocalW","toxLocalWCustom","toxLocalTimeMin","toxUvceMass","toxUvcePci","toxUvceYield","toxUvceGas"
 ].forEach(id => {
   const el = document.getElementById(id);
@@ -8073,7 +7851,7 @@ if (resetToxicLiquefiedCalc) {
   resetToxicLiquefiedCalc.addEventListener("click", () => {
     ["toxProduct","toxLiquidDensity","toxGasDensityRef","toxMolarMass","toxPvs","toxTemp","toxLie","toxLse","toxVolume",
      "toxThresholdLabel1","toxThreshold1","toxThresholdLabel2","toxThreshold2","toxThresholdLabel3","toxThreshold3",
-     "toxLeakDiameter","toxCdCustom","toxPipeLength","toxPipeDiameter","toxTankLiquidFlow","toxVerifiedGasFlow","toxFlowSource","toxTargetDistance","toxWindKmh","toxCta","toxLocalWCustom","toxLocalTimeMin","toxUvceMass","toxUvcePci"].forEach(id => {
+     "toxLeakDiameter","toxCdCustom","toxPipeLength","toxPipeDiameter","toxTankLiquidFlow","toxTargetDistance","toxWindKmh","toxCta","toxLocalWCustom","toxLocalTimeMin","toxUvceMass","toxUvcePci"].forEach(id => {
        const el = document.getElementById(id); if (el) el.value = "";
      });
     document.getElementById("toxFillRate").value = "85";
@@ -8235,107 +8013,38 @@ updateRchSummary();
     const ratio=length/(3*pipeD);
     if (tankWrap) tankWrap.style.display=ratio<1 ? "block" : "none";
     const kpis=[`<span>Section S : ${f(area,8)} m²</span>`,`<span>ΔP : ${f(dp,0)} Pa</span>`,`<span>Qmono : ${f(mono,4)} kg/s</span>`];
-    state.leakFlow=state.leakLiquid=state.leakTime=null;
-    setResult("fireLeakResult",`<strong>Orifice monophasique liquide - estimation illustrative</strong>`+
-      `<div class="result-kpis">${kpis.join("")}</div>`+
-      `<div class="calc-warning">Aucun debit diphasique ou temps de fuite calcule : les coefficients empiriques de fraction gaz/aerosol/liquide doivent etre documentes et valides pour cette geometrie et ce produit.</div>`);
+    let note="";
+    if (ratio>1) {
+      const biphasic=mono/2.5;
+      const qgas=biphasic*0.3;
+      const qaero=biphasic*0.2;
+      const qliq=biphasic*0.5;
+      state.leakFlow=biphasic;
+      state.leakLiquid=qliq;
+      kpis.push(`<span>Canalisation (L &gt; 3D) — Qdiphasique total : ${f(biphasic,4)} kg/s</span>`,`<span>Q gaz : ${f(qgas,4)} kg/s</span>`,`<span>Q aérosol : ${f(qaero,4)} kg/s</span>`,`<span>Q liquide : ${f(qliq,4)} kg/s</span>`);
+    } else if (ratio<1) {
+      const qgas=0.3*mono;
+      state.leakFlow=qgas;
+      const supplied=n("fireLeakTankLiquid");
+      state.leakLiquid=supplied!=null && supplied>0 ? supplied : null;
+      kpis.push(`<span>Citerne (L &lt; 3D) — Q gaz : ${f(qgas,4)} kg/s</span>`);
+      if (state.leakLiquid!=null) kpis.push(`<span>Q total renseigné pour la durée : ${f(state.leakLiquid,4)} kg/s</span>`);
+      note=`<div class="calc-note">Pour L &lt; 3D, la synthèse affiche seulement Qgaz (30 % de Qmono), et non Qdiphasique total. La durée exige la saisie séparée d’un débit total de rejet.</div>`;
+    } else {
+      note=`<div class="calc-warning">L = 3D : cas limite, non classé par la méthode simplifiée. Affichage de Qmono seulement.</div>`;
+      state.leakFlow=mono;
+    }
+    const durationFlow = ratio>1 ? state.leakFlow : (ratio<1 ? n("fireLeakTankLiquid") : null);
+    if (durationFlow != null && durationFlow > 0 && state.massLiq != null) {
+      state.leakTime = state.massLiq / durationFlow;
+      kpis.push(`<span>Temps théorique de rejet (Mliquide / ${ratio>1 ? "Qdiphasique total" : "Qtotal renseigné"}) : ${f(state.leakTime,1)} s (${f(state.leakTime/60,2)} min)</span>`);
+    } else if (ratio<1) {
+      note += `<div class="calc-warning">Durée non calculée : pour L &lt; 3D, renseigner le débit total de rejet. Qgaz ne constitue pas le débit total.</div>`;
+    }
+    setResult("fireLeakResult",`<strong>Débit de fuite estimé — complément RCH 003</strong><div class="result-kpis">${kpis.join("")}</div>${note}<div class="calc-note">Hypothèses simplifiées à vérifier : écoulement, pression constante et géométrie. Ne pas confondre débit de fuite et masse engagée dans le BLEVE.</div>`);
+  }
 
-  }
-
-  function detectPhase(){
-    const mode=document.getElementById("firePhaseMode")?.value || "auto";
-    const name=String(document.getElementById("fireProduct")?.value || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
-    const temp=n("fireTemp");
-    // Hydrogene : temperature critique approx. -240 deg C. Above this threshold, no liquid phase.
-    const hydrogen=(/^hydrogene(?:\s|$|[-(])/.test(name) || /^h2$/.test(name));
-    if(hydrogen && temp!=null && temp > -240) return "compressed"; // Phase liquide physiquement exclue.
-    if(mode==="compressed") return "compressed";
-    if(mode==="liquefied") return "liquefied"; // Choix explicite, non validation thermodynamique.
-    return "unknown"; // Pas de phase liquide déduite automatiquement d'une PVS.
-  }
-  function updatePhaseUI(phase){
-    const compressed=phase==="compressed", liquid=phase==="liquefied";
-    panel.querySelectorAll('.fire-compressed-only').forEach(el=>{el.hidden=!compressed;el.style.display=compressed?'':'none';});
-    panel.querySelectorAll('.fire-liquefied-only, .fire-liquefied-step').forEach(el=>{el.hidden=!liquid;el.style.display=liquid?'':'none';});
-    const volumeMode=document.getElementById('fireVolumeMode');
-    if(volumeMode){
-      const massOption=volumeMode.querySelector('option[value="mass"]');
-      if(massOption)massOption.disabled=compressed || phase==='unknown';
-      if((compressed || phase==='unknown') && volumeMode.value==='mass'){
-        volumeMode.value='volume'; volumeMode.dispatchEvent(new Event('change',{bubbles:true}));
-      }
-    }
-    const titles=[2,3,4].map(i=>panel.querySelector('#fireResult'+i)?.closest('.school-step')?.querySelector('h4'));
-    if(titles[0])titles[0].innerHTML='<span class="step-badge">2</span>'+(compressed?'Masse volumique du gaz':'Masse volumique du liquide');
-    if(titles[1])titles[1].innerHTML='<span class="step-badge">3</span>'+(compressed?'Masse de gaz dans le réservoir':'Masse totale théorique du produit');
-    if(titles[2])titles[2].innerHTML='<span class="step-badge">4</span>'+(compressed?'Domaine et limites du calcul':'Masse en phase liquide et en phase gazeuse');
-    const cards=panel.querySelectorAll('#fireFinalSummary .summary-card');
-    cards.forEach(card=>{
-      const keep=card.querySelector('#fireSumMassGas') != null;
-      card.style.display=(compressed && !keep)?'none':'';
-    });
-    const formulaCards=[2,3,4].map(i=>panel.querySelector('#fireResult'+i)?.closest('.school-step')?.querySelector('.formula-card'));
-    const original=["ρliquide = densité liquide × 1000", "Mtotale = ρliquide × Vcontenant", "Mliquide = Mtotale × taux de remplissage"];
-    formulaCards.forEach((card,i)=>{
-      if(!card)return;
-      if(!card.dataset.originalHtml)card.dataset.originalHtml=card.innerHTML;
-      card.innerHTML=compressed?[
-        '<code>ρgaz = (P absolue × M) / (Z × R × T)</code> en kg/m³',
-        '<code>M gaz = ρgaz × volume total</code> en kg',
-        '<code>Gaz comprimé : aucune phase liquide ; pas de BLEVE liquide.</code>'
-      ][i]:card.dataset.originalHtml;
-    });
-    const hint=document.getElementById('firePhaseHint');
-    if(hint) hint.textContent=phase==='unknown'?'Produit non classé automatiquement : choisissez explicitement gaz comprimé ou gaz liquéfié.':compressed?'Gaz sans phase liquide : PVS, densité liquide, remplissage et BLEVE désactivés.':'Gaz liquéfié sélectionné : vérifiez la présence réelle de liquide, la PVS et la température avant d’utiliser les résultats BLEVE.';
-  }
-  function computeCompressed(){
-    Object.keys(state).forEach(key => { state[key]=null; });
-    const M=n('fireMolarMass'), temp=n('fireTemp'), vol=n('fireVolume');
-    const p=n('fireCompressedPressure'), ref=document.getElementById('firePressureReference')?.value;
-    const Zraw=n('fireCompressibility');
-    const issues=[];
-    if(!(M>0))issues.push('Masse molaire (g/mol) requise.');
-    if(!(temp>-273.15))issues.push('Température du gaz (°C) requise.');
-    if(!(vol>0))issues.push('Volume intérieur (m³) requis.');
-    if(!(p>0))issues.push('Pression de stockage (bar) requise.');
-    if(Zraw!=null && !(Zraw>0))issues.push('Le facteur Z doit être positif.');
-    if(issues.length){
-      setResult('fireResult1','<div class="calc-error"><strong>Gaz comprimé — données à renseigner :</strong><br>'+issues.join('<br>')+'</div>');
-      for(let i=2;i<=6;i++)hideResult('fireResult'+i);
-      hideResult('fireLeakResult');updateSummary();return;
-    }
-    const abs=p+(ref==='gauge'?1.01325:0), Z=Zraw || 1;
-    const productName=String(document.getElementById('fireProduct')?.value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-    const pvs=n('firePvs');
-    // Propane en dessous de la temperature critique (~96,7 C) sous pression > PVS :
-    // la branche gaz seul serait non physique. Le seuil PVS fourni est une donnée produit, pas P stockage.
-    if(/\bpropane\b/.test(productName) && temp<96.7 && pvs>0 && abs>pvs){
-      Object.keys(state).forEach(key=>state[key]=null);
-      setResult('fireResult1','<div class="calc-error"><strong>Gaz comprimé inadapté à ce scénario :</strong> pour le propane, la pression indiquée dépasse la PVS à cette température. Vérifiez les phases et sélectionnez « gaz liquéfié » si une phase liquide est présente.</div>');
-      for(let i=2;i<=6;i++)hideResult('fireResult'+i);
-      hideResult('fireLeakResult');updateSummary();return;
-    }
-    const rho=(abs*1e5)*(M/1000)/(Z*8.314462618*(temp+273.15));
-    const mass=rho*vol;
-    state.rhoGas=rho;state.massGas=mass;state.massProduct=mass;
-    setResult('fireResult1',`<strong>Gaz comprimé — réservoir intégralement gazeux</strong><div class="result-kpis"><span>Pression absolue : ${f(abs,3)} bar</span><span>Température : ${f(temp,1)} °C</span><span>Volume gazeux : ${f(vol,2)} m³</span><span>Facteur Z : ${f(Z,3)}${Zraw==null?' (gaz parfait)':''}</span></div>`);
-    setResult('fireResult2',`<strong>ρ gaz = ${f(rho,3)} kg/m³</strong><div class="calc-note">P = ${f(abs,3)} bar abs. ; M = ${f(M,3)} g/mol ; T = ${f(temp+273.15,2)} K ; Z = ${f(Z,3)}.</div>`);
-    setResult('fireResult3',`<strong>Masse de gaz = ${f(mass,1)} kg</strong><div class="result-kpis"><span>${f(rho,3)} kg/m³ × ${f(vol,2)} m³</span></div>${Zraw==null?'<div class="calc-warning">Estimation gaz parfait seulement : à haute pression, renseigner un facteur Z validé pour le produit, la pression et la température.</div>':''}`);
-    setResult('fireResult4','<div class="calc-warning"><strong>Pas de masse liquide ni de boule de feu BLEVE calculée.</strong> Pour un réservoir exposé au feu, la montée en pression, le TPRD et la résistance des parois exigent un modèle thermique distinct. Aucune distance de surpression de rupture ne peut être déduite de ce seul calcul de masse.</div>');
-    hideResult('fireResult5');hideResult('fireResult6');hideResult('fireLeakResult');
-    updateSummary();setText('fireSummaryStatus','Gaz comprimé — masse estimée');
-  }
   function compute(){
-    const phase=detectPhase();
-    updatePhaseUI(phase);
-    if(phase==='compressed'){computeCompressed();return;}
-    if(phase==='unknown'){
-      Object.keys(state).forEach(key=>state[key]=null);
-      for(let i=2;i<=6;i++)hideResult('fireResult'+i);
-      hideResult('fireLeakResult');
-      setResult('fireResult1','<div class="calc-warning">État du produit non déterminé. Choisissez « Gaz comprimé » ou « Gaz liquéfié » avant de calculer.</div>');
-      updateSummary();return;
-    }
     const density=n("fireLiquidDensity"), M=n("fireMolarMass"), pvs=n("firePvs"), temp=n("fireTemp"), vol=n("fireVolume");
     let fill=n("fireFillRate");
     const empty=document.getElementById("fireEmptyNotDegassed")?.checked;
@@ -8385,13 +8094,31 @@ updateRchSummary();
 
     computeFireLeak(empty);
 
-    // Masse et phase conservees, distances BLEVE et surpression non justifiees suspendues.
-    state.ballD=state.ballT=state.thermal3=state.thermal5=null;
-    state.mTnt=state.r50=state.r140=state.r200=null;
     if(state.massLiq!=null && state.massLiq>0){
-      setResult("fireResult5",'<div class="calc-warning"><strong>Effets thermiques BLEVE suspendus :</strong> les coefficients de boule de feu et rayonnement doivent etre relies a leurs conditions et references primaires avant de produire une distance.</div>');
-    } else hideResult("fireResult5");
-    setResult("fireResult6",'<div class="calc-warning"><strong>Surpression BLEVE suspendue :</strong> l’équivalence TNT, le rendement et les coefficients de distance ne sont pas valides pour ce scenario. Aucune distance de securite calculee.</div>');
+      state.ballD=6.48*Math.pow(state.massLiq,0.325);
+      state.ballT=0.852*Math.pow(state.massLiq,0.26);
+      state.thermal3=4.71*Math.pow(state.massLiq,0.405);
+      state.thermal5=3.12*Math.pow(state.massLiq,0.425);
+      setResult("fireResult5", `<strong>Effets thermiques BLEVE</strong><div class="result-kpis"><span>Diamètre boule de feu : ${f(state.ballD,1)} m</span><span>Durée : ${f(state.ballT,1)} s</span><span>3 kW/m² : ${f(state.thermal3,1)} m</span><span>5 kW/m² : ${f(state.thermal5,1)} m</span></div>`);
+    } else { state.ballD=state.ballT=state.thermal3=state.thermal5=null; hideResult("fireResult5"); }
+
+    const pci=n("firePci"), yieldPct=n("fireYield");
+    const select=document.getElementById("firePciPreset");
+    const pciKnown = pci!=null && pci>0;
+    if(state.massProduct!=null && state.massProduct>0){
+      if(pciKnown && yieldPct>0 && yieldPct<=100){
+        state.mTnt=(yieldPct/100)*(pci/4.69)*state.massProduct;
+      } else if(select && select.value===""){
+        state.mTnt=state.massProduct;
+      } else {
+        state.mTnt=null;
+      }
+      if(state.mTnt!=null && state.mTnt>0){
+        const root=Math.cbrt(state.mTnt);
+        state.r50=25*root; state.r140=9*root; state.r200=7.5*root;
+        setResult("fireResult6", `<strong>Effets de surpression</strong><div class="result-kpis"><span>mTNT : ${f(state.mTnt,1)} kg</span><span>50 mbar : ${f(state.r50,1)} m</span><span>140 mbar : ${f(state.r140,1)} m</span><span>200 mbar : ${f(state.r200,1)} m</span></div>${!pciKnown?'<div class="calc-note" style="margin-top:10px;">PCI non renseigné : application de la règle RCH 004 <strong>mTNT = Mproduit</strong> pour le BLEVE.</div>':''}`);
+      } else { state.r50=state.r140=state.r200=null; hideResult("fireResult6"); }
+    } else { state.mTnt=state.r50=state.r140=state.r200=null; hideResult("fireResult6"); }
 
     updateSummary();
   }
@@ -8411,8 +8138,6 @@ updateRchSummary();
   resetBtn?.addEventListener("click",()=>{
     panel.querySelectorAll("input").forEach(el=>{ if(el.type==="checkbox") el.checked=false; else el.value=""; });
     document.getElementById("fireFillRate").value="85";
-    document.getElementById("firePhaseMode").value="auto";
-    document.getElementById("firePressureReference").value="gauge";
     document.getElementById("fireYield").value="10";
     document.getElementById("firePciPreset").value="";
     document.getElementById("firePci").style.display="none";
@@ -8533,21 +8258,20 @@ updateRchSummary();
     state.emptyTime=state.mass!=null && state.flow!=null && state.flow>0?state.mass/state.flow:null;
     if(state.emptyTime!=null)setResult("spillResult6",`<strong>Temps de vidange = ${formatDuration(state.emptyTime)}</strong><div class="result-kpis"><span>${f(state.emptyTime,1)} s</span><span>${f(state.emptyTime/60,1)} min</span></div>`);else hideResult("spillResult6");
 
-    const localV=n("spillLocalVolume"),tempK=temp!=null?temp+273.15:null;
+    const localV=n("spillLocalVolume"),tempK=temp!=null?temp+273:null;
     state.nAvailable=state.mass!=null && M!=null && M>0?(state.mass*1000)/M:null;
     state.nPvs=pvs!=null && localV!=null && tempK>0?(pvs*1e5*localV)/(8.3145*tempK):null;
     state.massPvs=state.nPvs!=null && M!=null?(state.nPvs*M)/1000:null;
     state.massVapor=state.mass!=null && state.massPvs!=null?Math.min(state.mass,state.massPvs):null;
     let nVapor=state.massVapor!=null && M!=null && M>0?(state.massVapor*1000)/M:null;
     const partialPa=nVapor!=null && tempK>0 && localV>0?nVapor*8.3145*tempK/localV:null;
-    const rawConcPct=partialPa!=null?(partialPa/(1.013e5))*100:null;
-    state.concPct=(rawConcPct!=null && rawConcPct>=0 && rawConcPct<=100)?rawConcPct:null; // Ne pas afficher un pourcentage physiquement impossible.
+    state.concPct=partialPa!=null?(partialPa/(1.013e5))*100:null;
     state.concMgM3=state.massVapor!=null && localV>0?(state.massVapor*1e6)/localV:null;
     const risk=riskInfo(state.concPct,lie,lse);state.risk=risk.label;
     if(state.nAvailable!=null && state.nPvs!=null){
       const enough=state.nAvailable>=state.nPvs;
       const theoreticalPct=pvs!=null?(pvs/1.013)*100:null;
-      setResult("spillResult7",`<strong>Concentration théorique à l’équilibre, local fermé</strong><div class="calc-warning">Hypothèses simplifiées : vapeur parfaite, absence de ventilation, homogénéité, équilibre supposé. Ne prédit ni cinétique de vaporisation ni concentration réelle en intervention.</div><div class="result-kpis"><span>n disponible : ${f(state.nAvailable,1)} mol</span><span>n pour PVS : ${f(state.nPvs,1)} mol</span><span>Masse pour PVS : ${f(state.massPvs,3)} kg</span><span>Masse vaporisée retenue : ${f(state.massVapor,3)} kg</span><span>C réelle : ${f(state.concPct,2)} % vol.</span><span>C : ${f(state.concMgM3,0)} mg/m³</span></div><div style="margin-top:10px;"><span class="spill-risk-badge ${risk.cls}">${risk.label}</span></div><div class="calc-note" style="margin-top:10px;">${enough?`La masse disponible permet théoriquement d'atteindre la PVS (concentration PVS : ${f(theoreticalPct,2)} % vol.).`:`La masse disponible est insuffisante pour atteindre la PVS ; la concentration est limitée par la quantité de produit disponible.`}</div>${(theoreticalPct>100 || rawConcPct>100)?'<div class="calc-warning" style="margin-top:8px;"><strong>Concentration non calculable avec ce modèle :</strong> une valeur supérieure à 100 % vol. est impossible. Résultat bloqué.</div>':''}`);
+      setResult("spillResult7",`<strong>Concentration dans le local</strong><div class="result-kpis"><span>n disponible : ${f(state.nAvailable,1)} mol</span><span>n pour PVS : ${f(state.nPvs,1)} mol</span><span>Masse pour PVS : ${f(state.massPvs,3)} kg</span><span>Masse vaporisée retenue : ${f(state.massVapor,3)} kg</span><span>C réelle : ${f(state.concPct,2)} % vol.</span><span>C : ${f(state.concMgM3,0)} mg/m³</span></div><div style="margin-top:10px;"><span class="spill-risk-badge ${risk.cls}">${risk.label}</span></div><div class="calc-note" style="margin-top:10px;">${enough?`La masse disponible permet théoriquement d'atteindre la PVS (concentration PVS : ${f(theoreticalPct,2)} % vol.).`:`La masse disponible est insuffisante pour atteindre la PVS ; la concentration est limitée par la quantité de produit disponible.`}</div>${theoreticalPct>100?'<div class="calc-note" style="margin-top:8px;"><strong>Attention :</strong> la relation simplifiée PVS / pression atmosphérique conduit ici à plus de 100 % vol. ; interpréter ce résultat théorique avec prudence.</div>':''}`);
     }else hideResult("spillResult7");
 
     const yieldPct=n("spillYield"),pci=n("spillPci");
@@ -8573,10 +8297,7 @@ updateRchSummary();
         state.r200=uvceResult && !uvceResult.outOfRange?uvceResult.r200:null;
       }
       const attainable=state.massVapor!=null?state.massVapor>=state.massLse:null;
-      // Aucune distance d'effet : les coefficients TNT et UVCE n'ont pas ete verifies
-      // contre les sources primaires pour cette application.
-      state.mTnt=null;state.r20=null;state.r50=null;state.r140=null;state.r200=null;
-      setResult("spillResult8",`<strong>${isUvce?"UVCE - lecture abaque":"Explosion théorique à la LSE - équivalent TNT"}</strong>${isUvce?`<div class="calc-note">Masse théorique à la LSE affichée à titre informatif ; les distances UVCE sont suspendues jusqu’à validation de l’abaque.</div>${uvceAbaqueHtml(uvceResult,f)}`:""}<div class="result-kpis"><span>Vgaz LSE : ${f(vGasLse,2)} m³</span><span>P LSE : ${f(pLseBar,4)} bar</span><span>Masse à la LSE : ${f(state.massLse,3)} kg</span>${isUvce?"":`<span>mTNT : ${state.mTnt!=null?f(state.mTnt,2)+" kg":"—"}</span>`}<span>50 mbar : ${state.r50!=null?f(state.r50,1)+" m":"—"}</span><span>140 mbar : ${state.r140!=null?f(state.r140,1)+" m":"—"}</span><span>200 mbar : ${state.r200!=null?f(state.r200,1)+" m":"—"}</span></div><div class="calc-warning" style="margin-top:10px;"><strong>Distances non calculées :</strong> coefficients TNT / UVCE non validés pour ce scénario. La masse LSE est un résultat théorique, pas une prédiction de formation du nuage.</div>`);
+      setResult("spillResult8",`<strong>${isUvce?"UVCE - lecture abaque":"Explosion théorique à la LSE - équivalent TNT"}</strong>${isUvce?`<div class="calc-note">Le volume explosible est calculé avec la masse à la LSE, et non directement avec le volume du local. Valeur théorique soumise à la masse vaporisable.</div>${uvceAbaqueHtml(uvceResult,f)}`:""}<div class="result-kpis"><span>Vgaz LSE : ${f(vGasLse,2)} m³</span><span>P LSE : ${f(pLseBar,4)} bar</span><span>Masse à la LSE : ${f(state.massLse,3)} kg</span>${isUvce?"":`<span>mTNT : ${state.mTnt!=null?f(state.mTnt,2)+" kg":"—"}</span>`}<span>50 mbar : ${state.r50!=null?f(state.r50,1)+" m":"—"}</span><span>140 mbar : ${state.r140!=null?f(state.r140,1)+" m":"—"}</span><span>200 mbar : ${state.r200!=null?f(state.r200,1)+" m":"—"}</span></div>${attainable===false?'<div class="calc-note" style="margin-top:10px;"><strong>Attention :</strong> la masse vaporisable calculée est inférieure à la masse nécessaire pour atteindre la LSE. Les rayons à la LSE sont donc un scénario théorique non atteignable avec les données saisies.</div>':''}`);
     }else{state.massLse=state.mTnt=state.r20=state.r50=state.r140=state.r200=null;hideResult("spillResult8");}
 
     updateSummary();
@@ -8917,9 +8638,13 @@ updateRchSummary();
         state.dilutionFactor != null &&
         state.dilutionFactor > 0
       ) {
-        state.effectiveConcentration = null; // Concentration déjà calculée dans le volume total.
-        state.ph = null; // Le pH dépend de la dissociation, de la composition et des réactions.
+        state.effectiveConcentration = state.concentration / state.dilutionFactor;
 
+        if (state.effectiveConcentration > 0) {
+          state.ph = acidBase === "base"
+            ? 14 + Math.log10(state.effectiveConcentration)
+            : -Math.log10(state.effectiveConcentration);
+        }
       }
 
       let html = `<strong>Masse réellement déversée : ${f(state.massSpilled,3)} kg</strong>`;
@@ -8938,7 +8663,9 @@ updateRchSummary();
         html += `<div class="calc-warning">La durée saisie conduirait à déverser plus de produit que la masse liquide disponible. La masse déversée a été limitée à ${f(state.massLiq,2)} kg.</div>`;
       }
 
-      html += `<div class="calc-warning"><strong>pH non calculé :</strong> le modèle acide/base générique n'est pas valide pour tous les produits. Une identification de la substance, de la concentration et de ses équilibres chimiques est nécessaire.</div>`;
+      if (state.ph != null) {
+        html += `<div class="result-highlight"><strong>pH calculé : ${f(state.ph,2)}</strong><br><small>Calcul simplifié RCH 006 - ${acidBase === "base" ? "base" : "acide"}.</small></div>`;
+      }
 
       setResult("vpResult7", html);
     } else {
@@ -9340,7 +9067,7 @@ updateRchSummary();
 /* V57 - Préchargement hybride : ajout des noms de produits dans les calculateurs. Aucune modification des equations. */
 (() => {
   'use strict';
-  const PILOT = [{"onu":"1005","name":"Ammoniac","file":"1005.pdf","cas":"7664-41-7","ft":"FT 16","safe":true,"data":{"PM":{"value":17.03,"source":"INRS FT 16","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_16&section=caracteristiques"},"P_vap":{"value":8.6,"temp":20,"source":"INRS FT 16","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_16&section=caracteristiques"},"d_gaz":{"value":0.59,"source":"INRS FT 16","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_16&section=caracteristiques"},"LIE":{"value":15.0,"source":"SPG vérifiée 1005.pdf"},"LSE":{"value":28.0,"source":"SPG vérifiée 1005.pdf"}},"notes":[]},{"onu":"1017","name":"Chlore","file":"1017.pdf","cas":"7782-50-5","ft":"FT 51","safe":true,"data":{"PM":{"value":70.91,"source":"INRS FT 51","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_51&section=caracteristiques"},"P_vap":{"value":5.69,"temp":20,"source":"INRS FT 51","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_51&section=caracteristiques"}},"notes":[]},{"onu":"1053","name":"Sulfure d’hydrogène","file":"1053.pdf","cas":"7783-06-4","ft":"FT 32","safe":true,"data":{"PM":{"value":34.08,"source":"INRS FT 32","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_32&section=caracteristiques"},"P_vap":{"value":17.8,"temp":20,"source":"INRS FT 32","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_32&section=caracteristiques"},"d_gaz":{"value":1.19,"source":"INRS FT 32","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_32&section=caracteristiques"},"LIE":{"value":4.3,"source":"SPG vérifiée 1053.pdf"},"LSE":{"value":45.5,"source":"SPG vérifiée 1053.pdf"}},"notes":[]},{"onu":"1076","name":"Phosgène","file":"1076.pdf","cas":"75-44-5","ft":"FT 72","safe":true,"data":{"PM":{"value":98.92,"source":"INRS FT 72","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_72&section=caracteristiques"},"P_vap":{"value":1.617,"temp":20,"source":"INRS FT 72","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_72&section=caracteristiques"}},"notes":[]},{"onu":"1001","name":"Acétylène","file":"1001.pdf","cas":"74-86-2","ft":"FT 212","safe":true,"data":{"PM":{"value":26.04,"source":"INRS FT 212","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_212&section=caracteristiques"},"P_vap":{"value":40,"temp":16.8,"source":"INRS FT 212","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_212&section=caracteristiques"},"d_gaz":{"value":0.9,"source":"INRS FT 212","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_212&section=caracteristiques"},"LIE":{"value":1.5,"source":"SPG vérifiée 1001.pdf"},"LSE":{"value":82.0,"source":"SPG vérifiée 1001.pdf"}},"notes":[]},{"onu":"1011","name":"Butane","file":"1011.pdf","cas":"106-97-8","ft":"","safe":true,"data":{"LIE":{"value":1.5,"source":"SPG vérifiée 1011.pdf"},"LSE":{"value":8.5,"source":"SPG vérifiée 1011.pdf"}},"notes":[]},{"onu":"1075","name":"GPL (mélange)","file":"1075.pdf","cas":"68476-85-7","ft":"","safe":false,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées","Mélange ou variante : identification exacte obligatoire"]},{"onu":"1049","name":"Hydrogène","file":"1049.pdf","cas":"1333-74-0","ft":"FT 326","safe":true,"data":{"PM":{"value":2.02,"source":"INRS FT 326","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_326&section=caracteristiques"},"LIE":{"value":4.1,"source":"SPG vérifiée 1049.pdf"},"LSE":{"value":75.6,"source":"SPG vérifiée 1049.pdf"}},"notes":[]},{"onu":"1066","name":"Azote","file":"1066.pdf","cas":"7727-37-9","ft":"","safe":true,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées"]},{"onu":"1072","name":"Oxygène","file":"1072.pdf","cas":"7782-44-7","ft":"","safe":true,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées"]},{"onu":"1090","name":"Acétone","file":"1090.pdf","cas":"67-64-1","ft":"FT 3","safe":true,"data":{"PM":{"value":58.08,"source":"INRS FT 3","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_3&section=caracteristiques"},"P_vap":{"value":0.247,"temp":20,"source":"INRS FT 3","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_3&section=caracteristiques"},"d_gaz":{"value":2,"source":"INRS FT 3","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_3&section=caracteristiques"},"d_liq":{"value":0.783,"source":"INRS FT 3","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_3&section=caracteristiques"},"LIE":{"value":2.2,"source":"SPG vérifiée 1090.pdf"},"LSE":{"value":12.8,"source":"SPG vérifiée 1090.pdf"}},"notes":[]},{"onu":"1093","name":"Acrylonitrile","file":"1093.pdf","cas":"107-13-1","ft":"FT 105","safe":true,"data":{"PM":{"value":53.06,"source":"INRS FT 105","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_105&section=caracteristiques"},"P_vap":{"value":0.066,"temp":8.7,"source":"INRS FT 105","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_105&section=caracteristiques"},"d_gaz":{"value":1.83,"source":"INRS FT 105","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_105&section=caracteristiques"},"d_liq":{"value":0.806,"source":"INRS FT 105","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_105&section=caracteristiques"}},"notes":[]},{"onu":"1114","name":"Benzène","file":"1114.pdf","cas":"71-43-2","ft":"FT 49","safe":true,"data":{"PM":{"value":78.11,"source":"INRS FT 49","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_49&section=caracteristiques"},"P_vap":{"value":0.126,"temp":25,"source":"INRS FT 49","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_49&section=caracteristiques"},"d_gaz":{"value":2.7,"source":"INRS FT 49","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_49&section=caracteristiques"},"LIE":{"value":1.2,"source":"SPG vérifiée 1114.pdf"},"LSE":{"value":8.0,"source":"SPG vérifiée 1114.pdf"}},"notes":[]},{"onu":"1120","name":"Butan-1-ol (n-butanol)","file":"1120 n-butanol.pdf","cas":"71-36-3","ft":"FT 80","safe":true,"data":{"PM":{"value":74.1,"source":"INRS FT 80","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_80&section=caracteristiques"},"P_vap":{"value":0.006,"temp":20,"source":"INRS FT 80","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_80&section=caracteristiques"},"d_gaz":{"value":2.55,"source":"INRS FT 80","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_80&section=caracteristiques"},"LIE":{"value":1.4,"source":"SPG vérifiée 1120 n-butanol.pdf"},"LSE":{"value":11.3,"source":"SPG vérifiée 1120 n-butanol.pdf"}},"notes":["Isomère n-butanol seulement ; pas les autres butanols"]},{"onu":"1155","name":"Éther diéthylique","file":"1155.pdf","cas":"60-29-7","ft":"FT 10","safe":true,"data":{"PM":{"value":74.14,"source":"INRS FT 10","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_10&section=caracteristiques"},"P_vap":{"value":0.389,"temp":10,"source":"INRS FT 10","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_10&section=caracteristiques"},"d_gaz":{"value":2.56,"source":"INRS FT 10","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_10&section=caracteristiques"},"d_liq":{"value":0.714,"source":"INRS FT 10","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_10&section=caracteristiques"},"LIE":{"value":1.7,"source":"SPG vérifiée 1155.pdf"},"LSE":{"value":36.0,"source":"SPG vérifiée 1155.pdf"}},"notes":[]},{"onu":"1170","name":"Éthanol / alcool dénaturé","file":"1170 alcool dénaturé.pdf","cas":"64-17-5","ft":"FT 48","safe":false,"data":{"PM":{"value":46.07,"source":"INRS FT 48","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_48&section=caracteristiques"},"P_vap":{"value":0.059,"temp":20,"source":"INRS FT 48","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_48&section=caracteristiques"},"d_gaz":{"value":1.59,"source":"INRS FT 48","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_48&section=caracteristiques"},"d_liq":{"value":0.789,"source":"INRS FT 48","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_48&section=caracteristiques"}},"notes":["Mélange ou variante : identification exacte obligatoire"]},{"onu":"1202","name":"Gazole","file":"1202.pdf","cas":"68476-30-2","ft":"","safe":false,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées","Mélange ou variante : identification exacte obligatoire"]},{"onu":"1203","name":"Essence","file":"1203.pdf","cas":"","ft":"","safe":false,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées","Mélange ou variante : identification exacte obligatoire"]},{"onu":"1219","name":"Propan-2-ol","file":"1219.pdf","cas":"67-63-0","ft":"FT 66","safe":true,"data":{"PM":{"value":60.1,"source":"INRS FT 66","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_66&section=caracteristiques"},"P_vap":{"value":0.044,"temp":20,"source":"INRS FT 66","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_66&section=caracteristiques"},"d_gaz":{"value":2.11,"source":"INRS FT 66","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_66&section=caracteristiques"},"d_liq":{"value":0.78,"source":"INRS FT 66","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_66&section=caracteristiques"},"LIE":{"value":2.0,"source":"SPG vérifiée 1219.pdf"},"LSE":{"value":12.0,"source":"SPG vérifiée 1219.pdf"}},"notes":[]},{"onu":"1223","name":"Kérosène","file":"1223.pdf","cas":"","ft":"","safe":false,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées","Mélange ou variante : identification exacte obligatoire"]},{"onu":"1230","name":"Méthanol","file":"1230.pdf","cas":"67-56-1","ft":"FT 5","safe":true,"data":{"PM":{"value":32.04,"source":"INRS FT 5","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_5&section=caracteristiques"},"P_vap":{"value":0.038,"temp":0,"source":"INRS FT 5","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_5&section=caracteristiques"},"d_gaz":{"value":1.11,"source":"INRS FT 5","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_5&section=caracteristiques"},"d_liq":{"value":0.7915,"source":"INRS FT 5","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_5&section=caracteristiques"}},"notes":[]},{"onu":"1247","name":"Méthacrylate de méthyle","file":"1247.pdf","cas":"80-62-6","ft":"FT 62","safe":true,"data":{"PM":{"value":100.11,"source":"INRS FT 62","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_62&section=caracteristiques"},"d_gaz":{"value":3.45,"source":"INRS FT 62","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_62&section=caracteristiques"},"d_liq":{"value":0.944,"source":"INRS FT 62","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_62&section=caracteristiques"},"LIE":{"value":1.7,"source":"SPG vérifiée 1247.pdf"},"LSE":{"value":12.5,"source":"SPG vérifiée 1247.pdf"}},"notes":[]},{"onu":"1263","name":"Peinture","file":"1263.pdf","cas":"","ft":"","safe":false,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées","Mélange ou variante : identification exacte obligatoire"]},{"onu":"1268","name":"Distillats de pétrole","file":"1268.pdf","cas":"64742-49-0","ft":"FT 322","safe":false,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées","Mélange ou variante : identification exacte obligatoire"]},{"onu":"1274","name":"Propan-1-ol","file":"1274.pdf","cas":"71-23-8","ft":"FT 211","safe":true,"data":{"PM":{"value":60.1,"source":"INRS FT 211","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_211&section=caracteristiques"},"P_vap":{"value":0.0194,"temp":20,"source":"INRS FT 211","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_211&section=caracteristiques"},"d_gaz":{"value":2.07,"source":"INRS FT 211","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_211&section=caracteristiques"}},"notes":[]},{"onu":"1006","name":"Substance ONU 1006","file":"1006.pdf","cas":"7440-37-1","ft":"","safe":true,"data":{"d_gaz":{"value":1.4,"source":"SPG validée 1006.pdf"},"d_liq":{"value":1.39,"source":"SPG validée 1006.pdf"}}},{"onu":"1008","name":"Substance ONU 1008","file":"1008.pdf","cas":"7637-07-2","ft":"","safe":true,"data":{"PM":{"value":68.0,"source":"SPG validée 1008.pdf"},"d_gaz":{"value":2.4,"source":"SPG validée 1008.pdf"},"d_liq":{"value":1.57,"source":"SPG validée 1008.pdf"}}},{"onu":"1009","name":"CBrF 3","file":"1009.pdf","cas":"75-63-8","ft":"FT 163","safe":true,"data":{"PM":{"value":149.0,"source":"SPG validée 1009.pdf"},"d_gaz":{"value":5.2,"source":"SPG validée 1009.pdf"},"d_liq":{"value":1.99,"source":"SPG validée 1009.pdf"}}},{"onu":"1010","name":"1010 butadiéne 1.2","file":"1010 butadiéne 1.2.pdf","cas":"590-19-2","ft":"","safe":true,"data":{"PM":{"value":54.0,"source":"SPG validée 1010 butadiéne 1.2.pdf"},"d_gaz":{"value":1.9,"source":"SPG validée 1010 butadiéne 1.2.pdf"},"LIE":{"value":1.6,"source":"SPG validée 1010 butadiéne 1.2.pdf"},"LSE":{"value":18.3,"source":"SPG validée 1010 butadiéne 1.2.pdf"}}},{"onu":"1010","name":"1010 butadiéne 1.3","file":"1010 butadiéne 1.3.pdf","cas":"106-99-0","ft":"FT 241","safe":true,"data":{"PM":{"value":54.0,"source":"SPG validée 1010 butadiéne 1.3.pdf"},"d_gaz":{"value":1.9,"source":"SPG validée 1010 butadiéne 1.3.pdf"},"d_liq":{"value":0.65,"source":"SPG validée 1010 butadiéne 1.3.pdf"},"LIE":{"value":1.1,"source":"SPG validée 1010 butadiéne 1.3.pdf"},"LSE":{"value":12.5,"source":"SPG validée 1010 butadiéne 1.3.pdf"}}},{"onu":"1012","name":"Substance ONU 1012","file":"1012.pdf","cas":"106-98-9","ft":"","safe":true,"data":{"PM":{"value":56.0,"source":"SPG validée 1012.pdf"},"d_gaz":{"value":2.0,"source":"SPG validée 1012.pdf"},"d_liq":{"value":0.6,"source":"SPG validée 1012.pdf"},"LIE":{"value":1.6,"source":"SPG validée 1012.pdf"},"LSE":{"value":10.0,"source":"SPG validée 1012.pdf"}}},{"onu":"1013","name":"CO 2","file":"1013.pdf","cas":"124-38-9","ft":"FT 238","safe":true,"data":{"PM":{"value":44.0,"source":"SPG validée 1013.pdf"},"d_gaz":{"value":1.5,"source":"SPG validée 1013.pdf"},"d_liq":{"value":0.77,"source":"SPG validée 1013.pdf"}}},{"onu":"1016","name":"Monoxyde de carbone","file":"1016.pdf","cas":"630-08-0","ft":"FT 47","safe":true,"data":{"PM":{"value":28.0,"source":"SPG validée 1016.pdf"},"d_gaz":{"value":0.97,"source":"SPG validée 1016.pdf"},"LIE":{"value":12.5,"source":"SPG validée 1016.pdf"},"LSE":{"value":75.0,"source":"SPG validée 1016.pdf"}}},{"onu":"1018","name":"Chlorodifluorométhane","file":"1018.pdf","cas":"75-45-6","ft":"FT 142","safe":true,"data":{"d_gaz":{"value":3.0,"source":"SPG validée 1018.pdf"},"d_liq":{"value":1.41,"source":"SPG validée 1018.pdf"}}},{"onu":"1020","name":"Substance ONU 1020","file":"1020.pdf","cas":"76-15-3","ft":"","safe":true,"data":{"d_gaz":{"value":5.3,"source":"SPG validée 1020.pdf"},"d_liq":{"value":1.55,"source":"SPG validée 1020.pdf"}}},{"onu":"1021","name":"Substance ONU 1021","file":"1021.pdf","cas":"63938-10-3","ft":"","safe":true,"data":{"d_gaz":{"value":4.7,"source":"SPG validée 1021.pdf"},"d_liq":{"value":1.36,"source":"SPG validée 1021.pdf"}}},{"onu":"1022","name":"Substance ONU 1022","file":"1022.pdf","cas":"75-72-9","ft":"","safe":true,"data":{"d_gaz":{"value":3.6,"source":"SPG validée 1022.pdf"},"d_liq":{"value":1.52,"source":"SPG validée 1022.pdf"}}},{"onu":"1026","name":"Substance ONU 1026","file":"1026.pdf","cas":"460-19-5","ft":"","safe":true,"data":{"PM":{"value":52.0,"source":"SPG validée 1026.pdf"},"d_gaz":{"value":1.8,"source":"SPG validée 1026.pdf"},"d_liq":{"value":0.95,"source":"SPG validée 1026.pdf"}}},{"onu":"1027","name":"Substance ONU 1027","file":"1027.pdf","cas":"75-19-4","ft":"","safe":true,"data":{"PM":{"value":42.0,"source":"SPG validée 1027.pdf"},"d_gaz":{"value":1.4,"source":"SPG validée 1027.pdf"},"d_liq":{"value":0.69,"source":"SPG validée 1027.pdf"},"LIE":{"value":2.4,"source":"SPG validée 1027.pdf"},"LSE":{"value":10.4,"source":"SPG validée 1027.pdf"}}},{"onu":"1028","name":"CCl 2 F 2","file":"1028.pdf","cas":"75-71-8","ft":"FT 135","safe":true,"data":{"PM":{"value":121.0,"source":"SPG validée 1028.pdf"},"d_gaz":{"value":4.2,"source":"SPG validée 1028.pdf"},"d_liq":{"value":1.48,"source":"SPG validée 1028.pdf"}}},{"onu":"1029","name":"Substance ONU 1029","file":"1029.pdf","cas":"75-43-4","ft":"","safe":true,"data":{"PM":{"value":103.0,"source":"SPG validée 1029.pdf"},"d_gaz":{"value":3.8,"source":"SPG validée 1029.pdf"},"d_liq":{"value":1.4,"source":"SPG validée 1029.pdf"}}},{"onu":"1030","name":"Substance ONU 1030","file":"1030.pdf","cas":"75-37-6","ft":"","safe":true,"data":{"d_gaz":{"value":2.3,"source":"SPG validée 1030.pdf"},"d_liq":{"value":1.01,"source":"SPG validée 1030.pdf"}}},{"onu":"1032","name":"Substance ONU 1032","file":"1032.pdf","cas":"124-40-3","ft":"","safe":true,"data":{"d_gaz":{"value":1.5,"source":"SPG validée 1032.pdf"},"d_liq":{"value":0.67,"source":"SPG validée 1032.pdf"}}},{"onu":"1033","name":"Substance ONU 1033","file":"1033.pdf","cas":"115-10-6","ft":"","safe":true,"data":{"PM":{"value":46.0,"source":"SPG validée 1033.pdf"},"d_gaz":{"value":1.6,"source":"SPG validée 1033.pdf"},"d_liq":{"value":0.72,"source":"SPG validée 1033.pdf"}}},{"onu":"1035","name":"Substance ONU 1035","file":"1035.pdf","cas":"74-84-0","ft":"","safe":true,"data":{"d_liq":{"value":0.55,"source":"SPG validée 1035.pdf"},"LIE":{"value":3.0,"source":"SPG validée 1035.pdf"},"LSE":{"value":12.5,"source":"SPG validée 1035.pdf"}}},{"onu":"1036","name":"C 2H 7N","file":"1036.pdf","cas":"75-04-7","ft":"FT 134","safe":true,"data":{"d_gaz":{"value":1.5,"source":"SPG validée 1036.pdf"},"d_liq":{"value":0.69,"source":"SPG validée 1036.pdf"},"LIE":{"value":3.5,"source":"SPG validée 1036.pdf"},"LSE":{"value":14.0,"source":"SPG validée 1036.pdf"}}},{"onu":"1037","name":"Substance ONU 1037","file":"1037.pdf","cas":"75-00-3","ft":"","safe":true,"data":{"PM":{"value":64.5,"source":"SPG validée 1037.pdf"},"d_gaz":{"value":2.2,"source":"SPG validée 1037.pdf"},"d_liq":{"value":0.89,"source":"SPG validée 1037.pdf"}}},{"onu":"1038","name":"Substance ONU 1038","file":"1038.pdf","cas":"74-85-1","ft":"","safe":true,"data":{"PM":{"value":28.0,"source":"SPG validée 1038.pdf"},"d_gaz":{"value":0.97,"source":"SPG validée 1038.pdf"},"d_liq":{"value":0.57,"source":"SPG validée 1038.pdf"},"LIE":{"value":2.7,"source":"SPG validée 1038.pdf"},"LSE":{"value":34.0,"source":"SPG validée 1038.pdf"}}},{"onu":"1039","name":"Substance ONU 1039","file":"1039.pdf","cas":"540-67-0","ft":"","safe":true,"data":{"PM":{"value":60.0,"source":"SPG validée 1039.pdf"},"d_gaz":{"value":2.1,"source":"SPG validée 1039.pdf"},"d_liq":{"value":0.72,"source":"SPG validée 1039.pdf"},"LIE":{"value":2.0,"source":"SPG validée 1039.pdf"},"LSE":{"value":10.1,"source":"SPG validée 1039.pdf"}}},{"onu":"1040","name":"Oxyde d’éthylène","file":"1040.pdf","cas":"75-21-8","ft":"FT 70","safe":true,"data":{"PM":{"value":44.0,"source":"SPG validée 1040.pdf"},"d_gaz":{"value":1.5,"source":"SPG validée 1040.pdf"},"d_liq":{"value":0.87,"source":"SPG validée 1040.pdf"}}},{"onu":"1045","name":"Fluor","file":"1045-06052024144549.pdf","cas":"7782-41-4","ft":"FT 203","safe":true,"data":{"PM":{"value":38.0,"source":"SPG validée 1045-06052024144549.pdf"},"d_gaz":{"value":1.3,"source":"SPG validée 1045-06052024144549.pdf"},"d_liq":{"value":1.51,"source":"SPG validée 1045-06052024144549.pdf"}}},{"onu":"1046","name":"Substance ONU 1046","file":"1046.pdf","cas":"7440-59-7","ft":"","safe":true,"data":{"PM":{"value":4.0,"source":"SPG validée 1046.pdf"},"d_gaz":{"value":0.14,"source":"SPG validée 1046.pdf"},"d_liq":{"value":0.15,"source":"SPG validée 1046.pdf"}}},{"onu":"1048","name":"HBr","file":"1048.pdf","cas":"10035-10-6","ft":"FT 311","safe":true,"data":{"PM":{"value":81.0,"source":"SPG validée 1048.pdf"},"d_gaz":{"value":2.7,"source":"SPG validée 1048.pdf"}}},{"onu":"1050","name":"Acide chlorhydrique","file":"1050.pdf","cas":"7647-01-0","ft":"FT 13","safe":true,"data":{"d_gaz":{"value":1.3,"source":"SPG validée 1050.pdf"},"d_liq":{"value":1.19,"source":"SPG validée 1050.pdf"}}},{"onu":"1051","name":"Cyanure d'hydrogène","file":"1051.pdf","cas":"74-90-8","ft":"FT 4","safe":true,"data":{"PM":{"value":27.0,"source":"SPG validée 1051.pdf"},"d_gaz":{"value":0.94,"source":"SPG validée 1051.pdf"},"d_liq":{"value":0.68,"source":"SPG validée 1051.pdf"},"LIE":{"value":6.0,"source":"SPG validée 1051.pdf"},"LSE":{"value":47.0,"source":"SPG validée 1051.pdf"}}},{"onu":"1052","name":"fluorure d’hydrogène","file":"1052.pdf","cas":"7664-39-3","ft":"FT 6","safe":true,"data":{"PM":{"value":20.0,"source":"SPG validée 1052.pdf"},"d_liq":{"value":1.0,"source":"SPG validée 1052.pdf"}}},{"onu":"1055","name":"Substance ONU 1055","file":"1055.pdf","cas":"115-11-7","ft":"","safe":true,"data":{"PM":{"value":56.0,"source":"SPG validée 1055.pdf"},"d_gaz":{"value":2.0,"source":"SPG validée 1055.pdf"},"d_liq":{"value":0.61,"source":"SPG validée 1055.pdf"},"LIE":{"value":1.8,"source":"SPG validée 1055.pdf"},"LSE":{"value":8.8,"source":"SPG validée 1055.pdf"}}},{"onu":"1056","name":"Substance ONU 1056","file":"1056.pdf","cas":"7439-90-9","ft":"","safe":true,"data":{"PM":{"value":84.0,"source":"SPG validée 1056.pdf"},"d_gaz":{"value":2.9,"source":"SPG validée 1056.pdf"},"d_liq":{"value":2.15,"source":"SPG validée 1056.pdf"}}},{"onu":"1061","name":"Substance ONU 1061","file":"1061.pdf","cas":"74-89-5","ft":"","safe":true,"data":{"PM":{"value":31.0,"source":"SPG validée 1061.pdf"},"d_gaz":{"value":1.1,"source":"SPG validée 1061.pdf"},"d_liq":{"value":0.69,"source":"SPG validée 1061.pdf"}}},{"onu":"1062","name":"CH 3 Br","file":"1062.pdf","cas":"74-83-9","ft":"FT 67","safe":true,"data":{"PM":{"value":95.0,"source":"SPG validée 1062.pdf"},"d_gaz":{"value":3.3,"source":"SPG validée 1062.pdf"},"d_liq":{"value":1.73,"source":"SPG validée 1062.pdf"},"LIE":{"value":8.6,"source":"SPG validée 1062.pdf"},"LSE":{"value":20.0,"source":"SPG validée 1062.pdf"}}},{"onu":"1063","name":"Chlorométhane","file":"1063.pdf","cas":"74-87-3","ft":"FT 64","safe":true,"data":{"PM":{"value":50.5,"source":"SPG validée 1063.pdf"},"d_gaz":{"value":1.8,"source":"SPG validée 1063.pdf"},"d_liq":{"value":0.99,"source":"SPG validée 1063.pdf"}}},{"onu":"1064","name":"Méthanethiol","file":"1064.pdf","cas":"74-93-1","ft":"FT 190","safe":true,"data":{"PM":{"value":48.0,"source":"SPG validée 1064.pdf"},"d_gaz":{"value":1.7,"source":"SPG validée 1064.pdf"},"d_liq":{"value":0.89,"source":"SPG validée 1064.pdf"},"LIE":{"value":3.8,"source":"SPG validée 1064.pdf"},"LSE":{"value":21.8,"source":"SPG validée 1064.pdf"}}},{"onu":"1065","name":"Substance ONU 1065","file":"1065.pdf","cas":"7440-01-9","ft":"","safe":true,"data":{"PM":{"value":20.0,"source":"SPG validée 1065.pdf"},"d_gaz":{"value":0.7,"source":"SPG validée 1065.pdf"},"d_liq":{"value":1.2,"source":"SPG validée 1065.pdf"}}},{"onu":"1067","name":"NO","file":"1067.pdf","cas":"10102-44-0","ft":"FT 133","safe":true,"data":{"PM":{"value":92.0,"source":"SPG validée 1067.pdf"},"d_gaz":{"value":1.6,"source":"SPG validée 1067.pdf"},"d_liq":{"value":1.45,"source":"SPG validée 1067.pdf"}}},{"onu":"1070","name":"N 2O","file":"1070.pdf","cas":"10024-97-2","ft":"FT 267","safe":true,"data":{"d_gaz":{"value":1.5,"source":"SPG validée 1070.pdf"},"d_liq":{"value":1.3,"source":"SPG validée 1070.pdf"}}},{"onu":"1073","name":"Substance ONU 1073","file":"1073.pdf","cas":"7782-44-7","ft":"","safe":true,"data":{"d_gaz":{"value":1.1,"source":"SPG validée 1073.pdf"},"d_liq":{"value":1.15,"source":"SPG validée 1073.pdf"}}},{"onu":"1077","name":"Substance ONU 1077","file":"1077.pdf","cas":"115-07-1","ft":"","safe":true,"data":{"PM":{"value":42.0,"source":"SPG validée 1077.pdf"},"d_gaz":{"value":1.5,"source":"SPG validée 1077.pdf"},"d_liq":{"value":0.61,"source":"SPG validée 1077.pdf"}}},{"onu":"1080","name":"SF 6","file":"1080.pdf","cas":"2551-62-4","ft":"FT 102","safe":true,"data":{"PM":{"value":146.0,"source":"SPG validée 1080.pdf"},"d_gaz":{"value":5.1,"source":"SPG validée 1080.pdf"},"d_liq":{"value":1.88,"source":"SPG validée 1080.pdf"}}},{"onu":"1081","name":"Substance ONU 1081","file":"1081.pdf","cas":"116-14-3","ft":"","safe":true,"data":{"PM":{"value":100.0,"source":"SPG validée 1081.pdf"},"d_gaz":{"value":3.53,"source":"SPG validée 1081.pdf"},"d_liq":{"value":1.4,"source":"SPG validée 1081.pdf"}}},{"onu":"1082","name":"Substance ONU 1082","file":"1082.pdf","cas":"79-38-9","ft":"","safe":true,"data":{"PM":{"value":116.0,"source":"SPG validée 1082.pdf"},"d_gaz":{"value":4.0,"source":"SPG validée 1082.pdf"},"d_liq":{"value":1.46,"source":"SPG validée 1082.pdf"}}},{"onu":"1083","name":"Substance ONU 1083","file":"1083.pdf","cas":"75-50-3","ft":"","safe":true,"data":{"PM":{"value":59.0,"source":"SPG validée 1083.pdf"},"d_gaz":{"value":2.0,"source":"SPG validée 1083.pdf"},"d_liq":{"value":0.66,"source":"SPG validée 1083.pdf"},"LIE":{"value":2.0,"source":"SPG validée 1083.pdf"},"LSE":{"value":11.6,"source":"SPG validée 1083.pdf"}}},{"onu":"1085","name":"Substance ONU 1085","file":"1085.pdf","cas":"593-60-2","ft":"","safe":true,"data":{"PM":{"value":107.0,"source":"SPG validée 1085.pdf"},"d_gaz":{"value":3.7,"source":"SPG validée 1085.pdf"},"d_liq":{"value":1.52,"source":"SPG validée 1085.pdf"}}},{"onu":"1086","name":"Chlorure de vinyle","file":"1086.pdf","cas":"75-01-4","ft":"FT 184","safe":true,"data":{"d_gaz":{"value":2.2,"source":"SPG validée 1086.pdf"},"d_liq":{"value":0.98,"source":"SPG validée 1086.pdf"}}},{"onu":"1087","name":"Substance ONU 1087","file":"1087.pdf","cas":"107-25-5","ft":"","safe":true,"data":{"PM":{"value":58.0,"source":"SPG validée 1087.pdf"},"d_gaz":{"value":2.0,"source":"SPG validée 1087.pdf"},"d_liq":{"value":0.77,"source":"SPG validée 1087.pdf"},"LIE":{"value":2.6,"source":"SPG validée 1087.pdf"},"LSE":{"value":39.0,"source":"SPG validée 1087.pdf"}}},{"onu":"1088","name":"Substance ONU 1088","file":"1088.pdf","cas":"105-57-7","ft":"","safe":true,"data":{"PM":{"value":118.0,"source":"SPG validée 1088.pdf"},"d_gaz":{"value":4.0,"source":"SPG validée 1088.pdf"},"d_liq":{"value":0.83,"source":"SPG validée 1088.pdf"},"LIE":{"value":1.6,"source":"SPG validée 1088.pdf"},"LSE":{"value":10.4,"source":"SPG validée 1088.pdf"}}},{"onu":"1105","name":"1105 Méthyl-2-butan-1-ol","file":"1105 Méthyl-2-butan-1-ol.pdf","cas":"137-32-6","ft":"FT 206","safe":true,"data":{"PM":{"value":88.0,"source":"SPG validée 1105 Méthyl-2-butan-1-ol.pdf"},"d_gaz":{"value":3.0,"source":"SPG validée 1105 Méthyl-2-butan-1-ol.pdf"},"d_liq":{"value":0.82,"source":"SPG validée 1105 Méthyl-2-butan-1-ol.pdf"},"LIE":{"value":1.2,"source":"SPG validée 1105 Méthyl-2-butan-1-ol.pdf"},"LSE":{"value":10.3,"source":"SPG validée 1105 Méthyl-2-butan-1-ol.pdf"}}},{"onu":"1120","name":"1120 sec-","file":"1120 sec-.pdf","cas":"78-92-2","ft":"","safe":true,"data":{"PM":{"value":74.0,"source":"SPG validée 1120 sec-.pdf"},"d_gaz":{"value":2.6,"source":"SPG validée 1120 sec-.pdf"},"d_liq":{"value":0.81,"source":"SPG validée 1120 sec-.pdf"},"LIE":{"value":1.7,"source":"SPG validée 1120 sec-.pdf"},"LSE":{"value":9.8,"source":"SPG validée 1120 sec-.pdf"}}},{"onu":"1193","name":"Butanone","file":"1193.pdf","cas":"78-93-3","ft":"FT 14","safe":true,"data":{"d_gaz":{"value":2.5,"source":"SPG validée 1193.pdf"},"d_liq":{"value":0.81,"source":"SPG validée 1193.pdf"},"LIE":{"value":1.8,"source":"SPG validée 1193.pdf"},"LSE":{"value":11.5,"source":"SPG validée 1193.pdf"}}},{"onu":"1231","name":"Acétate de méthyle","file":"1231.pdf","cas":"79-20-9","ft":"FT 88","safe":true,"data":{"d_gaz":{"value":2.6,"source":"SPG validée 1231.pdf"},"d_liq":{"value":0.93,"source":"SPG validée 1231.pdf"},"LIE":{"value":3.1,"source":"SPG validée 1231.pdf"},"LSE":{"value":16.0,"source":"SPG validée 1231.pdf"}}},{"onu":"1978","name":"Propane","file":"ICSC 0319","cas":"74-98-6","ft":"ICSC 0319","safe":true,"data":{"PM":{"value":44.1,"source":"ICSC 0319 - OIT/OMS","url":"https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0319"},"d_gaz":{"value":1.6,"source":"ICSC 0319 - OIT/OMS","url":"https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0319"},"d_liq":{"value":0.5,"source":"ICSC 0319 - OIT/OMS","url":"https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0319"},"LIE":{"value":2.1,"source":"ICSC 0319 - OIT/OMS","url":"https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0319"},"LSE":{"value":9.5,"source":"ICSC 0319 - OIT/OMS","url":"https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0319"},"P_vap":{"value":8.4,"source":"ICSC 0319 - OIT/OMS","url":"https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0319","temp":20}}}];
+  const PILOT = [{"onu":"1005","name":"Ammoniac","file":"1005.pdf","cas":"7664-41-7","ft":"FT 16","safe":true,"data":{"PM":{"value":17.03,"source":"INRS FT 16","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_16&section=caracteristiques"},"P_vap":{"value":8.6,"temp":20,"source":"INRS FT 16","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_16&section=caracteristiques"},"d_gaz":{"value":0.59,"source":"INRS FT 16","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_16&section=caracteristiques"},"LIE":{"value":15.0,"source":"SPG vérifiée 1005.pdf"},"LSE":{"value":28.0,"source":"SPG vérifiée 1005.pdf"}},"notes":[]},{"onu":"1017","name":"Chlore","file":"1017.pdf","cas":"7782-50-5","ft":"FT 51","safe":true,"data":{"PM":{"value":70.91,"source":"INRS FT 51","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_51&section=caracteristiques"},"P_vap":{"value":5.69,"temp":20,"source":"INRS FT 51","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_51&section=caracteristiques"}},"notes":[]},{"onu":"1053","name":"Sulfure d’hydrogène","file":"1053.pdf","cas":"7783-06-4","ft":"FT 32","safe":true,"data":{"PM":{"value":34.08,"source":"INRS FT 32","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_32&section=caracteristiques"},"P_vap":{"value":17.8,"temp":20,"source":"INRS FT 32","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_32&section=caracteristiques"},"d_gaz":{"value":1.19,"source":"INRS FT 32","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_32&section=caracteristiques"},"LIE":{"value":4.3,"source":"SPG vérifiée 1053.pdf"},"LSE":{"value":45.5,"source":"SPG vérifiée 1053.pdf"}},"notes":[]},{"onu":"1076","name":"Phosgène","file":"1076.pdf","cas":"75-44-5","ft":"FT 72","safe":true,"data":{"PM":{"value":98.92,"source":"INRS FT 72","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_72&section=caracteristiques"},"P_vap":{"value":1.617,"temp":20,"source":"INRS FT 72","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_72&section=caracteristiques"}},"notes":[]},{"onu":"1001","name":"Acétylène","file":"1001.pdf","cas":"74-86-2","ft":"FT 212","safe":true,"data":{"PM":{"value":26.04,"source":"INRS FT 212","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_212&section=caracteristiques"},"P_vap":{"value":40,"temp":16.8,"source":"INRS FT 212","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_212&section=caracteristiques"},"d_gaz":{"value":0.9,"source":"INRS FT 212","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_212&section=caracteristiques"},"LIE":{"value":1.5,"source":"SPG vérifiée 1001.pdf"},"LSE":{"value":82.0,"source":"SPG vérifiée 1001.pdf"}},"notes":[]},{"onu":"1011","name":"Butane","file":"1011.pdf","cas":"106-97-8","ft":"","safe":true,"data":{"LIE":{"value":1.5,"source":"SPG vérifiée 1011.pdf"},"LSE":{"value":8.5,"source":"SPG vérifiée 1011.pdf"}},"notes":[]},{"onu":"1075","name":"GPL (mélange)","file":"1075.pdf","cas":"68476-85-7","ft":"","safe":false,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées","Mélange ou variante : identification exacte obligatoire"]},{"onu":"1049","name":"Hydrogène","file":"1049.pdf","cas":"1333-74-0","ft":"FT 326","safe":true,"data":{"PM":{"value":2.02,"source":"INRS FT 326","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_326&section=caracteristiques"},"LIE":{"value":4.1,"source":"SPG vérifiée 1049.pdf"},"LSE":{"value":75.6,"source":"SPG vérifiée 1049.pdf"}},"notes":[]},{"onu":"1066","name":"Azote","file":"1066.pdf","cas":"7727-37-9","ft":"","safe":true,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées"]},{"onu":"1072","name":"Oxygène","file":"1072.pdf","cas":"7782-44-7","ft":"","safe":true,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées"]},{"onu":"1090","name":"Acétone","file":"1090.pdf","cas":"67-64-1","ft":"FT 3","safe":true,"data":{"PM":{"value":58.08,"source":"INRS FT 3","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_3&section=caracteristiques"},"P_vap":{"value":0.247,"temp":20,"source":"INRS FT 3","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_3&section=caracteristiques"},"d_gaz":{"value":2,"source":"INRS FT 3","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_3&section=caracteristiques"},"d_liq":{"value":0.783,"source":"INRS FT 3","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_3&section=caracteristiques"},"LIE":{"value":2.2,"source":"SPG vérifiée 1090.pdf"},"LSE":{"value":12.8,"source":"SPG vérifiée 1090.pdf"}},"notes":[]},{"onu":"1093","name":"Acrylonitrile","file":"1093.pdf","cas":"107-13-1","ft":"FT 105","safe":true,"data":{"PM":{"value":53.06,"source":"INRS FT 105","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_105&section=caracteristiques"},"P_vap":{"value":0.066,"temp":8.7,"source":"INRS FT 105","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_105&section=caracteristiques"},"d_gaz":{"value":1.83,"source":"INRS FT 105","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_105&section=caracteristiques"},"d_liq":{"value":0.806,"source":"INRS FT 105","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_105&section=caracteristiques"}},"notes":[]},{"onu":"1114","name":"Benzène","file":"1114.pdf","cas":"71-43-2","ft":"FT 49","safe":true,"data":{"PM":{"value":78.11,"source":"INRS FT 49","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_49&section=caracteristiques"},"P_vap":{"value":0.126,"temp":25,"source":"INRS FT 49","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_49&section=caracteristiques"},"d_gaz":{"value":2.7,"source":"INRS FT 49","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_49&section=caracteristiques"},"LIE":{"value":1.2,"source":"SPG vérifiée 1114.pdf"},"LSE":{"value":8.0,"source":"SPG vérifiée 1114.pdf"}},"notes":[]},{"onu":"1120","name":"Butan-1-ol (n-butanol)","file":"1120 n-butanol.pdf","cas":"71-36-3","ft":"FT 80","safe":true,"data":{"PM":{"value":74.1,"source":"INRS FT 80","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_80&section=caracteristiques"},"P_vap":{"value":0.006,"temp":20,"source":"INRS FT 80","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_80&section=caracteristiques"},"d_gaz":{"value":2.55,"source":"INRS FT 80","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_80&section=caracteristiques"},"LIE":{"value":1.4,"source":"SPG vérifiée 1120 n-butanol.pdf"},"LSE":{"value":11.3,"source":"SPG vérifiée 1120 n-butanol.pdf"}},"notes":["Isomère n-butanol seulement ; pas les autres butanols"]},{"onu":"1155","name":"Éther diéthylique","file":"1155.pdf","cas":"60-29-7","ft":"FT 10","safe":true,"data":{"PM":{"value":74.14,"source":"INRS FT 10","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_10&section=caracteristiques"},"P_vap":{"value":0.389,"temp":10,"source":"INRS FT 10","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_10&section=caracteristiques"},"d_gaz":{"value":2.56,"source":"INRS FT 10","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_10&section=caracteristiques"},"d_liq":{"value":0.714,"source":"INRS FT 10","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_10&section=caracteristiques"},"LIE":{"value":1.7,"source":"SPG vérifiée 1155.pdf"},"LSE":{"value":36.0,"source":"SPG vérifiée 1155.pdf"}},"notes":[]},{"onu":"1170","name":"Éthanol / alcool dénaturé","file":"1170 alcool dénaturé.pdf","cas":"64-17-5","ft":"FT 48","safe":false,"data":{"PM":{"value":46.07,"source":"INRS FT 48","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_48&section=caracteristiques"},"P_vap":{"value":0.059,"temp":20,"source":"INRS FT 48","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_48&section=caracteristiques"},"d_gaz":{"value":1.59,"source":"INRS FT 48","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_48&section=caracteristiques"},"d_liq":{"value":0.789,"source":"INRS FT 48","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_48&section=caracteristiques"}},"notes":["Mélange ou variante : identification exacte obligatoire"]},{"onu":"1202","name":"Gazole","file":"1202.pdf","cas":"68476-30-2","ft":"","safe":false,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées","Mélange ou variante : identification exacte obligatoire"]},{"onu":"1203","name":"Essence","file":"1203.pdf","cas":"","ft":"","safe":false,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées","Mélange ou variante : identification exacte obligatoire"]},{"onu":"1219","name":"Propan-2-ol","file":"1219.pdf","cas":"67-63-0","ft":"FT 66","safe":true,"data":{"PM":{"value":60.1,"source":"INRS FT 66","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_66&section=caracteristiques"},"P_vap":{"value":0.044,"temp":20,"source":"INRS FT 66","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_66&section=caracteristiques"},"d_gaz":{"value":2.11,"source":"INRS FT 66","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_66&section=caracteristiques"},"d_liq":{"value":0.78,"source":"INRS FT 66","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_66&section=caracteristiques"},"LIE":{"value":2.0,"source":"SPG vérifiée 1219.pdf"},"LSE":{"value":12.0,"source":"SPG vérifiée 1219.pdf"}},"notes":[]},{"onu":"1223","name":"Kérosène","file":"1223.pdf","cas":"","ft":"","safe":false,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées","Mélange ou variante : identification exacte obligatoire"]},{"onu":"1230","name":"Méthanol","file":"1230.pdf","cas":"67-56-1","ft":"FT 5","safe":true,"data":{"PM":{"value":32.04,"source":"INRS FT 5","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_5&section=caracteristiques"},"P_vap":{"value":0.038,"temp":0,"source":"INRS FT 5","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_5&section=caracteristiques"},"d_gaz":{"value":1.11,"source":"INRS FT 5","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_5&section=caracteristiques"},"d_liq":{"value":0.7915,"source":"INRS FT 5","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_5&section=caracteristiques"}},"notes":[]},{"onu":"1247","name":"Méthacrylate de méthyle","file":"1247.pdf","cas":"80-62-6","ft":"FT 62","safe":true,"data":{"PM":{"value":100.11,"source":"INRS FT 62","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_62&section=caracteristiques"},"d_gaz":{"value":3.45,"source":"INRS FT 62","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_62&section=caracteristiques"},"d_liq":{"value":0.944,"source":"INRS FT 62","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_62&section=caracteristiques"},"LIE":{"value":1.7,"source":"SPG vérifiée 1247.pdf"},"LSE":{"value":12.5,"source":"SPG vérifiée 1247.pdf"}},"notes":[]},{"onu":"1263","name":"Peinture","file":"1263.pdf","cas":"","ft":"","safe":false,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées","Mélange ou variante : identification exacte obligatoire"]},{"onu":"1268","name":"Distillats de pétrole","file":"1268.pdf","cas":"64742-49-0","ft":"FT 322","safe":false,"data":{},"notes":["Pas de valeur INRS utilisable dans les cases étudiées","Mélange ou variante : identification exacte obligatoire"]},{"onu":"1274","name":"Propan-1-ol","file":"1274.pdf","cas":"71-23-8","ft":"FT 211","safe":true,"data":{"PM":{"value":60.1,"source":"INRS FT 211","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_211&section=caracteristiques"},"P_vap":{"value":0.0194,"temp":20,"source":"INRS FT 211","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_211&section=caracteristiques"},"d_gaz":{"value":2.07,"source":"INRS FT 211","url":"https://www.inrs.fr/publications/bdd/fichetox/fiche.html?refINRS=FICHETOX_211&section=caracteristiques"}},"notes":[]},{"onu":"1006","name":"Substance ONU 1006","file":"1006.pdf","cas":"7440-37-1","ft":"","safe":true,"data":{"d_gaz":{"value":1.4,"source":"SPG validée 1006.pdf"},"d_liq":{"value":1.39,"source":"SPG validée 1006.pdf"}}},{"onu":"1008","name":"Substance ONU 1008","file":"1008.pdf","cas":"7637-07-2","ft":"","safe":true,"data":{"PM":{"value":68.0,"source":"SPG validée 1008.pdf"},"d_gaz":{"value":2.4,"source":"SPG validée 1008.pdf"},"d_liq":{"value":1.57,"source":"SPG validée 1008.pdf"}}},{"onu":"1009","name":"CBrF 3","file":"1009.pdf","cas":"75-63-8","ft":"FT 163","safe":true,"data":{"PM":{"value":149.0,"source":"SPG validée 1009.pdf"},"d_gaz":{"value":5.2,"source":"SPG validée 1009.pdf"},"d_liq":{"value":1.99,"source":"SPG validée 1009.pdf"}}},{"onu":"1010","name":"1010 butadiéne 1.2","file":"1010 butadiéne 1.2.pdf","cas":"590-19-2","ft":"","safe":true,"data":{"PM":{"value":54.0,"source":"SPG validée 1010 butadiéne 1.2.pdf"},"d_gaz":{"value":1.9,"source":"SPG validée 1010 butadiéne 1.2.pdf"},"LIE":{"value":1.6,"source":"SPG validée 1010 butadiéne 1.2.pdf"},"LSE":{"value":18.3,"source":"SPG validée 1010 butadiéne 1.2.pdf"}}},{"onu":"1010","name":"1010 butadiéne 1.3","file":"1010 butadiéne 1.3.pdf","cas":"106-99-0","ft":"FT 241","safe":true,"data":{"PM":{"value":54.0,"source":"SPG validée 1010 butadiéne 1.3.pdf"},"d_gaz":{"value":1.9,"source":"SPG validée 1010 butadiéne 1.3.pdf"},"d_liq":{"value":0.65,"source":"SPG validée 1010 butadiéne 1.3.pdf"},"LIE":{"value":1.1,"source":"SPG validée 1010 butadiéne 1.3.pdf"},"LSE":{"value":12.5,"source":"SPG validée 1010 butadiéne 1.3.pdf"}}},{"onu":"1012","name":"Substance ONU 1012","file":"1012.pdf","cas":"106-98-9","ft":"","safe":true,"data":{"PM":{"value":56.0,"source":"SPG validée 1012.pdf"},"d_gaz":{"value":2.0,"source":"SPG validée 1012.pdf"},"d_liq":{"value":0.6,"source":"SPG validée 1012.pdf"},"LIE":{"value":1.6,"source":"SPG validée 1012.pdf"},"LSE":{"value":10.0,"source":"SPG validée 1012.pdf"}}},{"onu":"1013","name":"CO 2","file":"1013.pdf","cas":"124-38-9","ft":"FT 238","safe":true,"data":{"PM":{"value":44.0,"source":"SPG validée 1013.pdf"},"d_gaz":{"value":1.5,"source":"SPG validée 1013.pdf"},"d_liq":{"value":0.77,"source":"SPG validée 1013.pdf"}}},{"onu":"1016","name":"Monoxyde de carbone","file":"1016.pdf","cas":"630-08-0","ft":"FT 47","safe":true,"data":{"PM":{"value":28.0,"source":"SPG validée 1016.pdf"},"d_gaz":{"value":0.97,"source":"SPG validée 1016.pdf"},"LIE":{"value":12.5,"source":"SPG validée 1016.pdf"},"LSE":{"value":75.0,"source":"SPG validée 1016.pdf"}}},{"onu":"1018","name":"Chlorodifluorométhane","file":"1018.pdf","cas":"75-45-6","ft":"FT 142","safe":true,"data":{"d_gaz":{"value":3.0,"source":"SPG validée 1018.pdf"},"d_liq":{"value":1.41,"source":"SPG validée 1018.pdf"}}},{"onu":"1020","name":"Substance ONU 1020","file":"1020.pdf","cas":"76-15-3","ft":"","safe":true,"data":{"d_gaz":{"value":5.3,"source":"SPG validée 1020.pdf"},"d_liq":{"value":1.55,"source":"SPG validée 1020.pdf"}}},{"onu":"1021","name":"Substance ONU 1021","file":"1021.pdf","cas":"63938-10-3","ft":"","safe":true,"data":{"d_gaz":{"value":4.7,"source":"SPG validée 1021.pdf"},"d_liq":{"value":1.36,"source":"SPG validée 1021.pdf"}}},{"onu":"1022","name":"Substance ONU 1022","file":"1022.pdf","cas":"75-72-9","ft":"","safe":true,"data":{"d_gaz":{"value":3.6,"source":"SPG validée 1022.pdf"},"d_liq":{"value":1.52,"source":"SPG validée 1022.pdf"}}},{"onu":"1026","name":"Substance ONU 1026","file":"1026.pdf","cas":"460-19-5","ft":"","safe":true,"data":{"PM":{"value":52.0,"source":"SPG validée 1026.pdf"},"d_gaz":{"value":1.8,"source":"SPG validée 1026.pdf"},"d_liq":{"value":0.95,"source":"SPG validée 1026.pdf"}}},{"onu":"1027","name":"Substance ONU 1027","file":"1027.pdf","cas":"75-19-4","ft":"","safe":true,"data":{"PM":{"value":42.0,"source":"SPG validée 1027.pdf"},"d_gaz":{"value":1.4,"source":"SPG validée 1027.pdf"},"d_liq":{"value":0.69,"source":"SPG validée 1027.pdf"},"LIE":{"value":2.4,"source":"SPG validée 1027.pdf"},"LSE":{"value":10.4,"source":"SPG validée 1027.pdf"}}},{"onu":"1028","name":"CCl 2 F 2","file":"1028.pdf","cas":"75-71-8","ft":"FT 135","safe":true,"data":{"PM":{"value":121.0,"source":"SPG validée 1028.pdf"},"d_gaz":{"value":4.2,"source":"SPG validée 1028.pdf"},"d_liq":{"value":1.48,"source":"SPG validée 1028.pdf"}}},{"onu":"1029","name":"Substance ONU 1029","file":"1029.pdf","cas":"75-43-4","ft":"","safe":true,"data":{"PM":{"value":103.0,"source":"SPG validée 1029.pdf"},"d_gaz":{"value":3.8,"source":"SPG validée 1029.pdf"},"d_liq":{"value":1.4,"source":"SPG validée 1029.pdf"}}},{"onu":"1030","name":"Substance ONU 1030","file":"1030.pdf","cas":"75-37-6","ft":"","safe":true,"data":{"d_gaz":{"value":2.3,"source":"SPG validée 1030.pdf"},"d_liq":{"value":1.01,"source":"SPG validée 1030.pdf"}}},{"onu":"1032","name":"Substance ONU 1032","file":"1032.pdf","cas":"124-40-3","ft":"","safe":true,"data":{"d_gaz":{"value":1.5,"source":"SPG validée 1032.pdf"},"d_liq":{"value":0.67,"source":"SPG validée 1032.pdf"}}},{"onu":"1033","name":"Substance ONU 1033","file":"1033.pdf","cas":"115-10-6","ft":"","safe":true,"data":{"PM":{"value":46.0,"source":"SPG validée 1033.pdf"},"d_gaz":{"value":1.6,"source":"SPG validée 1033.pdf"},"d_liq":{"value":0.72,"source":"SPG validée 1033.pdf"}}},{"onu":"1035","name":"Substance ONU 1035","file":"1035.pdf","cas":"74-84-0","ft":"","safe":true,"data":{"d_liq":{"value":0.55,"source":"SPG validée 1035.pdf"},"LIE":{"value":3.0,"source":"SPG validée 1035.pdf"},"LSE":{"value":12.5,"source":"SPG validée 1035.pdf"}}},{"onu":"1036","name":"C 2H 7N","file":"1036.pdf","cas":"75-04-7","ft":"FT 134","safe":true,"data":{"d_gaz":{"value":1.5,"source":"SPG validée 1036.pdf"},"d_liq":{"value":0.69,"source":"SPG validée 1036.pdf"},"LIE":{"value":3.5,"source":"SPG validée 1036.pdf"},"LSE":{"value":14.0,"source":"SPG validée 1036.pdf"}}},{"onu":"1037","name":"Substance ONU 1037","file":"1037.pdf","cas":"75-00-3","ft":"","safe":true,"data":{"PM":{"value":64.5,"source":"SPG validée 1037.pdf"},"d_gaz":{"value":2.2,"source":"SPG validée 1037.pdf"},"d_liq":{"value":0.89,"source":"SPG validée 1037.pdf"}}},{"onu":"1038","name":"Substance ONU 1038","file":"1038.pdf","cas":"74-85-1","ft":"","safe":true,"data":{"PM":{"value":28.0,"source":"SPG validée 1038.pdf"},"d_gaz":{"value":0.97,"source":"SPG validée 1038.pdf"},"d_liq":{"value":0.57,"source":"SPG validée 1038.pdf"},"LIE":{"value":2.7,"source":"SPG validée 1038.pdf"},"LSE":{"value":34.0,"source":"SPG validée 1038.pdf"}}},{"onu":"1039","name":"Substance ONU 1039","file":"1039.pdf","cas":"540-67-0","ft":"","safe":true,"data":{"PM":{"value":60.0,"source":"SPG validée 1039.pdf"},"d_gaz":{"value":2.1,"source":"SPG validée 1039.pdf"},"d_liq":{"value":0.72,"source":"SPG validée 1039.pdf"},"LIE":{"value":2.0,"source":"SPG validée 1039.pdf"},"LSE":{"value":10.1,"source":"SPG validée 1039.pdf"}}},{"onu":"1040","name":"Oxyde d’éthylène","file":"1040.pdf","cas":"75-21-8","ft":"FT 70","safe":true,"data":{"PM":{"value":44.0,"source":"SPG validée 1040.pdf"},"d_gaz":{"value":1.5,"source":"SPG validée 1040.pdf"},"d_liq":{"value":0.87,"source":"SPG validée 1040.pdf"}}},{"onu":"1045","name":"Fluor","file":"1045-06052024144549.pdf","cas":"7782-41-4","ft":"FT 203","safe":true,"data":{"PM":{"value":38.0,"source":"SPG validée 1045-06052024144549.pdf"},"d_gaz":{"value":1.3,"source":"SPG validée 1045-06052024144549.pdf"},"d_liq":{"value":1.51,"source":"SPG validée 1045-06052024144549.pdf"}}},{"onu":"1046","name":"Substance ONU 1046","file":"1046.pdf","cas":"7440-59-7","ft":"","safe":true,"data":{"PM":{"value":4.0,"source":"SPG validée 1046.pdf"},"d_gaz":{"value":0.14,"source":"SPG validée 1046.pdf"},"d_liq":{"value":0.15,"source":"SPG validée 1046.pdf"}}},{"onu":"1048","name":"HBr","file":"1048.pdf","cas":"10035-10-6","ft":"FT 311","safe":true,"data":{"PM":{"value":81.0,"source":"SPG validée 1048.pdf"},"d_gaz":{"value":2.7,"source":"SPG validée 1048.pdf"}}},{"onu":"1050","name":"Acide chlorhydrique","file":"1050.pdf","cas":"7647-01-0","ft":"FT 13","safe":true,"data":{"d_gaz":{"value":1.3,"source":"SPG validée 1050.pdf"},"d_liq":{"value":1.19,"source":"SPG validée 1050.pdf"}}},{"onu":"1051","name":"Cyanure d'hydrogène","file":"1051.pdf","cas":"74-90-8","ft":"FT 4","safe":true,"data":{"PM":{"value":27.0,"source":"SPG validée 1051.pdf"},"d_gaz":{"value":0.94,"source":"SPG validée 1051.pdf"},"d_liq":{"value":0.68,"source":"SPG validée 1051.pdf"},"LIE":{"value":6.0,"source":"SPG validée 1051.pdf"},"LSE":{"value":47.0,"source":"SPG validée 1051.pdf"}}},{"onu":"1052","name":"fluorure d’hydrogène","file":"1052.pdf","cas":"7664-39-3","ft":"FT 6","safe":true,"data":{"PM":{"value":20.0,"source":"SPG validée 1052.pdf"},"d_liq":{"value":1.0,"source":"SPG validée 1052.pdf"}}},{"onu":"1055","name":"Substance ONU 1055","file":"1055.pdf","cas":"115-11-7","ft":"","safe":true,"data":{"PM":{"value":56.0,"source":"SPG validée 1055.pdf"},"d_gaz":{"value":2.0,"source":"SPG validée 1055.pdf"},"d_liq":{"value":0.61,"source":"SPG validée 1055.pdf"},"LIE":{"value":1.8,"source":"SPG validée 1055.pdf"},"LSE":{"value":8.8,"source":"SPG validée 1055.pdf"}}},{"onu":"1056","name":"Substance ONU 1056","file":"1056.pdf","cas":"7439-90-9","ft":"","safe":true,"data":{"PM":{"value":84.0,"source":"SPG validée 1056.pdf"},"d_gaz":{"value":2.9,"source":"SPG validée 1056.pdf"},"d_liq":{"value":2.15,"source":"SPG validée 1056.pdf"}}},{"onu":"1061","name":"Substance ONU 1061","file":"1061.pdf","cas":"74-89-5","ft":"","safe":true,"data":{"PM":{"value":31.0,"source":"SPG validée 1061.pdf"},"d_gaz":{"value":1.1,"source":"SPG validée 1061.pdf"},"d_liq":{"value":0.69,"source":"SPG validée 1061.pdf"}}},{"onu":"1062","name":"CH 3 Br","file":"1062.pdf","cas":"74-83-9","ft":"FT 67","safe":true,"data":{"PM":{"value":95.0,"source":"SPG validée 1062.pdf"},"d_gaz":{"value":3.3,"source":"SPG validée 1062.pdf"},"d_liq":{"value":1.73,"source":"SPG validée 1062.pdf"},"LIE":{"value":8.6,"source":"SPG validée 1062.pdf"},"LSE":{"value":20.0,"source":"SPG validée 1062.pdf"}}},{"onu":"1063","name":"Chlorométhane","file":"1063.pdf","cas":"74-87-3","ft":"FT 64","safe":true,"data":{"PM":{"value":50.5,"source":"SPG validée 1063.pdf"},"d_gaz":{"value":1.8,"source":"SPG validée 1063.pdf"},"d_liq":{"value":0.99,"source":"SPG validée 1063.pdf"}}},{"onu":"1064","name":"Méthanethiol","file":"1064.pdf","cas":"74-93-1","ft":"FT 190","safe":true,"data":{"PM":{"value":48.0,"source":"SPG validée 1064.pdf"},"d_gaz":{"value":1.7,"source":"SPG validée 1064.pdf"},"d_liq":{"value":0.89,"source":"SPG validée 1064.pdf"},"LIE":{"value":3.8,"source":"SPG validée 1064.pdf"},"LSE":{"value":21.8,"source":"SPG validée 1064.pdf"}}},{"onu":"1065","name":"Substance ONU 1065","file":"1065.pdf","cas":"7440-01-9","ft":"","safe":true,"data":{"PM":{"value":20.0,"source":"SPG validée 1065.pdf"},"d_gaz":{"value":0.7,"source":"SPG validée 1065.pdf"},"d_liq":{"value":1.2,"source":"SPG validée 1065.pdf"}}},{"onu":"1067","name":"NO","file":"1067.pdf","cas":"10102-44-0","ft":"FT 133","safe":true,"data":{"PM":{"value":92.0,"source":"SPG validée 1067.pdf"},"d_gaz":{"value":1.6,"source":"SPG validée 1067.pdf"},"d_liq":{"value":1.45,"source":"SPG validée 1067.pdf"}}},{"onu":"1070","name":"N 2O","file":"1070.pdf","cas":"10024-97-2","ft":"FT 267","safe":true,"data":{"d_gaz":{"value":1.5,"source":"SPG validée 1070.pdf"},"d_liq":{"value":1.3,"source":"SPG validée 1070.pdf"}}},{"onu":"1073","name":"Substance ONU 1073","file":"1073.pdf","cas":"7782-44-7","ft":"","safe":true,"data":{"d_gaz":{"value":1.1,"source":"SPG validée 1073.pdf"},"d_liq":{"value":1.15,"source":"SPG validée 1073.pdf"}}},{"onu":"1077","name":"Substance ONU 1077","file":"1077.pdf","cas":"115-07-1","ft":"","safe":true,"data":{"PM":{"value":42.0,"source":"SPG validée 1077.pdf"},"d_gaz":{"value":1.5,"source":"SPG validée 1077.pdf"},"d_liq":{"value":0.61,"source":"SPG validée 1077.pdf"}}},{"onu":"1080","name":"SF 6","file":"1080.pdf","cas":"2551-62-4","ft":"FT 102","safe":true,"data":{"PM":{"value":146.0,"source":"SPG validée 1080.pdf"},"d_gaz":{"value":5.1,"source":"SPG validée 1080.pdf"},"d_liq":{"value":1.88,"source":"SPG validée 1080.pdf"}}},{"onu":"1081","name":"Substance ONU 1081","file":"1081.pdf","cas":"116-14-3","ft":"","safe":true,"data":{"PM":{"value":100.0,"source":"SPG validée 1081.pdf"},"d_gaz":{"value":3.53,"source":"SPG validée 1081.pdf"},"d_liq":{"value":1.4,"source":"SPG validée 1081.pdf"}}},{"onu":"1082","name":"Substance ONU 1082","file":"1082.pdf","cas":"79-38-9","ft":"","safe":true,"data":{"PM":{"value":116.0,"source":"SPG validée 1082.pdf"},"d_gaz":{"value":4.0,"source":"SPG validée 1082.pdf"},"d_liq":{"value":1.46,"source":"SPG validée 1082.pdf"}}},{"onu":"1083","name":"Substance ONU 1083","file":"1083.pdf","cas":"75-50-3","ft":"","safe":true,"data":{"PM":{"value":59.0,"source":"SPG validée 1083.pdf"},"d_gaz":{"value":2.0,"source":"SPG validée 1083.pdf"},"d_liq":{"value":0.66,"source":"SPG validée 1083.pdf"},"LIE":{"value":2.0,"source":"SPG validée 1083.pdf"},"LSE":{"value":11.6,"source":"SPG validée 1083.pdf"}}},{"onu":"1085","name":"Substance ONU 1085","file":"1085.pdf","cas":"593-60-2","ft":"","safe":true,"data":{"PM":{"value":107.0,"source":"SPG validée 1085.pdf"},"d_gaz":{"value":3.7,"source":"SPG validée 1085.pdf"},"d_liq":{"value":1.52,"source":"SPG validée 1085.pdf"}}},{"onu":"1086","name":"Chlorure de vinyle","file":"1086.pdf","cas":"75-01-4","ft":"FT 184","safe":true,"data":{"d_gaz":{"value":2.2,"source":"SPG validée 1086.pdf"},"d_liq":{"value":0.98,"source":"SPG validée 1086.pdf"}}},{"onu":"1087","name":"Substance ONU 1087","file":"1087.pdf","cas":"107-25-5","ft":"","safe":true,"data":{"PM":{"value":58.0,"source":"SPG validée 1087.pdf"},"d_gaz":{"value":2.0,"source":"SPG validée 1087.pdf"},"d_liq":{"value":0.77,"source":"SPG validée 1087.pdf"},"LIE":{"value":2.6,"source":"SPG validée 1087.pdf"},"LSE":{"value":39.0,"source":"SPG validée 1087.pdf"}}},{"onu":"1088","name":"Substance ONU 1088","file":"1088.pdf","cas":"105-57-7","ft":"","safe":true,"data":{"PM":{"value":118.0,"source":"SPG validée 1088.pdf"},"d_gaz":{"value":4.0,"source":"SPG validée 1088.pdf"},"d_liq":{"value":0.83,"source":"SPG validée 1088.pdf"},"LIE":{"value":1.6,"source":"SPG validée 1088.pdf"},"LSE":{"value":10.4,"source":"SPG validée 1088.pdf"}}},{"onu":"1105","name":"1105 Méthyl-2-butan-1-ol","file":"1105 Méthyl-2-butan-1-ol.pdf","cas":"137-32-6","ft":"FT 206","safe":true,"data":{"PM":{"value":88.0,"source":"SPG validée 1105 Méthyl-2-butan-1-ol.pdf"},"d_gaz":{"value":3.0,"source":"SPG validée 1105 Méthyl-2-butan-1-ol.pdf"},"d_liq":{"value":0.82,"source":"SPG validée 1105 Méthyl-2-butan-1-ol.pdf"},"LIE":{"value":1.2,"source":"SPG validée 1105 Méthyl-2-butan-1-ol.pdf"},"LSE":{"value":10.3,"source":"SPG validée 1105 Méthyl-2-butan-1-ol.pdf"}}},{"onu":"1120","name":"1120 sec-","file":"1120 sec-.pdf","cas":"78-92-2","ft":"","safe":true,"data":{"PM":{"value":74.0,"source":"SPG validée 1120 sec-.pdf"},"d_gaz":{"value":2.6,"source":"SPG validée 1120 sec-.pdf"},"d_liq":{"value":0.81,"source":"SPG validée 1120 sec-.pdf"},"LIE":{"value":1.7,"source":"SPG validée 1120 sec-.pdf"},"LSE":{"value":9.8,"source":"SPG validée 1120 sec-.pdf"}}},{"onu":"1193","name":"Butanone","file":"1193.pdf","cas":"78-93-3","ft":"FT 14","safe":true,"data":{"d_gaz":{"value":2.5,"source":"SPG validée 1193.pdf"},"d_liq":{"value":0.81,"source":"SPG validée 1193.pdf"},"LIE":{"value":1.8,"source":"SPG validée 1193.pdf"},"LSE":{"value":11.5,"source":"SPG validée 1193.pdf"}}},{"onu":"1231","name":"Acétate de méthyle","file":"1231.pdf","cas":"79-20-9","ft":"FT 88","safe":true,"data":{"d_gaz":{"value":2.6,"source":"SPG validée 1231.pdf"},"d_liq":{"value":0.93,"source":"SPG validée 1231.pdf"},"LIE":{"value":3.1,"source":"SPG validée 1231.pdf"},"LSE":{"value":16.0,"source":"SPG validée 1231.pdf"}}}];
   const lookup=new Map(PILOT.map((r,i)=>[i,r]));
   const unInput=document.getElementById('unNumber');
   const select=document.getElementById('hybridProductSelect');
@@ -9478,124 +9205,5 @@ updateRchSummary();
   refresh();
 })();
 </script>
-
-<script>
-/* CMIC-OPS V61: fonctions purement pedagogiques, ne remplacent aucun module RCH. */
-(function(){'use strict';
- const n=id=>Number(document.getElementById(id).value);
- const write=(id,t)=>{document.getElementById(id).textContent=t;};
- const fmt=(v,k=4)=>Number.isFinite(v)?v.toLocaleString('fr-FR',{maximumFractionDigits:k}):'Non défini';
- const good=(...ns)=>ns.every(Number.isFinite);
- const positive=(...ns)=>ns.every(v=>Number.isFinite(v)&&v>0);
- const calcFlash=(Ts,Tb,cp,hv)=>{
-   if(!good(Ts,Tb)||!positive(cp,hv))throw Error('Températures, Cp ou enthalpie invalides.');
-   const fraction=Math.min(1,Math.max(0,cp*(Ts-Tb)/hv));
-   return {fraction,deltaT:Ts-Tb,raw:cp*(Ts-Tb)/hv};
- };
- const calcBleve=(m)=>{
-   if(!positive(m))throw Error('Masse liquide positive indispensable.');
-   return {D:6.48*Math.pow(m,.325), t:.852*Math.pow(m,.26)};
- };
- const calcGauss=(q,u,sy,sz,H,y,z)=>{
-   if(!positive(q,u,sy,sz)||!good(H,y,z)||H<0||z<0)throw Error('Q, u, σy et σz doivent être positifs ; H et z positifs ou nuls.');
-   const lat=Math.exp(-.5*Math.pow(y/sy,2));
-   const vertical=Math.exp(-.5*Math.pow((z-H)/sz,2))+Math.exp(-.5*Math.pow((z+H)/sz,2));
-   return q/(2*Math.PI*u*sy*sz)*lat*vertical;
- };
- const calcUvce=(mc,rho,pct,pci,eta)=>{
-   if(!positive(mc,rho,pci)||!good(pct,eta)||pct<=0||pct>100||eta<0||eta>100)throw Error('Vérifier masse, densité, PCI et pourcentages entre 0 et 100.');
-   return {Vgaz:mc/rho, Vm:mc/rho/(pct/100), E:mc*pci, Etnt:mc*pci*(eta/100)/4.184};
- };
- document.getElementById('v61FlashBtn').addEventListener('click',()=>{
-   try{const r=calcFlash(n('v61Tinitial'),n('v61Tboil'),n('v61Cp'),n('v61Hvap'));
-     write('v61FlashOut','ΔT = '+fmt(r.deltaT,2)+' K\nFraction flash théorique = '+fmt(r.fraction*100,2)+' % de la masse\nAucun débit de fuite, aucun aérosol ou nuage calculé.');
-   }catch(e){write('v61FlashOut','Calcul refusé : '+e.message);}
- });
- document.getElementById('v61BleveBtn').addEventListener('click',()=>{
-   try{const r=calcBleve(n('v61BleveM'));
-     write('v61BleveOut','D = 6,48 × m^0,325 = '+fmt(r.D,2)+' m\nDurée = 0,852 × m^0,26 = '+fmt(r.t,2)+' s\nCorrélations documentaires, AUCUNE distance d’effet calculée.');
-   }catch(e){write('v61BleveOut','Calcul refusé : '+e.message);}
- });
- document.getElementById('v61GaussBtn').addEventListener('click',()=>{
-   try{const r=calcGauss(n('v61Q'),n('v61Wind'),n('v61Sy'),n('v61Sz'),n('v61H'),n('v61Y'),n('v61Z'));
-     write('v61GaussOut','Concentration théorique en ce point = '+fmt(r,8)+' kg/m³ ('+fmt(r*1e6,2)+' mg/m³).\nσy et σz sont des DONNÉES D’ENTRÉE, pas des prédictions de la V61.');
-   }catch(e){write('v61GaussOut','Calcul refusé : '+e.message);}
- });
- document.getElementById('v61UvceBtn').addEventListener('click',()=>{
-   try{const r=calcUvce(n('v61Mc'),n('v61Rho'),n('v61Sto'),n('v61Pci'),n('v61Eta'));
-     write('v61UvceOut','Volume de gaz pur = '+fmt(r.Vgaz,3)+' m³\nVolume de mélange uniforme supposé = '+fmt(r.Vm,3)+' m³\nÉnergie chimique = '+fmt(r.E,3)+' MJ\nÉquivalent TNT énergétique conventionnel = '+fmt(r.Etnt,3)+' kg\nAUCUNE distance ni surpression calculée.');
-   }catch(e){write('v61UvceOut','Calcul refusé : '+e.message);}
- });
- window.cmicV61ScientificLab={calcFlash,calcBleve,calcGauss,calcUvce};
-})();
-</script>
-
-<script>
-/* V63 - Source officielle explicite : GMU 2024 guide 115 (ONU 1049 et 1978 uniquement).
-   Cette couche de reference n'utilise aucun resultat de calcul interne pour reduire un perimetre. */
-(function(){
- 'use strict';
- const PROVENANCE='GMU 2024, guide 115, page 154 (section orange)';
- const SOURCE='https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2024-04/GMU2024-Fra-Web-a.pdf';
- const MAPPING=Object.freeze({'1049':'Hydrogène comprimé','1978':'Propane'});
- const esc = v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function evaluate({onu,situation,context,module}){
-   if(!/^\d{4}$/.test(onu))return {type:'missing',html:'<strong>Référence non déterminée.</strong> Saisir un numéro ONU à quatre chiffres, contrôlé sur les documents de transport ou la fiche produit.'};
-   if(!Object.prototype.hasOwnProperty.call(MAPPING,onu))return {type:'unmapped',html:'<strong>ONU '+esc(onu)+' :</strong> référence de distance non encore intégrée à la V63. Ne pas extrapoler les chiffres du guide 115. Consulter le guide GMU propre à ce produit et, si applicable, les tableaux verts.'};
-   if(module==='confinement'||module==='voie_publique')return {type:'mismatch',html:'<strong>ONU '+esc(onu)+' ('+MAPPING[onu]+')</strong> : le guide 115 concerne un gaz inflammable ; ce module décrit un déversement de liquide. Vérifier le choix du module et l’état physique du produit. Aucun périmètre automatique.'};
-   let hdr='<strong>ONU '+esc(onu)+' — '+MAPPING[onu]+'</strong> · '+PROVENANCE+'.<br>';
-   if(situation==='leak')return {type:'reference',html:hdr+'<span class="cmic-big">100 m minimum</span> : <strong>isolation initiale dans toutes les directions</strong> autour de la fuite.<br>Il ne s’agit pas d’une distance de dispersion maximale. Consulter le reste du guide pour les mesures de protection.'};
-   if(situation==='major')return {type:'reference',html:hdr+'<span class="cmic-big">100 m minimum</span> : isolation initiale dans toutes les directions.<br><span class="cmic-big">800 m sous le vent</span> : <strong>évacuation initiale à envisager</strong> pour un déversement majeur. <strong>800 m n’est pas un rayon circulaire.</strong> La qualification « majeure » exige une appréciation de la situation.'};
-   if(situation==='fire'){
-     if(context==='transport')return {type:'reference',html:hdr+'<span class="cmic-big">1 600 m</span> : <strong>isolation dans toutes les directions</strong> pour une citerne / un wagon-citerne / une citerne routière impliqué(e) dans un incendie ; <strong>évacuation initiale à envisager</strong> sur la même distance.'+(onu==='1978'?'<br>Pour le propane, consulter aussi les précautions BLEVE du GMU.':'<br>Pour l’hydrogène : attention aux flammes peu visibles et au rejet par dispositif de décharge.')};
-     return {type:'comparison',html:hdr+'<span class="cmic-warning">Pas de distance automatiquement applicable à cette configuration.</span><br>Le guide mentionne <strong>1 600 m</strong> pour une <strong>citerne / un wagon-citerne / une citerne routière impliqué(e) dans un feu</strong>. Cette valeur peut servir de <strong>repère comparatif</strong>, mais ne qualifie pas un réservoir fixe, une bouteille ou un contenant indéterminé. Consulter les consignes spécialisées et le COS.'};
-   }
-   return {type:'missing',html:'Situation non reconnue.'};
- }
- function update(root){
-   const onu=root.querySelector('.cmic-perimeter-onu').value.trim();
-   const situation=root.querySelector('.cmic-perimeter-situation').value;
-   const context=root.querySelector('.cmic-perimeter-context').value;
-   const module=root.dataset.perimeterModule;
-   const result=evaluate({onu,situation,context,module});
-   root.querySelector('.cmic-perimeter-result').innerHTML=result.html+'<br><small>Source : <a href="'+SOURCE+'" target="_blank" rel="noopener noreferrer">GMU 2024, guide 115 (document officiel)</a>. Référence initiale ; décision opérationnelle sous responsabilité du commandement.</small>';
-   root.dataset.perimeterStatus=result.type;
- }
- function init(){
-   document.querySelectorAll('.cmic-perimeter').forEach(root=>{
-     const onuField=root.querySelector('.cmic-perimeter-onu');
-     const parentId=root.closest('.calc-panel')?.id;
-     if(parentId==='fireLiquefiedCalcPanel')root.querySelector('.cmic-perimeter-situation').value='fire';
-     const generalUn=document.getElementById('unNumber');
-     if(generalUn&&/^\d{4}$/.test(generalUn.value.trim()))onuField.value=generalUn.value.trim();
-     root.addEventListener('input',()=>update(root));
-     root.addEventListener('change',()=>update(root));
-     update(root);
-   });
-   const generalUn=document.getElementById('unNumber');
-   if(generalUn){
-     const sync=()=>{const v=generalUn.value.trim();if(!/^\d{4}$/.test(v))return;
-       document.querySelectorAll('.cmic-perimeter').forEach(root=>{
-         const input=root.querySelector('.cmic-perimeter-onu');
-         if(!input.value.trim()||input.dataset.autoSynced==='yes'){
-           input.value=v;input.dataset.autoSynced='yes';update(root);
-         }
-       });
-     };
-     generalUn.addEventListener('input',sync);
-     document.querySelectorAll('.cmic-perimeter-onu').forEach(input=>input.addEventListener('input',()=>input.dataset.autoSynced='no'));
-   }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
- window.cmicPerimeterReferenceV63=Object.freeze({evaluate});
-})();
-</script>
-<script>
-(()=>{const titles={"leakCalcPanel": "RCH 001 — Fuite de gaz inflammable + dispersion", "toxicLiquefiedCalcPanel": "RCH 003 — Gaz liquéfié sous pression toxique et/ou inflammable — Fuite", "fireLiquefiedCalcPanel": "RCH 004 — Gaz inflammable liquéfié sous pression soumis à un incendie", "spillConfinedCalcPanel": "RCH 005 — Épandage de liquide inflammable dans un milieu confiné", "vpLeakCalcPanel": "RCH 006 — Fuite de produit chimique (liquide) sur VP — pH"}, docs={"1": "1 - CALCUL RCH - FUITE DE GAZ INFLAMMABLE + DISPERSION.pdf", "3": "3 - CALCUL RCH - GAZ INFLAMMABLE  TOXIQUE LIQUEFIE SOUS PRESSION - FUITE.pdf", "4": "4 - CALCUL RCH - GAZ INFLAMMABLE LIQUEFIE SOUS PRESSION - SOUMIS INCENDIE.pdf", "5": "5 - CALCUL RCH - EPANDAGE DE LIQUIDE INFLAMMABLE DANS UN LOCAL CONFINE.pdf", "6": "6 - CALCUL RCH - FUITE DE PRODUIT SUR VP - pH.pdf"};
-function fold(el,label){if(!el||el.parentElement.classList.contains('v64-details'))return;const d=document.createElement('details');d.className='v64-details';const t=document.createElement('summary');t.textContent=label;d.append(t);el.before(d);d.append(el);}
-function refresh(root){const summary=root.querySelector('.final-summary');if(!summary)return;let missing=0;summary.querySelectorAll('.summary-card').forEach(c=>{const v=c.querySelector('strong');if(!v)return;const raw=v.textContent.trim();const empty=/^(—|-|)$/.test(raw);c.dataset.empty=String(empty);if(empty)missing++;});let note=summary.querySelector('.v64-missing');if(!note){note=document.createElement('p');note.className='v64-missing';summary.append(note);}const message=missing?'Résultats non déterminés : '+missing+'. Voir les données nécessaires et les limites dans les étapes ci-dessus. Une absence de résultat ne signifie pas une absence de danger.':'';if(note.textContent!==message)note.textContent=message;}
-function init(){for(const [id,title] of Object.entries(titles)){const root=document.getElementById(id);if(!root)continue;const heading=root.querySelector(':scope > h3');if(heading)heading.textContent=title;const btn=document.querySelector('[aria-controls="'+id+'"]');if(btn)btn.querySelector('h3').textContent=title;root.querySelectorAll('.cmic-science-module').forEach(el=>fold(el,'Calcul complémentaire — non validé'));root.querySelectorAll('.cmic-perimeter').forEach(el=>{fold(el,'Références de protection GMU (transport)');el.parentElement.classList.add('gmu-reference');el.parentElement.open=true;});const sum=root.querySelector('.final-summary');if(sum){refresh(root);new MutationObserver(()=>refresh(root)).observe(sum,{subtree:true,characterData:true,childList:true});}}
-const r=document.getElementById('toxicLiquefiedCalcPanel');if(r){const msg=document.createElement('p');msg.className='v64-alert';msg.textContent='Débit diphasique non validé automatiquement. Pour poursuivre, saisir un débit total et, si disponible, un débit gazeux établis séparément, avec leur origine.';r.querySelector('#toxTankLiquidFlowWrap').before(msg);}
-}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
-</script></body>
+</body>
 </html>
