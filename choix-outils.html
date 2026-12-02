@@ -2214,6 +2214,21 @@
 .cmic-science-module .labRef{font-size:.77rem;line-height:1.5;overflow-wrap:anywhere}
 .cmic-science-module .labBadge{font-size:.78rem;color:#7c2d12;font-weight:700;letter-spacing:.02em}
 
+
+/* V63 : distances de protection documentees, pas d'inference depuis les modeles non qualifies */
+.cmic-perimeter{background:#f4f7fb;color:#182b43;border:1px solid #aebdd0;border-left:5px solid #275c85;border-radius:12px;padding:17px;margin:17px 0 23px;max-width:100%;box-sizing:border-box}
+.cmic-perimeter h4{font-size:1.04rem;margin:0 0 8px;color:#143855}
+.cmic-perimeter-intro,.cmic-perimeter-note{font-size:.9rem;line-height:1.55;margin:9px 0;color:#273d50}
+.cmic-perimeter-note{font-size:.82rem;border-top:1px solid #cbd5e1;padding-top:10px}
+.cmic-perimeter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+.cmic-perimeter-grid label{font-size:.83rem;font-weight:650;display:flex;flex-direction:column;gap:6px}
+.cmic-perimeter-grid input,.cmic-perimeter-grid select{min-width:0;width:100%;padding:9px 8px;border:1px solid #879bb0;background:white;color:#1c2938;border-radius:7px;box-sizing:border-box;font:inherit}
+.cmic-perimeter-result{border-radius:8px;padding:12px 14px;background:#fff;border:1px solid #cbd5e1;line-height:1.55;white-space:normal}
+.cmic-perimeter-result strong{color:#143855}
+.cmic-perimeter-result .cmic-big{font-weight:750;font-size:1.25rem}
+.cmic-perimeter-result .cmic-warning{color:#913c16;font-weight:700}
+@media (prefers-color-scheme:dark){.cmic-perimeter{background:#172a38;color:#e2eef8;border-color:#536f81}.cmic-perimeter h4,.cmic-perimeter-intro,.cmic-perimeter-note{color:#e2eef8}.cmic-perimeter-result{background:#1b3345;color:#e9f4fc;border-color:#5b7387}.cmic-perimeter-result strong{color:#d7eeff}.cmic-perimeter-grid input,.cmic-perimeter-grid select{background:#142c3c;color:white;border-color:#607b8b}.cmic-perimeter-result .cmic-warning{color:#ffc59f}}
+
 </style>
 </head>
 
@@ -2316,6 +2331,18 @@
         Le résultat apparaît immédiatement sous l'étape concernée, avant de passer à l'étape suivante.
         Les valeurs qui doivent être lues sur un abaque restent saisies manuellement.
       </div>
+
+      <section class="cmic-perimeter" data-perimeter-module="fuite_gaz" aria-label="Périmètres et références de protection">
+  <h4>🛡️ Périmètres de protection — référence initiale</h4>
+  <p class="cmic-perimeter-intro">Comparer les données de l'incident aux recommandations publiées. <strong>Les distances d'effet des calculs expérimentaux ne réduisent jamais cette référence.</strong></p>
+  <div class="cmic-perimeter-grid">
+   <label>Numéro ONU confirmé <input class="cmic-perimeter-onu" type="text" inputmode="numeric" maxlength="4" placeholder="Ex. 1049" aria-label="Numéro ONU pour la référence de protection"></label>
+   <label>Situation <select class="cmic-perimeter-situation"><option value="leak">Fuite / déversement</option><option value="major">Fuite majeure (qualification intervention)</option><option value="fire">Incendie impliquant le contenant</option></select></label>
+   <label>Type de site / contenant <select class="cmic-perimeter-context"><option value="unknown">Non renseigné</option><option value="transport">Transport : citerne, wagon-citerne ou citerne routière</option><option value="fixed">Installation fixe / réservoir industriel</option><option value="other">Autre situation</option></select></label>
+  </div>
+  <div class="cmic-perimeter-result" role="status" aria-live="polite">Saisir et confirmer le code ONU pour consulter une référence disponible.</div>
+  <p class="cmic-perimeter-note">GMU 2024 : référentiel de <strong>phase initiale d'accident de transport</strong>. L'installation fixe nécessite une étude spécifique. Vérifier également l'éventuel tableau vert (produits toxiques) et les consignes locales. Ni la dispersion simplifiée ni l'UVCE/BLEVE pédagogique ne produisent ici de périmètre validé.</p>
+ </section>
 
       <div class="school-step">
         <h4><span class="step-badge">1</span>Récupération des données</h4>
@@ -2703,6 +2730,18 @@
         <br><strong>Important :</strong> le remplissage peut être saisi jusqu’à 100 % (le mémento retient 85 % maximum). Pour la dispersion, le débit utilisé est <strong>Qgaz</strong> et non Qmono ou Qdiphasique.
       </div>
 
+      <section class="cmic-perimeter" data-perimeter-module="fuite_liquefie" aria-label="Périmètres et références de protection">
+  <h4>🛡️ Périmètres de protection — référence initiale</h4>
+  <p class="cmic-perimeter-intro">Comparer les données de l'incident aux recommandations publiées. <strong>Les distances d'effet des calculs expérimentaux ne réduisent jamais cette référence.</strong></p>
+  <div class="cmic-perimeter-grid">
+   <label>Numéro ONU confirmé <input class="cmic-perimeter-onu" type="text" inputmode="numeric" maxlength="4" placeholder="Ex. 1049" aria-label="Numéro ONU pour la référence de protection"></label>
+   <label>Situation <select class="cmic-perimeter-situation"><option value="leak">Fuite / déversement</option><option value="major">Fuite majeure (qualification intervention)</option><option value="fire">Incendie impliquant le contenant</option></select></label>
+   <label>Type de site / contenant <select class="cmic-perimeter-context"><option value="unknown">Non renseigné</option><option value="transport">Transport : citerne, wagon-citerne ou citerne routière</option><option value="fixed">Installation fixe / réservoir industriel</option><option value="other">Autre situation</option></select></label>
+  </div>
+  <div class="cmic-perimeter-result" role="status" aria-live="polite">Saisir et confirmer le code ONU pour consulter une référence disponible.</div>
+  <p class="cmic-perimeter-note">GMU 2024 : référentiel de <strong>phase initiale d'accident de transport</strong>. L'installation fixe nécessite une étude spécifique. Vérifier également l'éventuel tableau vert (produits toxiques) et les consignes locales. Ni la dispersion simplifiée ni l'UVCE/BLEVE pédagogique ne produisent ici de périmètre validé.</p>
+ </section>
+
       <div class="school-step">
         <h4><span class="step-badge">1</span>Récupération des données</h4>
         <div class="calc-grid">
@@ -2913,6 +2952,18 @@
         <strong>Choisir la phase du produit :</strong> le gaz comprimé et le gaz liquéfié utilisent des calculs différents. Les corrélations BLEVE sont réservées au gaz liquéfié.
         <br><strong>Important :</strong> taux de remplissage saisissable jusqu’à 100 % (le mémento retient normalement 85 % maximum). Pour une citerne vide mais non dégazée, utiliser le volume total du contenant et la pression atmosphérique pour la phase gazeuse.
       </div>
+
+      <section class="cmic-perimeter" data-perimeter-module="incendie" aria-label="Périmètres et références de protection">
+  <h4>🛡️ Périmètres de protection — référence initiale</h4>
+  <p class="cmic-perimeter-intro">Comparer les données de l'incident aux recommandations publiées. <strong>Les distances d'effet des calculs expérimentaux ne réduisent jamais cette référence.</strong></p>
+  <div class="cmic-perimeter-grid">
+   <label>Numéro ONU confirmé <input class="cmic-perimeter-onu" type="text" inputmode="numeric" maxlength="4" placeholder="Ex. 1049" aria-label="Numéro ONU pour la référence de protection"></label>
+   <label>Situation <select class="cmic-perimeter-situation"><option value="leak">Fuite / déversement</option><option value="major">Fuite majeure (qualification intervention)</option><option value="fire">Incendie impliquant le contenant</option></select></label>
+   <label>Type de site / contenant <select class="cmic-perimeter-context"><option value="unknown">Non renseigné</option><option value="transport">Transport : citerne, wagon-citerne ou citerne routière</option><option value="fixed">Installation fixe / réservoir industriel</option><option value="other">Autre situation</option></select></label>
+  </div>
+  <div class="cmic-perimeter-result" role="status" aria-live="polite">Saisir et confirmer le code ONU pour consulter une référence disponible.</div>
+  <p class="cmic-perimeter-note">GMU 2024 : référentiel de <strong>phase initiale d'accident de transport</strong>. L'installation fixe nécessite une étude spécifique. Vérifier également l'éventuel tableau vert (produits toxiques) et les consignes locales. Ni la dispersion simplifiée ni l'UVCE/BLEVE pédagogique ne produisent ici de périmètre validé.</p>
+ </section>
 
       <div class="school-step">
         <h4><span class="step-badge">1</span>Récupération des données</h4>
@@ -3130,6 +3181,18 @@
         <br><strong>Hypothèse du mémento :</strong> le local est considéré clos et la vaporisation peut se poursuivre jusqu'à la pression de vapeur saturante (PVS), sous réserve qu'il y ait suffisamment de matière.
       </div>
 
+      <section class="cmic-perimeter" data-perimeter-module="confinement" aria-label="Périmètres et références de protection">
+  <h4>🛡️ Périmètres de protection — référence initiale</h4>
+  <p class="cmic-perimeter-intro">Comparer les données de l'incident aux recommandations publiées. <strong>Les distances d'effet des calculs expérimentaux ne réduisent jamais cette référence.</strong></p>
+  <div class="cmic-perimeter-grid">
+   <label>Numéro ONU confirmé <input class="cmic-perimeter-onu" type="text" inputmode="numeric" maxlength="4" placeholder="Ex. 1049" aria-label="Numéro ONU pour la référence de protection"></label>
+   <label>Situation <select class="cmic-perimeter-situation"><option value="leak">Fuite / déversement</option><option value="major">Fuite majeure (qualification intervention)</option><option value="fire">Incendie impliquant le contenant</option></select></label>
+   <label>Type de site / contenant <select class="cmic-perimeter-context"><option value="unknown">Non renseigné</option><option value="transport">Transport : citerne, wagon-citerne ou citerne routière</option><option value="fixed">Installation fixe / réservoir industriel</option><option value="other">Autre situation</option></select></label>
+  </div>
+  <div class="cmic-perimeter-result" role="status" aria-live="polite">Saisir et confirmer le code ONU pour consulter une référence disponible.</div>
+  <p class="cmic-perimeter-note">GMU 2024 : référentiel de <strong>phase initiale d'accident de transport</strong>. L'installation fixe nécessite une étude spécifique. Vérifier également l'éventuel tableau vert (produits toxiques) et les consignes locales. Ni la dispersion simplifiée ni l'UVCE/BLEVE pédagogique ne produisent ici de périmètre validé.</p>
+ </section>
+
       <div class="school-step">
         <h4><span class="step-badge">1</span>Récupération des données</h4>
         <div class="calc-grid">
@@ -3328,6 +3391,18 @@
         <strong>Méthode RCH 006 :</strong> calcul automatique étape par étape pour une fuite de produit chimique liquide sur voie publique avec suivi de la masse déversée et de la dilution. Le pH nécessite un modèle propre à la substance.
         <br><strong>Principe :</strong> les valeurs utilisées doivent être issues du SPG, BIG, FDS ou d'une source technique adaptée au produit impliqué.
       </div>
+
+      <section class="cmic-perimeter" data-perimeter-module="voie_publique" aria-label="Périmètres et références de protection">
+  <h4>🛡️ Périmètres de protection — référence initiale</h4>
+  <p class="cmic-perimeter-intro">Comparer les données de l'incident aux recommandations publiées. <strong>Les distances d'effet des calculs expérimentaux ne réduisent jamais cette référence.</strong></p>
+  <div class="cmic-perimeter-grid">
+   <label>Numéro ONU confirmé <input class="cmic-perimeter-onu" type="text" inputmode="numeric" maxlength="4" placeholder="Ex. 1049" aria-label="Numéro ONU pour la référence de protection"></label>
+   <label>Situation <select class="cmic-perimeter-situation"><option value="leak">Fuite / déversement</option><option value="major">Fuite majeure (qualification intervention)</option><option value="fire">Incendie impliquant le contenant</option></select></label>
+   <label>Type de site / contenant <select class="cmic-perimeter-context"><option value="unknown">Non renseigné</option><option value="transport">Transport : citerne, wagon-citerne ou citerne routière</option><option value="fixed">Installation fixe / réservoir industriel</option><option value="other">Autre situation</option></select></label>
+  </div>
+  <div class="cmic-perimeter-result" role="status" aria-live="polite">Saisir et confirmer le code ONU pour consulter une référence disponible.</div>
+  <p class="cmic-perimeter-note">GMU 2024 : référentiel de <strong>phase initiale d'accident de transport</strong>. L'installation fixe nécessite une étude spécifique. Vérifier également l'éventuel tableau vert (produits toxiques) et les consignes locales. Ni la dispersion simplifiée ni l'UVCE/BLEVE pédagogique ne produisent ici de périmètre validé.</p>
+ </section>
 
       <div class="school-step">
         <h4><span class="step-badge">1</span>Récupération des données</h4>
@@ -9403,6 +9478,67 @@ updateRchSummary();
    }catch(e){write('v61UvceOut','Calcul refusé : '+e.message);}
  });
  window.cmicV61ScientificLab={calcFlash,calcBleve,calcGauss,calcUvce};
+})();
+</script>
+
+<script>
+/* V63 - Source officielle explicite : GMU 2024 guide 115 (ONU 1049 et 1978 uniquement).
+   Cette couche de reference n'utilise aucun resultat de calcul interne pour reduire un perimetre. */
+(function(){
+ 'use strict';
+ const PROVENANCE='GMU 2024, guide 115, page 154 (section orange)';
+ const SOURCE='https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2024-04/GMU2024-Fra-Web-a.pdf';
+ const MAPPING=Object.freeze({'1049':'Hydrogène comprimé','1978':'Propane'});
+ const esc = v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function evaluate({onu,situation,context,module}){
+   if(!/^\d{4}$/.test(onu))return {type:'missing',html:'<strong>Référence non déterminée.</strong> Saisir un numéro ONU à quatre chiffres, contrôlé sur les documents de transport ou la fiche produit.'};
+   if(!Object.prototype.hasOwnProperty.call(MAPPING,onu))return {type:'unmapped',html:'<strong>ONU '+esc(onu)+' :</strong> référence de distance non encore intégrée à la V63. Ne pas extrapoler les chiffres du guide 115. Consulter le guide GMU propre à ce produit et, si applicable, les tableaux verts.'};
+   if(module==='confinement'||module==='voie_publique')return {type:'mismatch',html:'<strong>ONU '+esc(onu)+' ('+MAPPING[onu]+')</strong> : le guide 115 concerne un gaz inflammable ; ce module décrit un déversement de liquide. Vérifier le choix du module et l’état physique du produit. Aucun périmètre automatique.'};
+   let hdr='<strong>ONU '+esc(onu)+' — '+MAPPING[onu]+'</strong> · '+PROVENANCE+'.<br>';
+   if(situation==='leak')return {type:'reference',html:hdr+'<span class="cmic-big">100 m minimum</span> : <strong>isolation initiale dans toutes les directions</strong> autour de la fuite.<br>Il ne s’agit pas d’une distance de dispersion maximale. Consulter le reste du guide pour les mesures de protection.'};
+   if(situation==='major')return {type:'reference',html:hdr+'<span class="cmic-big">100 m minimum</span> : isolation initiale dans toutes les directions.<br><span class="cmic-big">800 m sous le vent</span> : <strong>évacuation initiale à envisager</strong> pour un déversement majeur. <strong>800 m n’est pas un rayon circulaire.</strong> La qualification « majeure » exige une appréciation de la situation.'};
+   if(situation==='fire'){
+     if(context==='transport')return {type:'reference',html:hdr+'<span class="cmic-big">1 600 m</span> : <strong>isolation dans toutes les directions</strong> pour une citerne / un wagon-citerne / une citerne routière impliqué(e) dans un incendie ; <strong>évacuation initiale à envisager</strong> sur la même distance.'+(onu==='1978'?'<br>Pour le propane, consulter aussi les précautions BLEVE du GMU.':'<br>Pour l’hydrogène : attention aux flammes peu visibles et au rejet par dispositif de décharge.')};
+     return {type:'comparison',html:hdr+'<span class="cmic-warning">Pas de distance automatiquement applicable à cette configuration.</span><br>Le guide mentionne <strong>1 600 m</strong> pour une <strong>citerne / un wagon-citerne / une citerne routière impliqué(e) dans un feu</strong>. Cette valeur peut servir de <strong>repère comparatif</strong>, mais ne qualifie pas un réservoir fixe, une bouteille ou un contenant indéterminé. Consulter les consignes spécialisées et le COS.'};
+   }
+   return {type:'missing',html:'Situation non reconnue.'};
+ }
+ function update(root){
+   const onu=root.querySelector('.cmic-perimeter-onu').value.trim();
+   const situation=root.querySelector('.cmic-perimeter-situation').value;
+   const context=root.querySelector('.cmic-perimeter-context').value;
+   const module=root.dataset.perimeterModule;
+   const result=evaluate({onu,situation,context,module});
+   root.querySelector('.cmic-perimeter-result').innerHTML=result.html+'<br><small>Source : <a href="'+SOURCE+'" target="_blank" rel="noopener noreferrer">GMU 2024, guide 115 (document officiel)</a>. Référence initiale ; décision opérationnelle sous responsabilité du commandement.</small>';
+   root.dataset.perimeterStatus=result.type;
+ }
+ function init(){
+   document.querySelectorAll('.cmic-perimeter').forEach(root=>{
+     const onuField=root.querySelector('.cmic-perimeter-onu');
+     const parentId=root.closest('.calc-panel')?.id;
+     if(parentId==='fireLiquefiedCalcPanel')root.querySelector('.cmic-perimeter-situation').value='fire';
+     const generalUn=document.getElementById('unNumber');
+     if(generalUn&&/^\d{4}$/.test(generalUn.value.trim()))onuField.value=generalUn.value.trim();
+     root.addEventListener('input',()=>update(root));
+     root.addEventListener('change',()=>update(root));
+     update(root);
+   });
+   const generalUn=document.getElementById('unNumber');
+   if(generalUn){
+     const sync=()=>{const v=generalUn.value.trim();if(!/^\d{4}$/.test(v))return;
+       document.querySelectorAll('.cmic-perimeter').forEach(root=>{
+         const input=root.querySelector('.cmic-perimeter-onu');
+         if(!input.value.trim()||input.dataset.autoSynced==='yes'){
+           input.value=v;input.dataset.autoSynced='yes';update(root);
+         }
+       });
+     };
+     generalUn.addEventListener('input',sync);
+     document.querySelectorAll('.cmic-perimeter-onu').forEach(input=>input.addEventListener('input',()=>input.dataset.autoSynced='no'));
+   }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ window.cmicPerimeterReferenceV63=Object.freeze({evaluate});
 })();
 </script>
 </body>
