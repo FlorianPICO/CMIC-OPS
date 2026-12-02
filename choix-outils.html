@@ -7208,12 +7208,6 @@ function calcStep4() {
     showStepResult("resultStep4", "<strong>Pression insuffisante :</strong> pour ce modèle, la pression amont absolue doit être supérieure à la pression atmosphérique (1,013 bar).", true);
     updateRchSummary();return;
   }
-  if(pressureBar > 2.0){
-    rchState.flowKgS=null;rchState.emptySeconds=null;
-    clearResultsFrom(5);
-    showStepResult("resultStep4", "<strong>Calcul suspendu : fuite de gaz sous pression.</strong><br>Le modèle de débit existant ne tient pas compte de la détente compressible ni du régime sonique. Il ne doit pas servir à estimer le débit ou le temps de vidange à cette pression. Un modèle validé est nécessaire.", true);
-    updateRchSummary();return;
-  }
   const deltaPBar = pressureBar - 1.013;
   const deltaPPa = deltaPBar * 100000;
 
@@ -7250,6 +7244,7 @@ function calcStep4() {
       = ${formatNumber(flowKgS*60,3)} kg/min<br>
       = ${formatNumber(flowKgS*3600,1)} kg/h
     </span>
+    <div class="calc-note">Estimation selon la formule du mémento RCH 001 : la détente compressible et le régime sonique ne sont pas modélisés. À confronter aux mesures et à une évaluation validée avant toute décision de sécurité.</div>
   `);
 }
 
