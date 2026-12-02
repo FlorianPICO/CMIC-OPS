@@ -2542,15 +2542,15 @@
         </div>
 
         <div class="formula-card">
-          <code>Vexplosible = m (kg) / [ρgaz (kg/m³) × Cstœch (coefficient numérique)]</code><br>
-          Distances 20 / 50 / 140 / 200 mbar : lecture approchée de l'abaque (0 à 20 000 m³), sans extrapolation.
+          <code>Vthéorique = m (kg) / [ρgaz (kg/m³) × (Cstœch % / 100)]</code><br>
+          Distances 20 / 50 / 140 / 200 mbar : non déterminées par ce calcul.
         </div>
         <div class="calc-result step-result" id="resultStep7B" aria-live="polite"></div>
       </div>
 
       <div class="calc-note">
         <strong>Transparence :</strong> les calculs restent séparés par étape.
-        Le CTA et la masse réellement libérée pour l'UVCE ne sont jamais inventés. Les distances UVCE sont lues approximativement sur l'abaque fourni (0 à 20 000 m³).
+        Le CTA et la masse réellement libérée pour l'UVCE ne sont jamais inventés. Le volume théorique ne permet pas de déduire les distances UVCE.
       </div>
 
       <div class="final-summary" id="rchFinalSummary" aria-live="polite">
@@ -2602,7 +2602,7 @@
           <div class="summary-card uvce-card">
             <span>Volume explosible</span>
             <strong id="sumTnt">—</strong>
-            <small>Volume exploitable sur l'abaque</small>
+            <small>Volume théorique, non convertible directement en distance</small>
           </div>
 
           <div class="summary-uvce-thresholds" aria-label="Distances des effets UVCE selon les seuils de surpression">
@@ -2824,7 +2824,7 @@
           </div>
           <div class="calc-field" style="display:none;"><label for="toxUvceYield">Rendement explosion (%)</label><input id="toxUvceYield" type="number" inputmode="decimal" step="any" min="0" max="100" value="5"><small>RCH 003 : 5 % pour un UVCE.</small></div>
         </div>
-        <div class="formula-card"><code>Vexplosible = m / (ρgaz × Cstœch)</code> (Cstœch utilisé directement : hydrogène = 29,5, sans division par 100). Distances 20 / 50 / 140 / 200 mbar : lecture approximative de l'abaque, sans extrapolation.</div>
+        <div class="formula-card"><code>Vthéorique = m / [ρgaz × (Cstœch % / 100)]</code>. Distances 20 / 50 / 140 / 200 mbar : non déterminées par ce calcul.</div>
         <div class="calc-result step-result" id="toxResult10" aria-live="polite"></div>
       </div>
 
@@ -2842,6 +2842,7 @@
           <div class="summary-card"><span>Rejet</span><strong id="toxSumRelease">—</strong><small>Panache / bouffée</small></div>
           <div class="summary-card"><span>Concentration ext.</span><strong id="toxSumCext">—</strong><small>ppm</small></div>
           <div class="summary-card"><span>Concentration int.</span><strong id="toxSumCint">—</strong><small>ppm</small></div>
+          <div class="summary-card uvce-card"><span>Volume théorique du mélange</span><strong id="toxSumUvceVolume">—</strong><small>À la concentration stœchiométrique</small></div>
           <div class="summary-card uvce-card"><span>UVCE 20 / 50 / 140 / 200 mbar</span><strong id="toxSumUvce">—</strong><small>Rayons de surpression</small></div>
         </div>
       </div>
@@ -6955,24 +6956,24 @@ function updateRchSummary() {
   );
 
   setText("sumTnt", Number.isFinite(rchState.uvceVolume) ? `${formatNumber(rchState.uvceVolume,1)} m³` : "—");
-  setText("sumR20", Number.isFinite(rchState.r20) ? `≈ ${formatNumber(rchState.r20,0)} m` : "—");
+  setText("sumR20", Number.isFinite(rchState.r20) ? `≈ ${formatNumber(rchState.r20,0)} m` : (Number.isFinite(rchState.uvceVolume) ? "Non déterminé" : "—"));
 
   setText("sumR50",
     Number.isFinite(rchState.r50)
       ? `≈ ${formatNumber(rchState.r50,1)} m`
-      : "—"
+      : (Number.isFinite(rchState.uvceVolume) ? "Non déterminé" : "—")
   );
 
   setText("sumR140",
     Number.isFinite(rchState.r140)
       ? `≈ ${formatNumber(rchState.r140,1)} m`
-      : "—"
+      : (Number.isFinite(rchState.uvceVolume) ? "Non déterminé" : "—")
   );
 
   setText("sumR200",
     Number.isFinite(rchState.r200)
       ? `≈ ${formatNumber(rchState.r200,1)} m`
-      : "—"
+      : (Number.isFinite(rchState.uvceVolume) ? "Non déterminé" : "—")
   );
 
   const completed = [
@@ -7364,17 +7365,28 @@ function calcStep7A() {
   `);
 }
 
+// Volume theorique de melange stoechiometrique, distinct des distances UVCE.
+function rchStoichVolume(mass,gasId){
+  const gas=UVCE_GASES[gasId];
+  if(!gas || !Number.isFinite(mass) || mass<=0) return null;
+  const volume=mass/(gas.rho*(gas.stoich/100));
+  return Number.isFinite(volume)&&volume>0 ? {gas,volume,outOfRange:true} : null;
+}
+function rchStoichHtml(result){
+  if(!result) return 'Choisir le gaz et renseigner une masse positive.';
+  return `<span class="big-result">Volume théorique du mélange : ${formatNumber(result.volume,1)} m³</span><div class="calc-note">Mélange homogène à la concentration stœchiométrique de référence ; ne représente pas le nuage réel. Distances de surpression non déterminées : l’abaque TNT nécessite une estimation indépendante validée. Ne pas utiliser ce volume pour fixer un périmètre.</div>`;
+}
 function calcStep7B() {
   const mass=numberValue("uvceMassReleased");
   const gas=document.getElementById("uvceGas")?.value;
-  const result=uvceAbaqueCalculate(mass,gas);
+  const result=rchStoichVolume(mass,gas);
   rchState.mTnt=null; rchState.uvceVolume=result?.volume??null;
   rchState.r20=result && !result.outOfRange ? result.r20 : null;
   rchState.r50=result && !result.outOfRange ? result.r50 : null;
   rchState.r140=result && !result.outOfRange ? result.r140 : null;
   rchState.r200=result && !result.outOfRange ? result.r200 : null;
   updateRchSummary();
-  showStepResult("resultStep7B",uvceAbaqueHtml(result,formatNumber),!result||!!result.outOfRange);
+  showStepResult("resultStep7B",rchStoichHtml(result),!result);
 }
 
 function hideStepResult(id) {
@@ -7414,6 +7426,7 @@ function autoComputeRch() {
     rchState.deltaPPa = null;
     rchState.emptySeconds = null;
     ["resultStep1","resultStep2","resultStep3","resultStep4","resultStep5","resultStep6","resultStep7A","resultStep7B"].forEach(hideStepResult);
+    if(numberValue("uvceMassReleased")>0 && document.getElementById("uvceGas").value) calcStep7B();
     updateRchSummary();
     return;
   }
@@ -7603,7 +7616,8 @@ function updateToxSummary() {
   set("toxSumRelease", toxState.releaseType || "—");
   set("toxSumCext", Number.isFinite(toxState.cExtPpm) ? `${formatNumber(toxState.cExtPpm,1)} ppm` : "—");
   set("toxSumCint", Number.isFinite(toxState.cIntPpm) ? `${formatNumber(toxState.cIntPpm,1)} ppm` : "—");
-  set("toxSumUvce", Number.isFinite(toxState.r20) ? `≈ ${formatNumber(toxState.r20,0)} / ${formatNumber(toxState.r50,0)} / ${formatNumber(toxState.r140,0)} / ${formatNumber(toxState.r200,0)} m` : "—");
+  set("toxSumUvceVolume", Number.isFinite(toxState.uvceVolume) ? `${formatNumber(toxState.uvceVolume,1)} m³` : "—");
+  set("toxSumUvce", Number.isFinite(toxState.uvceVolume) ? "Non déterminés" : "—");
 
   const status = document.getElementById("toxSummaryStatus");
   if (!status) return;
@@ -7815,15 +7829,15 @@ function computeToxStep9() {
 function computeToxStep10() {
   const mass=numberValue("toxUvceMass");
   const gas=document.getElementById("toxUvceGas")?.value;
-  const result=uvceAbaqueCalculate(mass,gas);
+  const result=rchStoichVolume(mass,gas);
   toxState.uvceVolume=result?.volume??null;
   toxState.r20=result && !result.outOfRange ? result.r20 : null;
   toxState.r50=result && !result.outOfRange ? result.r50 : null;
   toxState.r140=result && !result.outOfRange ? result.r140 : null;
   toxState.r200=result && !result.outOfRange ? result.r200 : null;
   if(!result){toxHide("toxResult10");return false;}
-  toxSetResult("toxResult10",uvceAbaqueHtml(result,formatNumber));
-  return !result.outOfRange;
+  toxSetResult("toxResult10",rchStoichHtml(result));
+  return true;
 }
 
 function autoComputeToxicLiquefied() {
@@ -7840,6 +7854,7 @@ function autoComputeToxicLiquefied() {
   if (!ok1) {
     Object.keys(toxState).forEach(k => toxState[k]=null);
     [2,3,4,5,6,7,8,9,10].forEach(n => toxHide(`toxResult${n}`));
+    computeToxStep10();
     updateToxSummary();
     return;
   }
