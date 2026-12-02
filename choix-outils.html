@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>CMIC-OPS V64 - Stabilisation ergonomique</title>
+  <title>CMIC-OPS V65 - Stabilisation UVCE</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CMIC-OPS - Choix des outils opérationnels dédiés aux risques chimiques, technologiques et industriels.">
 
@@ -2564,7 +2564,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
             <input id="uvceMassReleased" type="number" inputmode="decimal" step="any" min="0" placeholder="À renseigner selon le scénario">
           </div>
 
-          <div class="calc-field"><label for="uvceGas">Gaz retenu pour l'UVCE</label><select id="uvceGas"><option value="">Sélectionner le gaz (obligatoire)</option><option value="methane">Méthane — 0,68 kg/m³ ; 9,5 %</option><option value="propane">Propane — 1,91 kg/m³ ; 4 %</option><option value="butane">Butane — 2,5 kg/m³ ; 3,1 %</option><option value="propylene">Propylène / propène — 1,81 kg/m³ ; 4,4 %</option><option value="acetylene">Acétylène — 1,11 kg/m³ ; 7,7 %</option><option value="hydrogen">Hydrogène — 0,065 kg/m³ ; 29,5 %</option></select><small>Les données de masse volumique et de concentration stœchiométrique proviennent du tableau fourni.</small></div>
+          <div class="calc-field"><label for="uvceGas">Gaz retenu pour l'UVCE</label><select id="uvceGas"><option value="">Sélectionner le gaz</option><option value="methane">Méthane</option><option value="propane">Propane</option><option value="butane">Butane</option><option value="propylene">Propylène</option><option value="acetylene">Acétylène</option><option value="hydrogen">Hydrogène</option></select><small>PCI issu des tableaux du mémento RCH. Masse du scénario à confirmer.</small></div>
           <div class="calc-field" style="display:none;">
             <label for="uvcePciPreset">PCI du produit (MJ/kg)</label>
             <select id="uvcePciPreset">
@@ -2592,16 +2592,13 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
           </div>
         </div>
 
-        <div class="formula-card">
-          <code>Vexplosible = m (kg) / [ρgaz (kg/m³) × Cstœch (coefficient numérique)]</code><br>
-          Distances 20 / 50 / 140 / 200 mbar : lecture approchée de l'abaque (0 à 20 000 m³), sans extrapolation.
-        </div>
+        <div class="formula-card">Méthode indicative TNT du mémento RCH 001 (p. 4). Seuils 50 / 140 / 200 mbar.</div>
         <div class="calc-result step-result" id="resultStep7B" aria-live="polite"></div>
       </div>
 
       <div class="calc-note">
         <strong>Transparence :</strong> les calculs restent séparés par étape.
-        Le CTA et la masse réellement libérée pour l'UVCE ne sont jamais inventés. Les distances UVCE sont lues approximativement sur l'abaque fourni (0 à 20 000 m³).
+        Le CTA et la masse réellement libérée pour l'UVCE ne sont jamais inventés. Les distances UVCE sont des estimations indicatives du mémento, non des périmètres validés.
       </div>
 
       <div class="final-summary" id="rchFinalSummary" aria-live="polite">
@@ -2651,13 +2648,13 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
           </div>
 
           <div class="summary-card uvce-card">
-            <span>Volume explosible</span>
+            <span>Équivalent TNT indicatif</span>
             <strong id="sumTnt">—</strong>
-            <small>Volume exploitable sur l'abaque</small>
+            <small>Hypothèse du mémento</small>
           </div>
 
           <div class="summary-uvce-thresholds" aria-label="Distances des effets UVCE selon les seuils de surpression">
-          <div class="summary-card uvce-card"><span>20 mbar</span><strong id="sumR20">—</strong><small>Lecture indicative de l'abaque</small></div>
+          <div class="summary-card uvce-card"><span>20 mbar</span><strong id="sumR20">—</strong><small>Non déterminé par le mémento</small></div>
           <div class="summary-card uvce-card">
             <span>50 mbar</span>
             <strong id="sumR50">—</strong>
@@ -2877,7 +2874,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
         <h4><span class="step-badge">10</span>Effets de l'UVCE</h4>
         <div class="calc-grid">
           <div class="calc-field"><label for="toxUvceMass">Masse de gaz libérée mc (kg)</label><input id="toxUvceMass" type="number" inputmode="decimal" step="any" min="0"></div>
-          <div class="calc-field"><label for="toxUvceGas">Gaz retenu pour l'UVCE</label><select id="toxUvceGas"><option value="">Sélectionner le gaz (obligatoire)</option><option value="methane">Méthane — 0,68 kg/m³ ; 9,5 %</option><option value="propane">Propane — 1,91 kg/m³ ; 4 %</option><option value="butane">Butane — 2,5 kg/m³ ; 3,1 %</option><option value="propylene">Propylène / propène — 1,81 kg/m³ ; 4,4 %</option><option value="acetylene">Acétylène — 1,11 kg/m³ ; 7,7 %</option><option value="hydrogen">Hydrogène — 0,065 kg/m³ ; 29,5 %</option></select></div>
+          <div class="calc-field"><label for="toxUvceGas">Gaz retenu pour l'UVCE</label><select id="toxUvceGas"><option value="">Sélectionner le gaz</option><option value="methane">Méthane</option><option value="propane">Propane</option><option value="butane">Butane</option><option value="propylene">Propylène</option><option value="acetylene">Acétylène</option><option value="hydrogen">Hydrogène</option></select></div>
           <div class="calc-field" style="display:none;">
             <label for="toxUvcePciPreset">PCI (MJ/kg)</label>
             <select id="toxUvcePciPreset">
@@ -2899,7 +2896,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
           </div>
           <div class="calc-field" style="display:none;"><label for="toxUvceYield">Rendement explosion (%)</label><input id="toxUvceYield" type="number" inputmode="decimal" step="any" min="0" max="100" value="5"><small>RCH 003 : 5 % pour un UVCE.</small></div>
         </div>
-        <div class="formula-card"><code>Vexplosible = m / (ρgaz × Cstœch)</code> (Cstœch utilisé directement : hydrogène = 29,5, sans division par 100). Distances 20 / 50 / 140 / 200 mbar : lecture approximative de l'abaque, sans extrapolation.</div>
+        <div class="formula-card">Méthode indicative TNT du mémento RCH 003 (p. 5). Seuils 50 / 140 / 200 mbar.</div>
         <div class="calc-result step-result" id="toxResult10" aria-live="polite"></div>
       </div>
 
@@ -2917,7 +2914,7 @@ header{min-height:0!important;padding:24px 16px!important}header .logo{max-heigh
           <div class="summary-card"><span>Rejet</span><strong id="toxSumRelease">—</strong><small>Panache / bouffée</small></div>
           <div class="summary-card"><span>Concentration ext.</span><strong id="toxSumCext">—</strong><small>ppm</small></div>
           <div class="summary-card"><span>Concentration int.</span><strong id="toxSumCint">—</strong><small>ppm</small></div>
-          <div class="summary-card uvce-card"><span>UVCE 20 / 50 / 140 / 200 mbar</span><strong id="toxSumUvce">—</strong><small>Rayons de surpression</small></div>
+          <div class="summary-card uvce-card"><span>UVCE 50 / 140 / 200 mbar</span><strong id="toxSumUvce">—</strong><small>Rayons indicatifs — non validés</small></div>
         </div>
       </div>
 
@@ -6884,6 +6881,22 @@ function uvceAbaqueHtml(result,format){
   return intro+`<div class="result-kpis"><span>20 mbar : ≈ ${format(result.r20,0)} m</span><span>50 mbar : ≈ ${format(result.r50,0)} m</span><span>140 mbar : ≈ ${format(result.r140,0)} m</span><span>200 mbar : ≈ ${format(result.r200,0)} m</span></div><div class="calc-note">Distances <strong>approximatives</strong> issues d'une lecture numérique de l'abaque fourni et interpolées entre points. Vérifier sur le graphique d'origine avant toute décision opérationnelle. Les valeurs ne sont pas des distances réglementaires.</div>`;
 }
 
+// V65 : méthode indicative du mémento RCH 001 p.4 / RCH 003 p.5.
+// Ne constitue pas un périmètre opérationnel validé. Pas de coefficient 20 mbar fourni.
+const UVCE_PCI_RCH = Object.freeze({methane:50.1,propane:45.8,butane:45.6,propylene:45.8,acetylene:48.2,hydrogen:120.1});
+function uvceRchReference(mass,gasId){
+  const pci=UVCE_PCI_RCH[gasId];
+  if(!Number.isFinite(mass)||mass<=0||!Number.isFinite(pci))return null;
+  const mTnt=0.05*pci*mass/4.69;
+  const root=Math.cbrt(mTnt);
+  if(!Number.isFinite(root)||root<=0)return null;
+  return {mTnt,r20:null,r50:25*root,r140:9*root,r200:7.5*root,outOfRange:false};
+}
+function uvceRchHtml(r){
+  if(!r)return '<strong>Renseigner une masse de gaz libérée positive et choisir le produit.</strong>';
+  return `<div class="calc-note"><strong>Estimation indicative — mémento RCH, méthode TNT.</strong> Hypothèse : masse saisie participant au scénario, rendement conventionnel de 5 %. Ne constitue pas une distance de sécurité validée.</div><div class="result-kpis"><span>50 mbar : ≈ ${formatNumber(r.r50)} m</span><span>140 mbar : ≈ ${formatNumber(r.r140)} m</span><span>200 mbar : ≈ ${formatNumber(r.r200)} m</span></div><div class="calc-note">20 mbar : non déterminé. La géométrie, le confinement, la réactivité et les obstacles ne sont pas pris en compte. Ne pas réduire un périmètre sur cette seule estimation.</div>`;
+}
+
 const rchState = {
   step1: null,
   rho: null,
@@ -7079,7 +7092,7 @@ function updateRchSummary() {
       : "—"
   );
 
-  setText("sumTnt", Number.isFinite(rchState.uvceVolume) ? `${formatNumber(rchState.uvceVolume,1)} m³` : "—");
+  setText("sumTnt", Number.isFinite(rchState.mTnt) ? `${formatNumber(rchState.mTnt,1)} kg` : "—");
   setText("sumR20", Number.isFinite(rchState.r20) ? `≈ ${formatNumber(rchState.r20,0)} m` : "—");
 
   setText("sumR50",
@@ -7107,7 +7120,7 @@ function updateRchSummary() {
     Number.isFinite(rchState.emptySeconds),
     !!rchState.releaseType,
     Number.isFinite(rchState.concentrationPct),
-    Number.isFinite(rchState.uvceVolume)
+    Number.isFinite(rchState.mTnt)
   ].filter(Boolean).length;
 
   const status = document.getElementById("rchSummaryStatus");
@@ -7533,14 +7546,14 @@ function calcStep7A() {
 function calcStep7B() {
   const mass=numberValue("uvceMassReleased");
   const gas=document.getElementById("uvceGas")?.value;
-  const result=uvceAbaqueCalculate(mass,gas);
-  rchState.mTnt=null; rchState.uvceVolume=result?.volume??null;
+  const result=uvceRchReference(mass,gas);
+  rchState.mTnt=result?.mTnt??null; rchState.uvceVolume=null;
   rchState.r20=result && !result.outOfRange ? result.r20 : null;
   rchState.r50=result && !result.outOfRange ? result.r50 : null;
   rchState.r140=result && !result.outOfRange ? result.r140 : null;
   rchState.r200=result && !result.outOfRange ? result.r200 : null;
   updateRchSummary();
-  showStepResult("resultStep7B",uvceAbaqueHtml(result,formatNumber),!result||!!result.outOfRange);
+  showStepResult("resultStep7B",uvceRchHtml(result),!result);
 }
 
 function hideStepResult(id) {
@@ -7580,6 +7593,7 @@ function autoComputeRch() {
     rchState.deltaPPa = null;
     rchState.emptySeconds = null;
     ["resultStep1","resultStep2","resultStep3","resultStep4","resultStep5","resultStep6","resultStep7A","resultStep7B"].forEach(hideStepResult);
+    if(numberValue("uvceMassReleased")>0 && document.getElementById("uvceGas").value) calcStep7B();
     updateRchSummary();
     return;
   }
@@ -7769,7 +7783,7 @@ function updateToxSummary() {
   set("toxSumRelease", toxState.releaseType || "—");
   set("toxSumCext", Number.isFinite(toxState.cExtPpm) ? `${formatNumber(toxState.cExtPpm,1)} ppm` : "—");
   set("toxSumCint", Number.isFinite(toxState.cIntPpm) ? `${formatNumber(toxState.cIntPpm,1)} ppm` : "—");
-  set("toxSumUvce", Number.isFinite(toxState.r20) ? `≈ ${formatNumber(toxState.r20,0)} / ${formatNumber(toxState.r50,0)} / ${formatNumber(toxState.r140,0)} / ${formatNumber(toxState.r200,0)} m` : "—");
+  set("toxSumUvce", Number.isFinite(toxState.r50) ? `≈ ${formatNumber(toxState.r50,0)} / ${formatNumber(toxState.r140,0)} / ${formatNumber(toxState.r200,0)} m` : "—");
 
   const status = document.getElementById("toxSummaryStatus");
   if (!status) return;
@@ -7962,14 +7976,14 @@ function computeToxStep9() {
 function computeToxStep10() {
   const mass=numberValue("toxUvceMass");
   const gas=document.getElementById("toxUvceGas")?.value;
-  const result=uvceAbaqueCalculate(mass,gas);
-  toxState.uvceVolume=result?.volume??null;
+  const result=uvceRchReference(mass,gas);
+  toxState.uvceVolume=null;
   toxState.r20=result && !result.outOfRange ? result.r20 : null;
   toxState.r50=result && !result.outOfRange ? result.r50 : null;
   toxState.r140=result && !result.outOfRange ? result.r140 : null;
   toxState.r200=result && !result.outOfRange ? result.r200 : null;
   if(!result){toxHide("toxResult10");return false;}
-  toxSetResult("toxResult10",uvceAbaqueHtml(result,formatNumber));
+  toxSetResult("toxResult10",uvceRchHtml(result));
   return !result.outOfRange;
 }
 
@@ -7987,6 +8001,7 @@ function autoComputeToxicLiquefied() {
   if (!ok1) {
     Object.keys(toxState).forEach(k => toxState[k]=null);
     [2,3,4,5,6,7,8,9,10].forEach(n => toxHide(`toxResult${n}`));
+    computeToxStep10();
     updateToxSummary();
     return;
   }
@@ -9547,12 +9562,11 @@ updateRchSummary();
 })();
 </script>
 <script>
-(()=>{const titles={"leakCalcPanel": "RCH 001 — Fuite de gaz inflammable + dispersion", "toxicLiquefiedCalcPanel": "RCH 003 — Gaz liquéfié sous pression toxique et/ou inflammable — Fuite", "fireLiquefiedCalcPanel": "RCH 004 — Gaz inflammable liquéfié sous pression soumis à un incendie", "spillConfinedCalcPanel": "RCH 005 — Épandage de liquide inflammable dans un milieu confiné", "vpLeakCalcPanel": "RCH 006 — Fuite de produit chimique (liquide) sur VP — pH"}, docs={"1": "1 - CALCUL RCH - FUITE DE GAZ INFLAMMABLE + DISPERSION.pdf", "2": "2 - CALCUL RCH - BAC HYDROCARBURE - FUITE ET FEU.pdf", "3": "3 - CALCUL RCH - GAZ INFLAMMABLE  TOXIQUE LIQUEFIE SOUS PRESSION - FUITE.pdf", "4": "4 - CALCUL RCH - GAZ INFLAMMABLE LIQUEFIE SOUS PRESSION - SOUMIS INCENDIE.pdf", "5": "5 - CALCUL RCH - EPANDAGE DE LIQUIDE INFLAMMABLE DANS UN LOCAL CONFINE.pdf", "6": "6 - CALCUL RCH - FUITE DE PRODUIT SUR VP - pH.pdf"};
+(()=>{const titles={"leakCalcPanel": "RCH 001 — Fuite de gaz inflammable + dispersion", "toxicLiquefiedCalcPanel": "RCH 003 — Gaz liquéfié sous pression toxique et/ou inflammable — Fuite", "fireLiquefiedCalcPanel": "RCH 004 — Gaz inflammable liquéfié sous pression soumis à un incendie", "spillConfinedCalcPanel": "RCH 005 — Épandage de liquide inflammable dans un milieu confiné", "vpLeakCalcPanel": "RCH 006 — Fuite de produit chimique (liquide) sur VP — pH"}, docs={"1": "1 - CALCUL RCH - FUITE DE GAZ INFLAMMABLE + DISPERSION.pdf", "3": "3 - CALCUL RCH - GAZ INFLAMMABLE  TOXIQUE LIQUEFIE SOUS PRESSION - FUITE.pdf", "4": "4 - CALCUL RCH - GAZ INFLAMMABLE LIQUEFIE SOUS PRESSION - SOUMIS INCENDIE.pdf", "5": "5 - CALCUL RCH - EPANDAGE DE LIQUIDE INFLAMMABLE DANS UN LOCAL CONFINE.pdf", "6": "6 - CALCUL RCH - FUITE DE PRODUIT SUR VP - pH.pdf"};
 function fold(el,label){if(!el||el.parentElement.classList.contains('v64-details'))return;const d=document.createElement('details');d.className='v64-details';const t=document.createElement('summary');t.textContent=label;d.append(t);el.before(d);d.append(el);}
 function refresh(root){const summary=root.querySelector('.final-summary');if(!summary)return;let missing=0;summary.querySelectorAll('.summary-card').forEach(c=>{const v=c.querySelector('strong');if(!v)return;const raw=v.textContent.trim();const empty=/^(—|-|)$/.test(raw);c.dataset.empty=String(empty);if(empty)missing++;});let note=summary.querySelector('.v64-missing');if(!note){note=document.createElement('p');note.className='v64-missing';summary.append(note);}const message=missing?'Résultats non déterminés : '+missing+'. Voir les données nécessaires et les limites dans les étapes ci-dessus. Une absence de résultat ne signifie pas une absence de danger.':'';if(note.textContent!==message)note.textContent=message;}
 function init(){for(const [id,title] of Object.entries(titles)){const root=document.getElementById(id);if(!root)continue;const heading=root.querySelector(':scope > h3');if(heading)heading.textContent=title;const btn=document.querySelector('[aria-controls="'+id+'"]');if(btn)btn.querySelector('h3').textContent=title;const n=title.match(/00(\d)/)[1];const a=document.createElement('a');a.className='v64-doc';a.href=docs[n];a.target='_blank';a.rel='noopener';a.textContent='Consulter le mémento RCH 00'+n+' original (PDF)';heading.after(a);root.querySelectorAll('.cmic-science-module').forEach(el=>fold(el,'Calcul complémentaire — non validé'));root.querySelectorAll('.cmic-perimeter').forEach(el=>fold(el,'Références de protection GMU (transport)'));const sum=root.querySelector('.final-summary');if(sum){refresh(root);new MutationObserver(()=>refresh(root)).observe(sum,{subtree:true,characterData:true,childList:true});}}
 const r=document.getElementById('toxicLiquefiedCalcPanel');if(r){const msg=document.createElement('p');msg.className='v64-alert';msg.textContent='Débit diphasique non validé automatiquement. Pour poursuivre, saisir un débit total et, si disponible, un débit gazeux établis séparément, avec leur origine.';r.querySelector('#toxTankLiquidFlowWrap').before(msg);}
-const b=document.querySelector('[aria-controls="toxicLiquefiedCalcPanel"]');if(b){const a=document.createElement('a');a.className='tool-card';a.href=docs['2'];a.target='_blank';a.rel='noopener';a.innerHTML='<div class="tool-header"><div class="tool-icon">02</div><h3>RCH 002 — Bac hydrocarbure : fuite, feu de cuvette, feu de bac et boil-over</h3></div><div class="tool-body"><div class="tool-action">Mémento original — calculateur non intégré</div></div>';b.before(a);}
 }if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
 </script></body>
 </html>
