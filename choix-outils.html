@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>CMIC-OPS V62 - Calculateurs intégrés</title>
+  <title>CMIC-OPS V64 - Stabilisation ergonomique</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CMIC-OPS - Choix des outils opérationnels dédiés aux risques chimiques, technologiques et industriels.">
 
@@ -2230,7 +2230,9 @@
 @media (prefers-color-scheme:dark){.cmic-perimeter{background:#172a38;color:#e2eef8;border-color:#536f81}.cmic-perimeter h4,.cmic-perimeter-intro,.cmic-perimeter-note{color:#e2eef8}.cmic-perimeter-result{background:#1b3345;color:#e9f4fc;border-color:#5b7387}.cmic-perimeter-result strong{color:#d7eeff}.cmic-perimeter-grid input,.cmic-perimeter-grid select{background:#142c3c;color:white;border-color:#607b8b}.cmic-perimeter-result .cmic-warning{color:#ffc59f}}
 
 </style>
-</head>
+<style>
+header{min-height:0!important;padding:24px 16px!important}header .logo{max-height:90px;width:auto;max-width:65vw}.hero-description{display:none}.hero-title{margin:8px auto;font-size:1.15rem}.back-home{margin-top:8px}.intro-card{margin:14px 0!important;padding:15px!important}.tools-grid{grid-template-columns:1fr!important;gap:12px}.tool-header{padding:14px 16px}.tool-header h3{font-size:1.05rem}.tool-body{padding:10px 16px}.tool-description{display:none}.tool-action{margin:0;padding:0;border:0}.calc-panel{padding:12px!important}.school-step{padding:12px;margin:12px 0}.calc-field input,.calc-field select,.calc-btn,.help-btn{min-height:48px;font-size:16px}.final-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.summary-card{padding:13px}.summary-card strong{font-size:1.2rem}.summary-card small{font-size:.85rem}.summary-card[data-empty=true]{display:none}.final-summary-status{font-size:.85rem}.v64-details{margin:12px 0;border:1px solid #fed7aa;border-radius:10px;padding:12px}.v64-details>summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:#9a3412}.v64-alert{padding:12px;border-left:4px solid #ea580c;background:#fff7ed;margin:12px 0}.v64-doc{display:block;color:#9a3412;font-weight:750;padding:12px 0}.v64-missing{margin:8px 0;color:#7c2d12;font-weight:650}.cmic-science-module{margin-top:8px!important}.summary-uvce-thresholds{grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important}.summary-uvce-thresholds .summary-card{min-width:0!important}@media(max-width:420px){.final-summary-grid{grid-template-columns:1fr!important}.calc-grid{grid-template-columns:1fr!important}}
+</style></head>
 
 <body>
 <header>
@@ -2822,7 +2824,7 @@
           <div class="calc-field"><label for="toxPipeLength">L - longueur entre le bac et la fuite (m)</label><input id="toxPipeLength" type="number" inputmode="decimal" step="any" min="0"></div>
           <div class="calc-field"><label for="toxPipeDiameter">D - diamètre de la canalisation</label><input id="toxPipeDiameter" type="number" inputmode="decimal" step="any" min="0"></div>
           <div class="calc-field"><label for="toxPipeDiameterUnit">Unité de D</label><select id="toxPipeDiameterUnit"><option value="mm">mm</option><option value="cm">cm</option><option value="m">m</option><option value="inch">pouce</option></select></div>
-          <div class="calc-field" id="toxTankLiquidFlowWrap" style="display:none;"><label for="toxTankLiquidFlow">Débit total de rejet retenu (kg/s)</label><input id="toxTankLiquidFlow" type="number" inputmode="decimal" step="any" min="0"><small>Pour L &lt; 3D, RCH 003 ne fournit pas Qdiphasique total. Renseigner ici un débit total déterminé séparément ; Qgaz seul ne convient pas.</small></div>
+          <div class="calc-field" id="toxTankLiquidFlowWrap"><label for="toxTankLiquidFlow">Débit total établi séparément (kg/s)</label><input id="toxTankLiquidFlow" type="number" inputmode="decimal" step="any" min="0"></div><div class="calc-field"><label for="toxVerifiedGasFlow">Débit gazeux établi séparément (kg/s)</label><input id="toxVerifiedGasFlow" type="number" inputmode="decimal" step="any" min="0"><small>Ne pas confondre avec le débit total. Indiquer une valeur justifiée.</small></div><div class="calc-field"><label for="toxFlowSource">Origine des débits (obligatoire)</label><input id="toxFlowSource" type="text" placeholder="Mesure ou méthode validée"><small>Les débits saisis ne sont pas validés par CMIC-OPS.</small><small>Débit établi séparément par une méthode validée ou une mesure. Ne pas utiliser Qgaz seul.</small></div>
         </div>
         <div class="formula-card">
           <code>S = π × R²</code><br>
@@ -7005,8 +7007,7 @@ function formatNumber(value, digits = 4) {
   if (!Number.isFinite(value)) return "-";
 
   return value.toLocaleString("fr-FR", {
-    maximumFractionDigits: digits,
-    minimumFractionDigits: 0
+    maximumSignificantDigits: 3
   });
 }
 
@@ -7761,8 +7762,8 @@ function updateToxSummary() {
   const pipeL = numberValue("toxPipeLength"), pipeD = numberValue("toxPipeDiameter");
   const pipeDunit = document.getElementById("toxPipeDiameterUnit")?.value;
   const tankCase = Number.isFinite(pipeL) && pipeD > 0 && pipeL < 3 * diameterToMeters(pipeD, pipeDunit);
-  const qDisplay = Number.isFinite(toxState.qTotal) ? toxState.qTotal : (tankCase && Number.isFinite(toxState.qMono) && qManual > 0 ? qManual : null);
-  set("toxSumQTotal", Number.isFinite(qDisplay) ? `${formatNumber(qDisplay,5)} kg/s${tankCase ? " (saisi)" : ""}` : "—");
+  const qDisplay = Number.isFinite(toxState.qTotal) ? toxState.qTotal : null;
+  set("toxSumQTotal", Number.isFinite(qDisplay) ? `${formatNumber(qDisplay,5)} kg/s (saisi)` : "—");
   set("toxSumQGas", Number.isFinite(toxState.qGas) ? `${formatNumber(toxState.qGas,5)} kg/s` : "—");
   set("toxSumEmpty", Number.isFinite(toxState.emptySeconds) ? formatDuration(toxState.emptySeconds) : "—");
   set("toxSumRelease", toxState.releaseType || "—");
@@ -7862,7 +7863,7 @@ function computeToxStep5() {
   const Dunit = document.getElementById("toxPipeDiameterUnit").value;
 
   if (!Number.isFinite(toxState.rhoLiquid) || !(d > 0) || !(cd > 0) || !(L >= 0) || !(Dinput > 0)) {
-    document.getElementById("toxTankLiquidFlowWrap").style.display = "none";
+    document.getElementById("toxTankLiquidFlowWrap").style.display = "block";
     toxHide("toxResult5"); return false;
   }
   if (cdPreset === "venturi" && !(cd > 1)) { toxSetResult("toxResult5", "Pour un Venturi, renseignez un Cd supérieur à 1.", true); return false; }
@@ -7877,7 +7878,7 @@ function computeToxStep5() {
   toxState.qMono = cd * area * Math.sqrt(2 * toxState.rhoLiquid * dp);
   toxState.qTotal = toxState.qGas = toxState.qAerosol = toxState.qLiquid = null;
   toxState.emptySeconds = null;
-  document.getElementById("toxTankLiquidFlowWrap").style.display="none";
+  document.getElementById("toxTankLiquidFlowWrap").style.display="block";
   toxSetResult("toxResult5", `<strong>Orifice monophasique liquide - valeur illustrative</strong><br>`+
     `S = ${formatArea(area)} ; ΔP = ${formatNumber(dp,0)} Pa ; ρ = ${formatNumber(toxState.rhoLiquid,1)} kg/m³<br>`+
     `Qmono = Cd × S × √(2 × ρ × ΔP) = <strong>${formatNumber(toxState.qMono,6)} kg/s</strong>`+
@@ -7894,7 +7895,7 @@ function computeToxStep6() {
   const onPipe = Number.isFinite(L) && Number.isFinite(Dm) && L > 3 * Dm;
   const onTank = Number.isFinite(L) && Number.isFinite(Dm) && L < 3 * Dm;
   const manuallySupplied = numberValue("toxTankLiquidFlow");
-  const totalFlow = onPipe ? toxState.qTotal : onTank ? manuallySupplied : null;
+  const totalFlow = toxState.qTotal;
   if (!Number.isFinite(toxState.liquidMass) || !(totalFlow > 0)) {
     toxState.emptySeconds = null;
     if (onTank) {
@@ -7905,7 +7906,7 @@ function computeToxStep6() {
     return false;
   }
   toxState.emptySeconds = toxState.liquidMass / totalFlow;
-  toxSetResult("toxResult6", `T = Mliquide / ${onPipe ? "Qdiphasique total" : "Qtotal renseigné"} = ${formatNumber(toxState.liquidMass,1)} / ${formatNumber(totalFlow,6)} = <strong>${formatNumber(toxState.emptySeconds,0)} s</strong><span class="big-result">Temps théorique de rejet = ${formatDuration(toxState.emptySeconds)}</span>`);
+  toxSetResult("toxResult6", `T = Mliquide / ${"Qtotal renseigné"} = ${formatNumber(toxState.liquidMass,1)} / ${formatNumber(totalFlow,6)} = <strong>${formatNumber(toxState.emptySeconds,0)} s</strong><span class="big-result">Temps théorique de rejet = ${formatDuration(toxState.emptySeconds)}</span>`);
   return true;
 }
 
@@ -7993,6 +7994,10 @@ function autoComputeToxicLiquefied() {
   computeToxStep3();
   computeToxStep4();
   computeToxStep5();
+  const source = document.getElementById("toxFlowSource").value.trim();
+  const total = numberValue("toxTankLiquidFlow"), gas = numberValue("toxVerifiedGasFlow");
+  if (source && total > 0) toxState.qTotal = total;
+  if (source && total > 0 && gas > 0 && gas <= total) toxState.qGas = gas;
   computeToxStep6();
   computeToxStep7();
   computeToxStep8();
@@ -8010,7 +8015,7 @@ function scheduleAutoComputeToxicLiquefied() {
 [
   "toxProduct","toxLiquidDensity","toxGasDensityRef","toxMolarMass","toxPvs","toxTemp","toxLie","toxLse","toxVolume","toxFillRate",
   "toxThresholdLabel1","toxThreshold1","toxThresholdLabel2","toxThreshold2","toxThresholdLabel3","toxThreshold3",
-  "toxLeakDiameter","toxLeakDiameterUnit","toxCdPreset","toxCdCustom","toxPipeLength","toxPipeDiameter","toxPipeDiameterUnit","toxTankLiquidFlow",
+  "toxLeakDiameter","toxLeakDiameterUnit","toxCdPreset","toxCdCustom","toxPipeLength","toxPipeDiameter","toxPipeDiameterUnit","toxTankLiquidFlow","toxVerifiedGasFlow","toxFlowSource",
   "toxTargetDistance","toxWindKmh","toxDiffusion","toxCta","toxLocalW","toxLocalWCustom","toxLocalTimeMin","toxUvceMass","toxUvcePci","toxUvceYield","toxUvceGas"
 ].forEach(id => {
   const el = document.getElementById(id);
@@ -8024,7 +8029,7 @@ if (resetToxicLiquefiedCalc) {
   resetToxicLiquefiedCalc.addEventListener("click", () => {
     ["toxProduct","toxLiquidDensity","toxGasDensityRef","toxMolarMass","toxPvs","toxTemp","toxLie","toxLse","toxVolume",
      "toxThresholdLabel1","toxThreshold1","toxThresholdLabel2","toxThreshold2","toxThresholdLabel3","toxThreshold3",
-     "toxLeakDiameter","toxCdCustom","toxPipeLength","toxPipeDiameter","toxTankLiquidFlow","toxTargetDistance","toxWindKmh","toxCta","toxLocalWCustom","toxLocalTimeMin","toxUvceMass","toxUvcePci"].forEach(id => {
+     "toxLeakDiameter","toxCdCustom","toxPipeLength","toxPipeDiameter","toxTankLiquidFlow","toxVerifiedGasFlow","toxFlowSource","toxTargetDistance","toxWindKmh","toxCta","toxLocalWCustom","toxLocalTimeMin","toxUvceMass","toxUvcePci"].forEach(id => {
        const el = document.getElementById(id); if (el) el.value = "";
      });
     document.getElementById("toxFillRate").value = "85";
@@ -9541,5 +9546,13 @@ updateRchSummary();
  window.cmicPerimeterReferenceV63=Object.freeze({evaluate});
 })();
 </script>
-</body>
+<script>
+(()=>{const titles={"leakCalcPanel": "RCH 001 — Fuite de gaz inflammable + dispersion", "toxicLiquefiedCalcPanel": "RCH 003 — Gaz liquéfié sous pression toxique et/ou inflammable — Fuite", "fireLiquefiedCalcPanel": "RCH 004 — Gaz inflammable liquéfié sous pression soumis à un incendie", "spillConfinedCalcPanel": "RCH 005 — Épandage de liquide inflammable dans un milieu confiné", "vpLeakCalcPanel": "RCH 006 — Fuite de produit chimique (liquide) sur VP — pH"}, docs={"1": "1 - CALCUL RCH - FUITE DE GAZ INFLAMMABLE + DISPERSION.pdf", "2": "2 - CALCUL RCH - BAC HYDROCARBURE - FUITE ET FEU.pdf", "3": "3 - CALCUL RCH - GAZ INFLAMMABLE  TOXIQUE LIQUEFIE SOUS PRESSION - FUITE.pdf", "4": "4 - CALCUL RCH - GAZ INFLAMMABLE LIQUEFIE SOUS PRESSION - SOUMIS INCENDIE.pdf", "5": "5 - CALCUL RCH - EPANDAGE DE LIQUIDE INFLAMMABLE DANS UN LOCAL CONFINE.pdf", "6": "6 - CALCUL RCH - FUITE DE PRODUIT SUR VP - pH.pdf"};
+function fold(el,label){if(!el||el.parentElement.classList.contains('v64-details'))return;const d=document.createElement('details');d.className='v64-details';const t=document.createElement('summary');t.textContent=label;d.append(t);el.before(d);d.append(el);}
+function refresh(root){const summary=root.querySelector('.final-summary');if(!summary)return;let missing=0;summary.querySelectorAll('.summary-card').forEach(c=>{const v=c.querySelector('strong');if(!v)return;const raw=v.textContent.trim();const empty=/^(—|-|)$/.test(raw);c.dataset.empty=String(empty);if(empty)missing++;});let note=summary.querySelector('.v64-missing');if(!note){note=document.createElement('p');note.className='v64-missing';summary.append(note);}const message=missing?'Résultats non déterminés : '+missing+'. Voir les données nécessaires et les limites dans les étapes ci-dessus. Une absence de résultat ne signifie pas une absence de danger.':'';if(note.textContent!==message)note.textContent=message;}
+function init(){for(const [id,title] of Object.entries(titles)){const root=document.getElementById(id);if(!root)continue;const heading=root.querySelector(':scope > h3');if(heading)heading.textContent=title;const btn=document.querySelector('[aria-controls="'+id+'"]');if(btn)btn.querySelector('h3').textContent=title;const n=title.match(/00(\d)/)[1];const a=document.createElement('a');a.className='v64-doc';a.href=docs[n];a.target='_blank';a.rel='noopener';a.textContent='Consulter le mémento RCH 00'+n+' original (PDF)';heading.after(a);root.querySelectorAll('.cmic-science-module').forEach(el=>fold(el,'Calcul complémentaire — non validé'));root.querySelectorAll('.cmic-perimeter').forEach(el=>fold(el,'Références de protection GMU (transport)'));const sum=root.querySelector('.final-summary');if(sum){refresh(root);new MutationObserver(()=>refresh(root)).observe(sum,{subtree:true,characterData:true,childList:true});}}
+const r=document.getElementById('toxicLiquefiedCalcPanel');if(r){const msg=document.createElement('p');msg.className='v64-alert';msg.textContent='Débit diphasique non validé automatiquement. Pour poursuivre, saisir un débit total et, si disponible, un débit gazeux établis séparément, avec leur origine.';r.querySelector('#toxTankLiquidFlowWrap').before(msg);}
+const b=document.querySelector('[aria-controls="toxicLiquefiedCalcPanel"]');if(b){const a=document.createElement('a');a.className='tool-card';a.href=docs['2'];a.target='_blank';a.rel='noopener';a.innerHTML='<div class="tool-header"><div class="tool-icon">02</div><h3>RCH 002 — Bac hydrocarbure : fuite, feu de cuvette, feu de bac et boil-over</h3></div><div class="tool-body"><div class="tool-action">Mémento original — calculateur non intégré</div></div>';b.before(a);}
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+</script></body>
 </html>
