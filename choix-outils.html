@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>CMIC-OPS - Choix des outils</title>
+  <title>CMIC-OPS V61 - Choix des outils et laboratoire scientifique</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CMIC-OPS - Choix des outils opérationnels dédiés aux risques chimiques, technologiques et industriels.">
 
@@ -2198,6 +2198,22 @@
 #hybridResult{margin-top:8px;font-size:.85rem;line-height:1.35;min-height:0}#hybridResult:empty{display:none}
 #hybridResult .hyb-ok{color:#166534}#hybridResult .hyb-warn{color:#99451b}
 
+
+/* V61 - laboratoire scientifique, résultats intermédiaires exclusivement */
+#cmicV61Lab{margin:28px 0;padding:24px;border:2px solid #fb923c;border-radius:18px;background:#fff7ed;color:#1f2937}
+#cmicV61Lab h2{color:#9a3412;margin:0 0 8px}#cmicV61Lab h3{margin:0 0 12px;color:#7c2d12}
+#cmicV61Lab .labIntro{line-height:1.55;margin-bottom:16px}
+#cmicV61Lab .labGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+#cmicV61Lab .labPanel{background:white;border:1px solid #fed7aa;border-radius:12px;padding:18px}
+#cmicV61Lab label{font-size:.87rem;font-weight:600;display:block;margin:8px 0 4px}
+#cmicV61Lab input{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:7px}
+#cmicV61Lab button{background:#c2410c;color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;margin-top:12px}
+#cmicV61Lab button:focus-visible{outline:3px solid #0f766e;outline-offset:3px}
+#cmicV61Lab .labOutput{margin-top:12px;padding:12px;background:#f8fafc;white-space:pre-line;border-radius:7px;min-height:55px;line-height:1.55}
+#cmicV61Lab .labCaveat{font-size:.82rem;color:#92400e;margin:10px 0;line-height:1.5}
+#cmicV61Lab .labRef{font-size:.77rem;line-height:1.5;overflow-wrap:anywhere}
+#cmicV61Lab .labBadge{font-size:.78rem;color:#7c2d12;font-weight:700;letter-spacing:.02em}
+
 </style>
 </head>
 
@@ -3527,6 +3543,53 @@
 
     
   </div>
+
+
+<section id="cmicV61Lab" aria-label="Laboratoire scientifique V61">
+  <div class="labBadge">V61 — PROTOTYPE DE VÉRIFICATION / NON VALIDÉ POUR L'INTERVENTION</div>
+  <h2>Laboratoire scientifique : fuite diphasique, BLEVE, dispersion et UVCE</h2>
+  <p class="labIntro">Ces quatre calculateurs sont volontairement <b>séparés des résultats opérationnels</b> des RCH 001 à 006. Ils permettent de vérifier des <b>étapes intermédiaires</b> avec unités et hypothèses explicites. Ils ne produisent <b>aucune distance d'effet ou d'approche</b> : les phénomènes de détente, mélange, obstacles, météo et allumage exigent des modèles appropriés et des validations.</p>
+  <div class="labGrid">
+    <div class="labPanel"><h3>1 · Fuite diphasique : flash adiabatique</h3>
+      <p class="labCaveat">Bilan énergétique simplifié, <b>pas</b> un modèle de débit HEM. Applicable à une phase liquide surchauffée qui se détend vers une pression où sa température d'ébullition est connue. Pas applicable à H₂ comprimé à 20 °C.</p>
+      <label for="v61Tinitial">Température du liquide avant rejet (°C)</label><input id="v61Tinitial" type="number" step="any" value="40">
+      <label for="v61Tboil">Température d'ébullition à la pression aval (°C)</label><input id="v61Tboil" type="number" step="any" value="-42">
+      <label for="v61Cp">Capacité thermique massique liquide Cp (kJ/kg/K)</label><input id="v61Cp" type="number" step="any" min="0" value="2.5">
+      <label for="v61Hvap">Enthalpie massique de vaporisation à l'aval (kJ/kg)</label><input id="v61Hvap" type="number" step="any" min="0" value="350">
+      <button type="button" id="v61FlashBtn">Calculer la fraction flash</button><div class="labOutput" id="v61FlashOut" aria-live="polite">En attente</div>
+      <p class="labRef">Référence pour les limites du calcul de rejet : HSE RR1189, <a href="https://www.hse.gov.uk/research/rrhtm/rr1189.htm" target="_blank" rel="noopener">Modelling flashing liquid releases</a>.</p>
+    </div>
+    <div class="labPanel"><h3>2 · BLEVE : géométrie empirique</h3>
+      <p class="labCaveat">Reproduction <b>traçable</b> des corrélations du mémento SDIS de l'Eure RCH 004 (2024). Les corrélations ne démontrent ni la survenue d'un BLEVE ni l'aptitude à prédire les flux thermiques. Strictement une comparaison documentaire.</p>
+      <label for="v61BleveM">Masse liquide retenue dans le scénario BLEVE (kg)</label><input id="v61BleveM" type="number" step="any" min="0" value="1000">
+      <button type="button" id="v61BleveBtn">Calculer diamètre et durée</button><div class="labOutput" id="v61BleveOut" aria-live="polite">En attente</div>
+      <p class="labRef">Mémento RCH 004, formules 5.1 et 5.2 ; limites et comparaison : <a href="https://www.ineris.fr/fr/omega-5-bleve-phenomenologie-modelisation-effets" target="_blank" rel="noopener">INERIS Ω5</a>. Pas d'extrapolation aux gaz comprimés.</p>
+    </div>
+    <div class="labPanel"><h3>3 · Dispersion : panache passif gaussien</h3>
+      <p class="labCaveat">Concentration théorique <b>en un point</b>, pas une distance de sécurité. Uniquement source continue stationnaire, atmosphère homogène, gaz neutre/passif, vent établi, sigmas fournis par un modèle approprié. Non valable pour jet H₂ à 300 bar, gaz dense ou flashing.</p>
+      <label for="v61Q">Débit massique continu Q (kg/s)</label><input id="v61Q" type="number" step="any" min="0" value="1">
+      <label for="v61Wind">Vent à hauteur de panache u (m/s)</label><input id="v61Wind" type="number" step="any" min="0" value="5">
+      <label for="v61Sy">Écart-type horizontal σy au récepteur (m)</label><input id="v61Sy" type="number" step="any" min="0" value="20">
+      <label for="v61Sz">Écart-type vertical σz au récepteur (m)</label><input id="v61Sz" type="number" step="any" min="0" value="10">
+      <label for="v61H">Hauteur source effective H (m)</label><input id="v61H" type="number" step="any" min="0" value="0">
+      <label for="v61Y">Écart latéral récepteur y (m)</label><input id="v61Y" type="number" step="any" value="0">
+      <label for="v61Z">Hauteur récepteur z (m)</label><input id="v61Z" type="number" step="any" min="0" value="0">
+      <button type="button" id="v61GaussBtn">Calculer la concentration au point</button><div class="labOutput" id="v61GaussOut" aria-live="polite">En attente</div>
+      <p class="labRef"><a href="https://www.ineris.fr/fr/omega-12-methodes-evaluation-prevention-risques-accidentels-dispersion-atmospherique-mecanismes" target="_blank" rel="noopener">INERIS Ω12</a> ; <a href="https://aida.ineris.fr/reglementation/circulaire-100510-recapitulant-regles-methodologiques-applicables-etudes-dangers-a" target="_blank" rel="noopener">AIDA, domaine de validité gaussien</a>.</p>
+    </div>
+    <div class="labPanel"><h3>4 · UVCE : masse, mélange, énergie</h3>
+      <p class="labCaveat">Bilan de matière <b>conditionnel</b> : si toute la masse forme un mélange uniforme à la concentration supposée. Ne calcule ni la taille réelle du nuage ni la sévérité ni les distances de surpression.</p>
+      <label for="v61Mc">Masse de combustible supposée dans le nuage mc (kg)</label><input id="v61Mc" type="number" step="any" min="0" value="10">
+      <label for="v61Rho">Masse volumique du gaz aux conditions du mélange (kg/m³)</label><input id="v61Rho" type="number" step="any" min="0" value="1.91">
+      <label for="v61Sto">Concentration volumique supposée du combustible (%)</label><input id="v61Sto" type="number" step="any" min="0" max="100" value="4">
+      <label for="v61Pci">PCI (MJ/kg)</label><input id="v61Pci" type="number" step="any" min="0" value="45.8">
+      <label for="v61Eta">Fraction énergétique hypothétique η (%)</label><input id="v61Eta" type="number" step="any" min="0" max="100" value="5">
+      <button type="button" id="v61UvceBtn">Calculer les bilans</button><div class="labOutput" id="v61UvceOut" aria-live="polite">En attente</div>
+      <p class="labRef">La fraction % est convertie en /100. Énergie TNT indicative : 4,184 MJ/kg TNT, sans loi distance-surpression. <a href="https://www.ineris.fr/fr/omega-32-uvce-explosions-non-confinees-gaz-vapeurs" target="_blank" rel="noopener">INERIS Ω UVCE</a>.</p>
+    </div>
+  </div>
+  <p class="labCaveat"><b>À valider avant emploi RCH :</b> mesures réelles de rejet diphasique et géométrie L/D ; comparaisons BLEVE par produit et confinement ; coefficients de dispersion issus de la météorologie et de la topographie ; masse effectivement inflammable et sévérité de la congestion UVCE. Le laboratoire ne fournit aucun périmètre d'intervention.</p>
+</section>
 
   <div class="warning"><strong>⚠️ Avertissement opérationnel :</strong> les outils proposés sur CMIC-OPS constituent une aide à la décision. Ils ne se substituent ni à la doctrine opérationnelle applicable, ni à l'analyse du commandement des opérations de secours, ni aux données fournies par l'exploitant, les experts ou les organismes compétents.</div>
 </section>
@@ -9245,6 +9308,57 @@ updateRchSummary();
     }
   };
   refresh();
+})();
+</script>
+
+<script>
+/* CMIC-OPS V61: fonctions purement pedagogiques, ne remplacent aucun module RCH. */
+(function(){'use strict';
+ const n=id=>Number(document.getElementById(id).value);
+ const write=(id,t)=>{document.getElementById(id).textContent=t;};
+ const fmt=(v,k=4)=>Number.isFinite(v)?v.toLocaleString('fr-FR',{maximumFractionDigits:k}):'Non défini';
+ const good=(...ns)=>ns.every(Number.isFinite);
+ const positive=(...ns)=>ns.every(v=>Number.isFinite(v)&&v>0);
+ const calcFlash=(Ts,Tb,cp,hv)=>{
+   if(!good(Ts,Tb)||!positive(cp,hv))throw Error('Températures, Cp ou enthalpie invalides.');
+   const fraction=Math.min(1,Math.max(0,cp*(Ts-Tb)/hv));
+   return {fraction,deltaT:Ts-Tb,raw:cp*(Ts-Tb)/hv};
+ };
+ const calcBleve=(m)=>{
+   if(!positive(m))throw Error('Masse liquide positive indispensable.');
+   return {D:6.48*Math.pow(m,.325), t:.852*Math.pow(m,.26)};
+ };
+ const calcGauss=(q,u,sy,sz,H,y,z)=>{
+   if(!positive(q,u,sy,sz)||!good(H,y,z)||H<0||z<0)throw Error('Q, u, σy et σz doivent être positifs ; H et z positifs ou nuls.');
+   const lat=Math.exp(-.5*Math.pow(y/sy,2));
+   const vertical=Math.exp(-.5*Math.pow((z-H)/sz,2))+Math.exp(-.5*Math.pow((z+H)/sz,2));
+   return q/(2*Math.PI*u*sy*sz)*lat*vertical;
+ };
+ const calcUvce=(mc,rho,pct,pci,eta)=>{
+   if(!positive(mc,rho,pci)||!good(pct,eta)||pct<=0||pct>100||eta<0||eta>100)throw Error('Vérifier masse, densité, PCI et pourcentages entre 0 et 100.');
+   return {Vgaz:mc/rho, Vm:mc/rho/(pct/100), E:mc*pci, Etnt:mc*pci*(eta/100)/4.184};
+ };
+ document.getElementById('v61FlashBtn').addEventListener('click',()=>{
+   try{const r=calcFlash(n('v61Tinitial'),n('v61Tboil'),n('v61Cp'),n('v61Hvap'));
+     write('v61FlashOut','ΔT = '+fmt(r.deltaT,2)+' K\nFraction flash théorique = '+fmt(r.fraction*100,2)+' % de la masse\nAucun débit de fuite, aucun aérosol ou nuage calculé.');
+   }catch(e){write('v61FlashOut','Calcul refusé : '+e.message);}
+ });
+ document.getElementById('v61BleveBtn').addEventListener('click',()=>{
+   try{const r=calcBleve(n('v61BleveM'));
+     write('v61BleveOut','D = 6,48 × m^0,325 = '+fmt(r.D,2)+' m\nDurée = 0,852 × m^0,26 = '+fmt(r.t,2)+' s\nCorrélations documentaires, AUCUNE distance d’effet calculée.');
+   }catch(e){write('v61BleveOut','Calcul refusé : '+e.message);}
+ });
+ document.getElementById('v61GaussBtn').addEventListener('click',()=>{
+   try{const r=calcGauss(n('v61Q'),n('v61Wind'),n('v61Sy'),n('v61Sz'),n('v61H'),n('v61Y'),n('v61Z'));
+     write('v61GaussOut','Concentration théorique en ce point = '+fmt(r,8)+' kg/m³ ('+fmt(r*1e6,2)+' mg/m³).\nσy et σz sont des DONNÉES D’ENTRÉE, pas des prédictions de la V61.');
+   }catch(e){write('v61GaussOut','Calcul refusé : '+e.message);}
+ });
+ document.getElementById('v61UvceBtn').addEventListener('click',()=>{
+   try{const r=calcUvce(n('v61Mc'),n('v61Rho'),n('v61Sto'),n('v61Pci'),n('v61Eta'));
+     write('v61UvceOut','Volume de gaz pur = '+fmt(r.Vgaz,3)+' m³\nVolume de mélange uniforme supposé = '+fmt(r.Vm,3)+' m³\nÉnergie chimique = '+fmt(r.E,3)+' MJ\nÉquivalent TNT énergétique conventionnel = '+fmt(r.Etnt,3)+' kg\nAUCUNE distance ni surpression calculée.');
+   }catch(e){write('v61UvceOut','Calcul refusé : '+e.message);}
+ });
+ window.cmicV61ScientificLab={calcFlash,calcBleve,calcGauss,calcUvce};
 })();
 </script>
 </body>
