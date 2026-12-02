@@ -2428,6 +2428,11 @@
             </select>
           </div>
 
+          <div class="calc-field">
+            <label for="leakGamma">Coefficient isentropique γ = Cp/Cv (sans unité)</label>
+            <input id="leakGamma" type="number" inputmode="decimal" step="0.01" min="1.01" max="2" placeholder="Valeur documentée pour le gaz">
+            <small>Obligatoire pour le débit de gaz compressible. Ne pas déduire γ du numéro ONU sans source fiable.</small>
+          </div>
           <div class="calc-field" id="leakCdCustomWrap" style="display:none;">
             <label for="leakCdCustom">Cd du Venturi (&gt; 1)</label>
             <input id="leakCdCustom" type="number" inputmode="decimal" step="0.01" min="1" placeholder="Valeur selon α">
@@ -2437,7 +2442,8 @@
         <div class="formula-card">
           <code>S = π × R²</code><br>
           <code>ΔP = (Préservoir - 1,013) × 10⁵</code> Pa<br>
-          <code>Qgaz = Cd × S × √(ρgaz × ΔP / 2)</code>
+          <code>Qgaz = Cd × S × P₀ × √[γ/(Rs × T₀) × F(Paval/P₀, γ)]</code><br>
+          <small>Gaz parfait : débit compressible isentropique initial, avec étranglement sonique. γ documenté indispensable. La vidange complète reste non calculée.</small>
         </div>
         <div class="calc-result step-result" id="resultStep4" aria-live="polite"></div>
       </div>
@@ -3266,7 +3272,7 @@
       <h3 id="vpLeakCalcTitle">RCH 006 - Fuite de produit sur VP</h3>
 
       <div class="school-intro">
-        <strong>Méthode RCH 006 :</strong> calcul automatique étape par étape pour une fuite de produit chimique liquide sur voie publique avec estimation du pH après dilution.
+        <strong>Méthode RCH 006 :</strong> calcul automatique étape par étape pour une fuite de produit chimique liquide sur voie publique avec suivi de la masse déversée et de la dilution. Le pH nécessite un modèle propre à la substance.
         <br><strong>Principe :</strong> les valeurs utilisées doivent être issues du SPG, BIG, FDS ou d'une source technique adaptée au produit impliqué.
       </div>
 
@@ -3444,7 +3450,7 @@
       </div>
 
       <div class="school-step">
-        <h4><span class="step-badge">7</span>Calcul du pH</h4>
+        <h4><span class="step-badge">7</span>Dilution — pH non calculable automatiquement</h4>
 
         <div class="calc-grid">
           <div class="calc-field">
@@ -3508,7 +3514,7 @@
           <div class="summary-card"><span>Masse liquide</span><strong id="vpSumMassLiq">—</strong><small>Disponible</small></div>
           <div class="summary-card emphasis"><span>Débit fuite</span><strong id="vpSumFlow">—</strong><small>Q liquide</small></div>
           <div class="summary-card"><span>Vidange</span><strong id="vpSumEmpty">—</strong><small>Temps théorique</small></div>
-          <div class="summary-card emphasis"><span>pH calculé</span><strong id="vpSumPh">—</strong><small>Après dilution</small></div>
+          <div class="summary-card emphasis"><span>pH non calculé</span><strong id="vpSumPh">—</strong><small>Modèle spécifique requis</small></div>
         </div>
       </div>
 
@@ -6719,7 +6725,10 @@ const UVCE_ABAQUE_POINTS = [
   [20000,880,458,179,137]
 ];
 function uvceAbaqueCalculate(massKg,gasId){
+  // V59: blocage conservatoire des rayons UVCE; pourcentage stoechiometrique / fraction
+  // et domaine de l'abaque historique à vérifier contre la source primaire.
   const gas=UVCE_GASES[gasId];
+  if(gas && Number.isFinite(massKg) && massKg>0) return {gas,volume:null,outOfRange:true,unverified:true};
   if(!gas || !Number.isFinite(massKg) || massKg<=0) return null;
   const volume=massKg/(gas.rho*gas.stoich);
   if(!Number.isFinite(volume) || volume<=0) return null;
@@ -6735,6 +6744,7 @@ function uvceAbaqueCalculate(massKg,gasId){
   return null;
 }
 function uvceAbaqueHtml(result,format){
+  if(result && result.unverified) return '<div class="calc-warning"><strong>Distances UVCE suspendues :</strong> la convention pourcentage/fraction de la concentration stœchiométrique et l’abaque original doivent être validés. Aucune distance n’est fournie.</div>';
   if(!result) return '<strong>Choisir un des six gaz et renseigner une masse positive.</strong>';
   const coeff=result.gas.stoich;
   const intro=`<strong>${result.gas.name}</strong> : masse volumique ${format(result.gas.rho,3)} kg/m³ ; coefficient stœchiométrique retenu ${format(coeff,1)} (sans division par 100)<br>Vexplosible = m / (ρ × Cstœch) = <strong>${format(result.volume,1)} m³</strong>.`; 
@@ -7115,7 +7125,7 @@ function calcStep2() {
   const R = 8.314;
   const pressurePa = pressureBar * 100000;
   const molarMassKg = molarMassG / 1000;
-  const tempK = tempC + 273;
+  const tempK = tempC + 273.15;
   const rho = (pressurePa * molarMassKg) / (R * tempK);
 
   rchState.rho = rho;
@@ -7130,7 +7140,7 @@ function calcStep2() {
     <strong>Calcul détaillé</strong><br>
     P = ${formatNumber(pressureBar,3)} × 100 000 = <strong>${formatNumber(pressurePa,0)} Pa</strong><br>
     M = ${formatNumber(molarMassG,4)} / 1000 = <strong>${formatNumber(molarMassKg,6)} kg/mol</strong><br>
-    T = ${formatNumber(tempC,2)} + 273 = <strong>${formatNumber(tempK,2)} K</strong><br><br>
+    T = ${formatNumber(tempC,2)} + 273,15 = <strong>${formatNumber(tempK,2)} K</strong><br><br>
     ρ = (${formatNumber(pressurePa,0)} × ${formatNumber(molarMassKg,6)}) /
     (8,314 × ${formatNumber(tempK,2)})
     <span class="big-result">ρ = ${formatNumber(rho,4)} kg/m³</span>
@@ -7185,63 +7195,59 @@ function calcStep4() {
   const radiusM = diameterM / 2;
   const areaM2 = Math.PI * radiusM * radiusM;
 
+  // Modele de debit massique initial pour gaz parfait isentropique.
+  // Source: NASA Glenn, Compressible Mass Flow Rate / Choked Flow.
+  // Pas d'usage pour melanges sans proprietes thermodynamiques, gaz reels fortement non ideaux,
+  // ecoulements diphasiques, canalisations longues, pertes de charge non representees.
+  const gamma = numberValue("leakGamma");
   const pressureBar = rchState.step1.pressureBar;
-  const deltaPBar = pressureBar - 1.013;
-  const deltaPPa = deltaPBar * 100000;
-
-  const rootTerm = Math.sqrt((rchState.rho * deltaPPa) / 2);
-  const flowKgS = cd * areaM2 * rootTerm;
-
-  rchState.areaM2 = areaM2;
-  rchState.deltaPPa = deltaPPa;
-  rchState.flowKgS = flowKgS;
-  updateRchSummary();
-  rchState.emptySeconds = null;
-
+  if (!(gamma > 1 && gamma <= 2) || !(cd > 0 && cd <= 1)) {
+    rchState.flowKgS=null;rchState.emptySeconds=null;
+    clearResultsFrom(5);
+    showStepResult("resultStep4", "<strong>Debit non calcule :</strong> renseigner un coefficient isentropique γ documente, compris entre 1 et 2, et un coefficient de decharge Cd compris entre 0 et 1. Le modele de tuyere simple n'est pas applicable a un Venturi Cd &gt; 1.",true);
+    updateRchSummary();return;
+  }
+  const p0=pressureBar*1e5, pb=1.01325e5;
+  if(!(p0>pb)){
+    rchState.flowKgS=null;rchState.emptySeconds=null;clearResultsFrom(5);
+    showStepResult("resultStep4", "Pression amont inferieure ou egale a la pression atmospherique.",true);
+    updateRchSummary();return;
+  }
+  const T0=rchState.step1.tempC+273.15;
+  const Rs=8.314462618/(rchState.step1.molarMassG/1000); // J/(kg K)
+  const ratio=pb/p0;
+  const critical=Math.pow(2/(gamma+1),gamma/(gamma-1));
+  const choked=ratio<=critical;
+  const phi=choked
+    ? gamma*Math.pow(2/(gamma+1),(gamma+1)/(gamma-1))
+    : (2*gamma/(gamma-1))*(Math.pow(ratio,2/gamma)-Math.pow(ratio,(gamma+1)/gamma));
+  const flowKgS=cd*areaM2*p0*Math.sqrt(Math.max(0,phi)/(Rs*T0));
+  rchState.areaM2=areaM2;
+  rchState.deltaPPa=p0-pb;
+  rchState.flowKgS=flowKgS;
+  rchState.emptySeconds=null;
   clearResultsFrom(5);
-
+  updateRchSummary();
   showStepResult("resultStep4", `
-    <strong>Calcul détaillé</strong><br>
-    d = <strong>${formatNumber(diameterM,6)} m</strong><br>
-    R = d / 2 = <strong>${formatNumber(radiusM,6)} m</strong><br>
-    S = π × R² = <strong>${formatArea(areaM2)}</strong><br><br>
-
-    ΔP = (${formatNumber(pressureBar,3)} - 1,013) × 10⁵
-    = <strong>${formatNumber(deltaPPa,0)} Pa</strong><br>
-
-    Cd = <strong>${formatNumber(cd,3)}</strong><br>
-
-    √(ρ × ΔP / 2)
-    = √(${formatNumber(rchState.rho,4)} × ${formatNumber(deltaPPa,0)} / 2)
-    = <strong>${formatNumber(rootTerm,4)}</strong><br><br>
-
-    Q = Cd × S × √(ρ × ΔP / 2)
-
-    <span class="big-result">
-      Q = ${formatNumber(flowKgS,6)} kg/s<br>
-      = ${formatNumber(flowKgS*60,3)} kg/min<br>
-      = ${formatNumber(flowKgS*3600,1)} kg/h
-    </span>
+    <strong>Debit massique initial - modele gaz parfait</strong><br>
+    S = π × (${formatNumber(diameterM,6)} / 2)² = ${formatArea(areaM2)}<br>
+    P₀ = ${formatNumber(pressureBar,4)} bar absolus ; Paval = 1,01325 bar absolus<br>
+    T₀ = ${formatNumber(T0,2)} K ; γ = ${formatNumber(gamma,3)}<br>
+    Rs = ${formatNumber(Rs,2)} J/(kg·K)<br>
+    Paval/P₀ = ${formatNumber(ratio,5)} ; seuil critique = ${formatNumber(critical,5)}<br>
+    Regime : <strong>${choked?'sonique (etrangle)':'subsonique'}</strong>
+    <span class="big-result">Q initial = ${formatNumber(flowKgS,6)} kg/s</span>
+    <div class="calc-warning">Estimation d'orifice de gaz parfait : non qualifiee pour gaz reel a tres haute pression, TPRD, ecoulement diphasique, conduite longue ou temperature variable. Le temps de vidange ne peut pas etre obtenu en divisant la masse par ce debit initial.</div>
   `);
+
 }
 
 function calcStep5() {
-  if (!requirePrevious(rchState.massKg, "resultStep5", "Calculez d'abord l'étape 3 - masse totale.")) return;
-  if (!requirePrevious(rchState.flowKgS, "resultStep5", "Calculez d'abord l'étape 4 - débit de fuite.")) return;
-
-  const emptySeconds = rchState.massKg / rchState.flowKgS;
-  rchState.emptySeconds = emptySeconds;
+  rchState.emptySeconds=null;
+  if (Number.isFinite(rchState.flowKgS) && rchState.flowKgS>0) {
+    showStepResult("resultStep5", '<div class="calc-warning"><strong>Temps de vidange suspendu :</strong> le debit diminue avec la pression et la temperature. Une integration temporelle de la vidange avec les proprietes du gaz est necessaire. Le rapport M/Qinitial n’est pas une duree fiable.</div>');
+  } else hideStepResult("resultStep5");
   updateRchSummary();
-
-  clearResultsFrom(6);
-
-  showStepResult("resultStep5", `
-    <strong>Calcul détaillé</strong><br>
-    T = m / Q<br>
-    T = ${formatNumber(rchState.massKg,3)} / ${formatNumber(rchState.flowKgS,6)}
-    = <strong>${formatNumber(emptySeconds,0)} s</strong>
-    <span class="big-result">Temps théorique = ${formatDuration(emptySeconds)}</span>
-  `);
 }
 
 function calcStep6() {
@@ -7463,7 +7469,7 @@ function scheduleAutoComputeRch() {
 [
   "leakProduct","leakGasDensityRef","leakMolarMass","leakPvs","leakLie","leakLse",
   "leakPressure","leakTemp","leakVolume","leakFillRate",
-  "leakDiameter","leakDiameterUnit","leakCdPreset","leakCdCustom",
+  "leakDiameter","leakDiameterUnit","leakCdPreset","leakCdCustom","leakGamma",
   "leakTargetDistance","leakWindKmh","leakDiffusion","leakCta",
   "uvceMassReleased","uvcePci","uvceYield","uvceGas"
 ].forEach(id => {
@@ -7479,7 +7485,7 @@ document.getElementById("resetLeak").addEventListener("click", () => {
   [
     "leakProduct","leakGasDensityRef","leakMolarMass","leakPvs",
     "leakLie","leakLse","leakPressure","leakTemp","leakVolume",
-    "leakDiameter","leakCdCustom","leakTargetDistance","leakWindKmh",
+    "leakDiameter","leakCdCustom","leakGamma","leakTargetDistance","leakWindKmh",
     "leakCta","uvceMassReleased","uvcePci"
   ].forEach(id => {
     const el = document.getElementById(id);
@@ -7687,34 +7693,15 @@ function computeToxStep5() {
   if (!(dp > 0)) { toxSetResult("toxResult5", "La PVS doit être supérieure à la pression atmosphérique 1,013 bar.", true); return false; }
 
   toxState.qMono = cd * area * Math.sqrt(2 * toxState.rhoLiquid * dp);
-  let scenario, ratio;
-  if (L > 3 * Dm) {
-    scenario = "Fuite sur canalisation - L > 3D";
-    ratio = "canalisation";
-    toxState.qTotal = toxState.qMono / 2.5;
-    toxState.qGas = 0.30 * toxState.qTotal;
-    toxState.qAerosol = 0.20 * toxState.qTotal;
-    toxState.qLiquid = 0.50 * toxState.qTotal;
-  } else if (L < 3 * Dm) {
-    scenario = "Fuite sur citerne - L < 3D";
-    ratio = "citerne";
-    // L < 3D : Qmono n'est PAS un débit diphasique total validé.
-    toxState.qTotal = null;
-    toxState.qGas = 0.30 * toxState.qMono;
-    toxState.qAerosol = null;
-    toxState.qLiquid = null; // La fiche ne fournit pas cette fraction pour L < 3D.
-  } else {
-    scenario = "Cas limite L = 3D - non tranché par la fiche";
-    ratio = "limite";
-    toxState.qTotal = null;
-    toxState.qGas = null;
-    toxState.qAerosol = null;
-    toxState.qLiquid = null;
-  }
-
-  document.getElementById("toxTankLiquidFlowWrap").style.display = ratio === "citerne" ? "block" : "none";
-  toxSetResult("toxResult5", `<strong>${scenario}</strong><br>L = ${formatNumber(L,3)} m ; 3D = ${formatNumber(3*Dm,3)} m<br>S = <strong>${formatArea(area)}</strong><br>ΔP = <strong>${formatNumber(dp,0)} Pa</strong><br>Qmono = <strong>${formatNumber(toxState.qMono,6)} kg/s</strong>${ratio === "canalisation" ? `<br>Qdiphasique total = <strong>${formatNumber(toxState.qTotal,6)} kg/s</strong><br>Qgaz = <strong>${formatNumber(toxState.qGas,6)} kg/s</strong> · Qaérosol = <strong>${formatNumber(toxState.qAerosol,6)} kg/s</strong> · Qliquide = <strong>${formatNumber(toxState.qLiquid,6)} kg/s</strong>` : ratio === "citerne" ? `<br>Qgaz = 0,3 × Qmono = <strong>${formatNumber(toxState.qGas,6)} kg/s</strong><br>${Number.isFinite(toxState.qLiquid) ? `Débit total renseigné = <strong>${formatNumber(toxState.qLiquid,6)} kg/s</strong>` : `<span class="status-pill">Débit total à renseigner pour estimer la durée du rejet</span>`}` : `<span class="status-pill">Choisir un L différent de 3D pour appliquer le mémento.</span>`}`);
+  toxState.qTotal = toxState.qGas = toxState.qAerosol = toxState.qLiquid = null;
+  toxState.emptySeconds = null;
+  document.getElementById("toxTankLiquidFlowWrap").style.display="none";
+  toxSetResult("toxResult5", `<strong>Orifice monophasique liquide - valeur illustrative</strong><br>`+
+    `S = ${formatArea(area)} ; ΔP = ${formatNumber(dp,0)} Pa ; ρ = ${formatNumber(toxState.rhoLiquid,1)} kg/m³<br>`+
+    `Qmono = Cd × S × √(2 × ρ × ΔP) = <strong>${formatNumber(toxState.qMono,6)} kg/s</strong>`+
+    `<div class="calc-warning"><strong>Debit diphasique non calcule :</strong> les facteurs 1/2,5 et 30/20/50 % n'ont pas ete relies a un modele verifie pour ce produit et ce rejet. Les debits par phase, la duree et les concentrations dependantes restent bloques.</div>`);
   return true;
+
 }
 
 function computeToxStep6() {
@@ -8017,35 +8004,11 @@ updateRchSummary();
     const ratio=length/(3*pipeD);
     if (tankWrap) tankWrap.style.display=ratio<1 ? "block" : "none";
     const kpis=[`<span>Section S : ${f(area,8)} m²</span>`,`<span>ΔP : ${f(dp,0)} Pa</span>`,`<span>Qmono : ${f(mono,4)} kg/s</span>`];
-    let note="";
-    if (ratio>1) {
-      const biphasic=mono/2.5;
-      const qgas=biphasic*0.3;
-      const qaero=biphasic*0.2;
-      const qliq=biphasic*0.5;
-      state.leakFlow=biphasic;
-      state.leakLiquid=qliq;
-      kpis.push(`<span>Canalisation (L &gt; 3D) — Qdiphasique total : ${f(biphasic,4)} kg/s</span>`,`<span>Q gaz : ${f(qgas,4)} kg/s</span>`,`<span>Q aérosol : ${f(qaero,4)} kg/s</span>`,`<span>Q liquide : ${f(qliq,4)} kg/s</span>`);
-    } else if (ratio<1) {
-      const qgas=0.3*mono;
-      state.leakFlow=qgas;
-      const supplied=n("fireLeakTankLiquid");
-      state.leakLiquid=supplied!=null && supplied>0 ? supplied : null;
-      kpis.push(`<span>Citerne (L &lt; 3D) — Q gaz : ${f(qgas,4)} kg/s</span>`);
-      if (state.leakLiquid!=null) kpis.push(`<span>Q total renseigné pour la durée : ${f(state.leakLiquid,4)} kg/s</span>`);
-      note=`<div class="calc-note">Pour L &lt; 3D, la synthèse affiche seulement Qgaz (30 % de Qmono), et non Qdiphasique total. La durée exige la saisie séparée d’un débit total de rejet.</div>`;
-    } else {
-      note=`<div class="calc-warning">L = 3D : cas limite, non classé par la méthode simplifiée. Affichage de Qmono seulement.</div>`;
-      state.leakFlow=mono;
-    }
-    const durationFlow = ratio>1 ? state.leakFlow : (ratio<1 ? n("fireLeakTankLiquid") : null);
-    if (durationFlow != null && durationFlow > 0 && state.massLiq != null) {
-      state.leakTime = state.massLiq / durationFlow;
-      kpis.push(`<span>Temps théorique de rejet (Mliquide / ${ratio>1 ? "Qdiphasique total" : "Qtotal renseigné"}) : ${f(state.leakTime,1)} s (${f(state.leakTime/60,2)} min)</span>`);
-    } else if (ratio<1) {
-      note += `<div class="calc-warning">Durée non calculée : pour L &lt; 3D, renseigner le débit total de rejet. Qgaz ne constitue pas le débit total.</div>`;
-    }
-    setResult("fireLeakResult",`<strong>Débit de fuite estimé — complément RCH 003</strong><div class="result-kpis">${kpis.join("")}</div>${note}<div class="calc-note">Hypothèses simplifiées à vérifier : écoulement, pression constante et géométrie. Ne pas confondre débit de fuite et masse engagée dans le BLEVE.</div>`);
+    state.leakFlow=state.leakLiquid=state.leakTime=null;
+    setResult("fireLeakResult",`<strong>Orifice monophasique liquide - estimation illustrative</strong>`+
+      `<div class="result-kpis">${kpis.join("")}</div>`+
+      `<div class="calc-warning">Aucun debit diphasique ou temps de fuite calcule : les coefficients empiriques de fraction gaz/aerosol/liquide doivent etre documentes et valides pour cette geometrie et ce produit.</div>`);
+
   }
 
   function detectPhase(){
@@ -8053,8 +8016,11 @@ updateRchSummary();
     const name=String(document.getElementById("fireProduct")?.value || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
     const temp=n("fireTemp");
     // Hydrogene : temperature critique approx. -240 deg C. Above this threshold, no liquid phase.
-    if((/^hydrogene(?:\s|$|[-(])/.test(name) || /^h2$/.test(name)) && temp!=null && temp > -240) return "compressed";
-    return "unknown"; // Never assume a liquid phase based only on the ONU or a PVS.
+    const hydrogen=(/^hydrogene(?:\s|$|[-(])/.test(name) || /^h2$/.test(name));
+    if(hydrogen && temp!=null && temp > -240) return "compressed"; // Phase liquide physiquement exclue.
+    if(mode==="compressed") return "compressed";
+    if(mode==="liquefied") return "liquefied"; // Choix explicite, non validation thermodynamique.
+    return "unknown"; // Pas de phase liquide déduite automatiquement d'une PVS.
   }
   function updatePhaseUI(phase){
     const compressed=phase==="compressed", liquid=phase==="liquefied";
@@ -8089,7 +8055,7 @@ updateRchSummary();
       ][i]:card.dataset.originalHtml;
     });
     const hint=document.getElementById('firePhaseHint');
-    if(hint) hint.textContent=phase==='unknown'?'Produit non classé automatiquement : choisissez explicitement gaz comprimé ou gaz liquéfié.':compressed?'Gaz sans phase liquide : PVS, densité liquide, remplissage et BLEVE désactivés.':'Calcul des phases liquide/gazeuse RCH 004 conservé.';
+    if(hint) hint.textContent=phase==='unknown'?'Produit non classé automatiquement : choisissez explicitement gaz comprimé ou gaz liquéfié.':compressed?'Gaz sans phase liquide : PVS, densité liquide, remplissage et BLEVE désactivés.':'Gaz liquéfié sélectionné : vérifiez la présence réelle de liquide, la PVS et la température avant d’utiliser les résultats BLEVE.';
   }
   function computeCompressed(){
     Object.keys(state).forEach(key => { state[key]=null; });
@@ -8108,6 +8074,16 @@ updateRchSummary();
       hideResult('fireLeakResult');updateSummary();return;
     }
     const abs=p+(ref==='gauge'?1.01325:0), Z=Zraw || 1;
+    const productName=String(document.getElementById('fireProduct')?.value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const pvs=n('firePvs');
+    // Propane en dessous de la temperature critique (~96,7 C) sous pression > PVS :
+    // la branche gaz seul serait non physique. Le seuil PVS fourni est une donnée produit, pas P stockage.
+    if(/\bpropane\b/.test(productName) && temp<96.7 && pvs>0 && abs>pvs){
+      Object.keys(state).forEach(key=>state[key]=null);
+      setResult('fireResult1','<div class="calc-error"><strong>Gaz comprimé inadapté à ce scénario :</strong> pour le propane, la pression indiquée dépasse la PVS à cette température. Vérifiez les phases et sélectionnez « gaz liquéfié » si une phase liquide est présente.</div>');
+      for(let i=2;i<=6;i++)hideResult('fireResult'+i);
+      hideResult('fireLeakResult');updateSummary();return;
+    }
     const rho=(abs*1e5)*(M/1000)/(Z*8.314462618*(temp+273.15));
     const mass=rho*vol;
     state.rhoGas=rho;state.massGas=mass;state.massProduct=mass;
@@ -8178,31 +8154,13 @@ updateRchSummary();
 
     computeFireLeak(empty);
 
+    // Masse et phase conservees, distances BLEVE et surpression non justifiees suspendues.
+    state.ballD=state.ballT=state.thermal3=state.thermal5=null;
+    state.mTnt=state.r50=state.r140=state.r200=null;
     if(state.massLiq!=null && state.massLiq>0){
-      state.ballD=6.48*Math.pow(state.massLiq,0.325);
-      state.ballT=0.852*Math.pow(state.massLiq,0.26);
-      state.thermal3=4.71*Math.pow(state.massLiq,0.405);
-      state.thermal5=3.12*Math.pow(state.massLiq,0.425);
-      setResult("fireResult5", `<strong>Effets thermiques BLEVE</strong><div class="result-kpis"><span>Diamètre boule de feu : ${f(state.ballD,1)} m</span><span>Durée : ${f(state.ballT,1)} s</span><span>3 kW/m² : ${f(state.thermal3,1)} m</span><span>5 kW/m² : ${f(state.thermal5,1)} m</span></div>`);
-    } else { state.ballD=state.ballT=state.thermal3=state.thermal5=null; hideResult("fireResult5"); }
-
-    const pci=n("firePci"), yieldPct=n("fireYield");
-    const select=document.getElementById("firePciPreset");
-    const pciKnown = pci!=null && pci>0;
-    if(state.massProduct!=null && state.massProduct>0){
-      if(pciKnown && yieldPct>0 && yieldPct<=100){
-        state.mTnt=(yieldPct/100)*(pci/4.69)*state.massProduct;
-      } else if(select && select.value===""){
-        state.mTnt=state.massProduct;
-      } else {
-        state.mTnt=null;
-      }
-      if(state.mTnt!=null && state.mTnt>0){
-        const root=Math.cbrt(state.mTnt);
-        state.r50=25*root; state.r140=9*root; state.r200=7.5*root;
-        setResult("fireResult6", `<strong>Effets de surpression</strong><div class="result-kpis"><span>mTNT : ${f(state.mTnt,1)} kg</span><span>50 mbar : ${f(state.r50,1)} m</span><span>140 mbar : ${f(state.r140,1)} m</span><span>200 mbar : ${f(state.r200,1)} m</span></div>${!pciKnown?'<div class="calc-note" style="margin-top:10px;">PCI non renseigné : application de la règle RCH 004 <strong>mTNT = Mproduit</strong> pour le BLEVE.</div>':''}`);
-      } else { state.r50=state.r140=state.r200=null; hideResult("fireResult6"); }
-    } else { state.mTnt=state.r50=state.r140=state.r200=null; hideResult("fireResult6"); }
+      setResult("fireResult5",'<div class="calc-warning"><strong>Effets thermiques BLEVE suspendus :</strong> les coefficients de boule de feu et rayonnement doivent etre relies a leurs conditions et references primaires avant de produire une distance.</div>');
+    } else hideResult("fireResult5");
+    setResult("fireResult6",'<div class="calc-warning"><strong>Surpression BLEVE suspendue :</strong> l’équivalence TNT, le rendement et les coefficients de distance ne sont pas valides pour ce scenario. Aucune distance de securite calculee.</div>');
 
     updateSummary();
   }
@@ -8344,20 +8302,21 @@ updateRchSummary();
     state.emptyTime=state.mass!=null && state.flow!=null && state.flow>0?state.mass/state.flow:null;
     if(state.emptyTime!=null)setResult("spillResult6",`<strong>Temps de vidange = ${formatDuration(state.emptyTime)}</strong><div class="result-kpis"><span>${f(state.emptyTime,1)} s</span><span>${f(state.emptyTime/60,1)} min</span></div>`);else hideResult("spillResult6");
 
-    const localV=n("spillLocalVolume"),tempK=temp!=null?temp+273:null;
+    const localV=n("spillLocalVolume"),tempK=temp!=null?temp+273.15:null;
     state.nAvailable=state.mass!=null && M!=null && M>0?(state.mass*1000)/M:null;
     state.nPvs=pvs!=null && localV!=null && tempK>0?(pvs*1e5*localV)/(8.3145*tempK):null;
     state.massPvs=state.nPvs!=null && M!=null?(state.nPvs*M)/1000:null;
     state.massVapor=state.mass!=null && state.massPvs!=null?Math.min(state.mass,state.massPvs):null;
     let nVapor=state.massVapor!=null && M!=null && M>0?(state.massVapor*1000)/M:null;
     const partialPa=nVapor!=null && tempK>0 && localV>0?nVapor*8.3145*tempK/localV:null;
-    state.concPct=partialPa!=null?(partialPa/(1.013e5))*100:null;
+    const rawConcPct=partialPa!=null?(partialPa/(1.013e5))*100:null;
+    state.concPct=(rawConcPct!=null && rawConcPct>=0 && rawConcPct<=100)?rawConcPct:null; // Ne pas afficher un pourcentage physiquement impossible.
     state.concMgM3=state.massVapor!=null && localV>0?(state.massVapor*1e6)/localV:null;
     const risk=riskInfo(state.concPct,lie,lse);state.risk=risk.label;
     if(state.nAvailable!=null && state.nPvs!=null){
       const enough=state.nAvailable>=state.nPvs;
       const theoreticalPct=pvs!=null?(pvs/1.013)*100:null;
-      setResult("spillResult7",`<strong>Concentration dans le local</strong><div class="result-kpis"><span>n disponible : ${f(state.nAvailable,1)} mol</span><span>n pour PVS : ${f(state.nPvs,1)} mol</span><span>Masse pour PVS : ${f(state.massPvs,3)} kg</span><span>Masse vaporisée retenue : ${f(state.massVapor,3)} kg</span><span>C réelle : ${f(state.concPct,2)} % vol.</span><span>C : ${f(state.concMgM3,0)} mg/m³</span></div><div style="margin-top:10px;"><span class="spill-risk-badge ${risk.cls}">${risk.label}</span></div><div class="calc-note" style="margin-top:10px;">${enough?`La masse disponible permet théoriquement d'atteindre la PVS (concentration PVS : ${f(theoreticalPct,2)} % vol.).`:`La masse disponible est insuffisante pour atteindre la PVS ; la concentration est limitée par la quantité de produit disponible.`}</div>${theoreticalPct>100?'<div class="calc-note" style="margin-top:8px;"><strong>Attention :</strong> la relation simplifiée PVS / pression atmosphérique conduit ici à plus de 100 % vol. ; interpréter ce résultat théorique avec prudence.</div>':''}`);
+      setResult("spillResult7",`<strong>Concentration théorique à l’équilibre, local fermé</strong><div class="calc-warning">Hypothèses simplifiées : vapeur parfaite, absence de ventilation, homogénéité, équilibre supposé. Ne prédit ni cinétique de vaporisation ni concentration réelle en intervention.</div><div class="result-kpis"><span>n disponible : ${f(state.nAvailable,1)} mol</span><span>n pour PVS : ${f(state.nPvs,1)} mol</span><span>Masse pour PVS : ${f(state.massPvs,3)} kg</span><span>Masse vaporisée retenue : ${f(state.massVapor,3)} kg</span><span>C réelle : ${f(state.concPct,2)} % vol.</span><span>C : ${f(state.concMgM3,0)} mg/m³</span></div><div style="margin-top:10px;"><span class="spill-risk-badge ${risk.cls}">${risk.label}</span></div><div class="calc-note" style="margin-top:10px;">${enough?`La masse disponible permet théoriquement d'atteindre la PVS (concentration PVS : ${f(theoreticalPct,2)} % vol.).`:`La masse disponible est insuffisante pour atteindre la PVS ; la concentration est limitée par la quantité de produit disponible.`}</div>${(theoreticalPct>100 || rawConcPct>100)?'<div class="calc-warning" style="margin-top:8px;"><strong>Concentration non calculable avec ce modèle :</strong> une valeur supérieure à 100 % vol. est impossible. Résultat bloqué.</div>':''}`);
     }else hideResult("spillResult7");
 
     const yieldPct=n("spillYield"),pci=n("spillPci");
@@ -8383,7 +8342,10 @@ updateRchSummary();
         state.r200=uvceResult && !uvceResult.outOfRange?uvceResult.r200:null;
       }
       const attainable=state.massVapor!=null?state.massVapor>=state.massLse:null;
-      setResult("spillResult8",`<strong>${isUvce?"UVCE - lecture abaque":"Explosion théorique à la LSE - équivalent TNT"}</strong>${isUvce?`<div class="calc-note">Le volume explosible est calculé avec la masse à la LSE, et non directement avec le volume du local. Valeur théorique soumise à la masse vaporisable.</div>${uvceAbaqueHtml(uvceResult,f)}`:""}<div class="result-kpis"><span>Vgaz LSE : ${f(vGasLse,2)} m³</span><span>P LSE : ${f(pLseBar,4)} bar</span><span>Masse à la LSE : ${f(state.massLse,3)} kg</span>${isUvce?"":`<span>mTNT : ${state.mTnt!=null?f(state.mTnt,2)+" kg":"—"}</span>`}<span>50 mbar : ${state.r50!=null?f(state.r50,1)+" m":"—"}</span><span>140 mbar : ${state.r140!=null?f(state.r140,1)+" m":"—"}</span><span>200 mbar : ${state.r200!=null?f(state.r200,1)+" m":"—"}</span></div>${attainable===false?'<div class="calc-note" style="margin-top:10px;"><strong>Attention :</strong> la masse vaporisable calculée est inférieure à la masse nécessaire pour atteindre la LSE. Les rayons à la LSE sont donc un scénario théorique non atteignable avec les données saisies.</div>':''}`);
+      // Aucune distance d'effet : les coefficients TNT et UVCE n'ont pas ete verifies
+      // contre les sources primaires pour cette application.
+      state.mTnt=null;state.r20=null;state.r50=null;state.r140=null;state.r200=null;
+      setResult("spillResult8",`<strong>${isUvce?"UVCE - lecture abaque":"Explosion théorique à la LSE - équivalent TNT"}</strong>${isUvce?`<div class="calc-note">Masse théorique à la LSE affichée à titre informatif ; les distances UVCE sont suspendues jusqu’à validation de l’abaque.</div>${uvceAbaqueHtml(uvceResult,f)}`:""}<div class="result-kpis"><span>Vgaz LSE : ${f(vGasLse,2)} m³</span><span>P LSE : ${f(pLseBar,4)} bar</span><span>Masse à la LSE : ${f(state.massLse,3)} kg</span>${isUvce?"":`<span>mTNT : ${state.mTnt!=null?f(state.mTnt,2)+" kg":"—"}</span>`}<span>50 mbar : ${state.r50!=null?f(state.r50,1)+" m":"—"}</span><span>140 mbar : ${state.r140!=null?f(state.r140,1)+" m":"—"}</span><span>200 mbar : ${state.r200!=null?f(state.r200,1)+" m":"—"}</span></div><div class="calc-warning" style="margin-top:10px;"><strong>Distances non calculées :</strong> coefficients TNT / UVCE non validés pour ce scénario. La masse LSE est un résultat théorique, pas une prédiction de formation du nuage.</div>`);
     }else{state.massLse=state.mTnt=state.r20=state.r50=state.r140=state.r200=null;hideResult("spillResult8");}
 
     updateSummary();
@@ -8724,13 +8686,9 @@ updateRchSummary();
         state.dilutionFactor != null &&
         state.dilutionFactor > 0
       ) {
-        state.effectiveConcentration = state.concentration / state.dilutionFactor;
+        state.effectiveConcentration = null; // Concentration déjà calculée dans le volume total.
+        state.ph = null; // Le pH dépend de la dissociation, de la composition et des réactions.
 
-        if (state.effectiveConcentration > 0) {
-          state.ph = acidBase === "base"
-            ? 14 + Math.log10(state.effectiveConcentration)
-            : -Math.log10(state.effectiveConcentration);
-        }
       }
 
       let html = `<strong>Masse réellement déversée : ${f(state.massSpilled,3)} kg</strong>`;
@@ -8749,9 +8707,7 @@ updateRchSummary();
         html += `<div class="calc-warning">La durée saisie conduirait à déverser plus de produit que la masse liquide disponible. La masse déversée a été limitée à ${f(state.massLiq,2)} kg.</div>`;
       }
 
-      if (state.ph != null) {
-        html += `<div class="result-highlight"><strong>pH calculé : ${f(state.ph,2)}</strong><br><small>Calcul simplifié RCH 006 - ${acidBase === "base" ? "base" : "acide"}.</small></div>`;
-      }
+      html += `<div class="calc-warning"><strong>pH non calculé :</strong> le modèle acide/base générique n'est pas valide pour tous les produits. Une identification de la substance, de la concentration et de ses équilibres chimiques est nécessaire.</div>`;
 
       setResult("vpResult7", html);
     } else {
